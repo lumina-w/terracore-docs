@@ -22,4 +22,5 @@ jobs:
     with:
       config_path: docs-sync.config.yml
       force: ${{ inputs.force || false }}
+      model: claude-opus-5
     secrets: inherit
