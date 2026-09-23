@@ -8,6 +8,7 @@
 
 | Repo | PR | Cambio |
 |---|---|---|
+| terracore-back | #175 | fix(security): require staff for the api schema and docs |
 | back / front / page | #173, #174 / #134 / #89 | ci: los workflows de Claude, auto-merge, promoción y limpieza pasan a llamadores delgados de `lumina-w/agents@v4` |
 | back / front / page | #172 / #133 / #88 | fix: `promote-dev-to-stg.yml` espera los checks con el `GITHUB_TOKEN` del workflow; un PAT de alcance fino no puede leer checks |
 | page | #87 | feat: el formulario `#demo` deja de usar Netlify Forms y envía los leads a `/api/lead` (Vercel Function) que los guarda en Supabase y avisa por Resend |
