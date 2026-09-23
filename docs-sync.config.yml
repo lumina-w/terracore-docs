@@ -31,6 +31,6 @@ docs:
 
 # Espejo de solo lectura en Google Drive (carpeta terracore/terracore-docs).
 # Requiere el secret GOOGLE_SERVICE_ACCOUNT_KEY a nivel de organización; la
-# carpeta ya está compartida como editor con terracore-docs-sync-428@terracore-495322.iam.gserviceaccount.com.
+# carpeta ya está compartida como editor con projects-docs-sync@lumina-w.iam.gserviceaccount.com.
 mirror:
   drive_folder_id: 1J7VpsNdRogjbvw63BhE89-G2zxpAPJmz
