@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   sync:
-    uses: lumina-w/agents/.github/workflows/docs-sync.yml@v2
+    uses: lumina-w/agents/.github/workflows/docs-sync.yml@v4
     with:
       config_path: docs-sync.config.yml
       force: ${{ inputs.force || false }}
