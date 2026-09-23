@@ -3,35 +3,50 @@
 > Última actualización: 2026-09-23
 > Consolida `.claude/CHECKPOINT.md` de cada repo en `origin/dev`. Si hay diferencia, manda el `.claude/CHECKPOINT.md` del repo.
 
-## terracore-back (`.claude/CHECKPOINT.md`, estado 2026-09-23 12:17 UTC)
+## Estado común a los tres repos (2026-09-23 13:30 UTC)
 
-- Checkpoint anterior (`fix/align-django-version`, Django 6.0.8) cerrado con el PR #100 (2026-09-17).
-- Flujo Claude y CI de ramas alineado con front: PRs #162 y #164, mergeados a `dev` por auto-merge.
-- Claude commitea, pushea y abre PR contra `dev` sin pedir permiso. `automerge-dev.yml` arma squash auto-merge en todo PR no-draft a `dev` desde una rama del repo, salvo forks y Dependabot (filtra por `github.event.pull_request.user.login`).
-- `stg` y `main` los mergea la usuaria a mano.
-- `delete-merged-branches.yml` barre cada 12 h (04:30 y 16:30 UTC). Ambos workflows son idénticos en back y front y se cambian juntos.
-- Hallazgo abierto: "Automatically delete head branches" no borró la rama del PR #164; sí la del #162. El barrido cada 12 h es la limpieza confiable.
-- Pendiente en back para esa tarea: nada.
+Los tres `.claude/CHECKPOINT.md` son idénticos salvo la primera línea (el cambio en curso de cada repo).
 
-## terracore-front (`.claude/CHECKPOINT.md`, estado 2026-09-23 12:17 UTC)
+| Repo | Cambio en curso según su checkpoint |
+|---|---|
+| terracore-back | PR #167 |
+| terracore-front | PR #126 |
+| terracore-page | PR de `chore/unify-git-ci-flow` |
 
-- Flujo alineado con back: PRs #119, #121, #122, #123 mergeados por auto-merge; #118 (auto-merge por etiqueta) cerrado por superado.
-- Mismas reglas de auto-merge y barrido que back.
-- Hallazgo abierto: el auto-borrado no aplicó en #123 y #124 (tampoco en #164 de back). `CLAUDE.md § Git flow` y `docs/CONTRIBUTING.md` paso 5 ya lo reflejan.
-- Pendiente: PRs de Dependabot #112, #113, #114 abiertos, esperan revisión y merge manual.
+### Flujo git y CI unificado
 
-## terracore-page (`.claude/CHECKPOINT.md`)
+- Unificado en los seis repos de producto: `terracore-back`, `terracore-front`, `terracore-page`, `okroot-back`, `okroot-front`, `okroot-page`.
+- La regla completa vive en `CLAUDE.md` § Shared git flow, en un bloque idéntico entre los marcadores `shared-git-flow:start` / `shared-git-flow:end`.
+- Archivos byte-idénticos: `automerge-dev.yml`, `commit-lint.yml`, `pr-title.yml`, `validate-pr-base.yml`, `delete-merged-branches.yml`, `promote-dev-to-stg.yml` y `.commitlintrc.json`.
+- `.commitlintrc.json`: tipos y scopes cerrados, scope obligatorio, 72 caracteres de encabezado; `seo` y `a11y` incluidos como scopes.
+- Sin hooks locales: `lefthook.yml` y `commitlint.config.js` salieron de `terracore-page`.
+- Dependabot excluido del auto-merge y con prefijos `chore(deps)` y `chore(ci)`.
 
-- Sin checkpoint todavía ("Corre /checkpoint al final de la sesión").
+Verificado en este sync: los siete archivos compartidos son byte-idénticos en `terracore-back`, `terracore-front` y `terracore-page`. Los repos `okroot-*` no son fuente de este proyecto, no se pudieron verificar.
 
-## Carpeta raíz `terracore/.claude/CHECKPOINT.md` (local, fuera de repos)
+### Bloqueo abierto
 
-- Describe una sesión previa (PRs #107, #108, #109, Django 6.0.8 -> 6.1.1). Está desactualizada: la subida a Django 6.1 se revirtió a 6.0.8 (#113). No es fuente oficial.
+El secret `PROMOTE_TOKEN` no existe en ningún repo. `automerge-dev.yml` y `promote-dev-to-stg.yml` lo necesitan: hasta que exista, el job `enable` falla con un error explícito y los PR de esta unificación quedan abiertos sin auto-merge. Cuando exista, hay que re-correr el job `enable` de cada PR.
+
+No verificado desde los repos: la existencia o ausencia real del secret. Es lo que declara el `.claude/CHECKPOINT.md` de cada repo.
+
+### Pendiente de la usuaria (Settings de cada repo, Claude no tiene permiso de admin)
+
+Agregar como checks requeridos en `dev`:
+
+| Check | Estado según el checkpoint |
+|---|---|
+| `PR base must follow dev -> stg -> main` | Solo en terracore-back y terracore-front |
+| `PR title (Conventional Commits)` | En ningún repo |
+
+## Diferencia detectada con `CLAUDE.md`
+
+El checkpoint de los tres repos habla de **seis** repos de producto. El bloque `shared-git-flow` de `CLAUDE.md` de los tres dice que la sección es idéntica en **ocho** repos de Lúmina W (los seis más `luminaw-page` y `blog-w`), extensión que entró después (back #169, front #130, page #85). El checkpoint quedó atrás; manda `CLAUDE.md` para el número de repos y el checkpoint para el resto del estado.
 
 ## Próximo paso sugerido
 
-- Correr `/checkpoint` en terracore-page.
-- Definir qué hace el workflow de docs del back (`docs-sync.yml`) frente a `terracore-docs`.
+- Crear el secret `PROMOTE_TOKEN` y re-correr el job `enable` de los PR abiertos.
+- Agregar los dos checks requeridos en Settings de cada repo.
 
 ---
-*Sincronizado: 2026-09-23 | back `21a13a6`, front `702d943`, page `057bb0a`*
+*Sincronizado: 2026-09-23 | Commits revisados: back `fd5a8a5`, front `2fd0aad`, page `abbfd15`*

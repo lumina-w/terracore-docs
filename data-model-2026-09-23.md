@@ -1,7 +1,7 @@
 # TerraCore - Data Model
 
 > Última actualización: 2026-09-23
-> Fuente: `backend/*/models.py` en `origin/dev` de terracore-back (`21a13a6`). Los modelos de Django son la fuente de verdad del schema; este doc es la vista liviana.
+> Fuente: `backend/*/models.py` en `origin/dev` de terracore-back (`fd5a8a5`). Los modelos de Django son la fuente de verdad del schema; este doc es la vista liviana.
 > Reemplaza a `data-model-jul-24.md` y `data-model-ago-04.md`.
 
 ## Convenciones
@@ -42,6 +42,16 @@
 | exports | `ExportRequest` | Solicitud de exportación CSV con aprobación | `module`, `row_count`, `status`, `approved_at` |
 | notifications | `Notification` | Notificación automática (~32 tipos) | FK a Tenant y User |
 
+## Almacenamiento fuera del backend
+
+La landing (`terracore-page`) guarda sus leads en una base propia, sin relación con el multitenant del back.
+
+| Almacén | Tabla | Campos | Reglas |
+|---|---|---|---|
+| Supabase (Postgres) | `public.terracore_leads` | `id` (uuid, default `gen_random_uuid()`), `created_at` (timestamptz), `nombre`, `email`, `whatsapp`, `empresa`, `region`, `tamano_operacion`, `tipo_consulta` (todos `text not null`), `fuente`, `user_agent`, `ip` (opcionales) | RLS activo y sin políticas: solo escribe y lee el servidor con la llave `service_role`. Índice `terracore_leads_created_at_idx` por `created_at desc` |
+
+DDL en `terracore-page/supabase/schema.sql`, aplicado a mano una vez. Escribe `api/lead.ts` (Vercel Function) por la API REST de Supabase. Sin `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` el endpoint responde 500 y no guarda nada; si Supabase rechaza el insert responde 502. El aviso por Resend es best-effort y no se persiste.
+
 ## Observaciones
 
 - Datos de trial/suscripción viven en dos niveles: `Tenant` (`billing_status`, `trial_ends_at`) y `User` (`trial_*`, `subscription_status`). El plan ya se consolidó en `Tenant`; el resto no.
@@ -49,4 +59,4 @@
 - Cancelación programada: `POST/DELETE /api/v1/billing/cancel/` con `IsAdminRole` (admin del tenant); la tarea diaria `apply_scheduled_cancellations` aplica el corte sin borrar datos.
 
 ---
-*Última actualización: 2026-09-23 | Commit revisado: back `21a13a6`*
+*Sincronizado: 2026-09-23 | Commits revisados: back `fd5a8a5`, page `abbfd15`*

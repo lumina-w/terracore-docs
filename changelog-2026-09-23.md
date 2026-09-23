@@ -8,6 +8,13 @@
 
 | Repo | PR | Cambio |
 |---|---|---|
+| back / front / page | #173, #174 / #134 / #89 | ci: los workflows de Claude, auto-merge, promoción y limpieza pasan a llamadores delgados de `lumina-w/agents@v4` |
+| back / front / page | #172 / #133 / #88 | fix: `promote-dev-to-stg.yml` espera los checks con el `GITHUB_TOKEN` del workflow; un PAT de alcance fino no puede leer checks |
+| page | #87 | feat: el formulario `#demo` deja de usar Netlify Forms y envía los leads a `/api/lead` (Vercel Function) que los guarda en Supabase y avisa por Resend |
+| front | #131 | chore: elimina `netlify.toml`, sin uso desde que el deploy es imagen Docker |
+| back / front / page | #169 / #130 / #85 | docs: el bloque `shared-git-flow` de `CLAUDE.md` se extiende a `luminaw-page` y `blog-w` (ocho repos) |
+| back / front / page | #167 / #126 / #82 | ci: unifica el flujo git y CI en los repos de producto; siete archivos compartidos byte-idénticos (`automerge-dev.yml`, `commit-lint.yml`, `pr-title.yml`, `validate-pr-base.yml`, `delete-merged-branches.yml`, `promote-dev-to-stg.yml`, `.commitlintrc.json`), scope obligatorio y sin hooks locales en page |
+| back | #170 | ci: elimina `docs-sync.yml` y `.github/scripts/docs_sync.py` (sync a Drive), reemplazados por `terracore-docs` |
 | back | #166 | test: cubre la asignación de plan del tenant en todos los caminos reales |
 | back | #165 | docs: checkpoint con el estado de Claude y del CI de ramas |
 | back | #164 | ci: excluye PRs de Dependabot del auto-merge a `dev` |
@@ -72,4 +79,4 @@
 Entre 2026-08-05 y 2026-09-13 no hubo cambios funcionales en `dev` más allá de bumps de Dependabot. Bumps de Dependabot no listados individualmente.
 
 ---
-*Commits revisados: back `21a13a6`, front `702d943`, page `057bb0a`*
+*Sincronizado: 2026-09-23 | Commits revisados: back `fd5a8a5`, front `2fd0aad`, page `abbfd15`*

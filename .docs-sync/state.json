@@ -1,7 +1,16 @@
 {
   "sources": {
-    "terracore-back": { "branch": "dev", "sha": "21a13a613b93e1673916e58348effbae2434e30a" },
-    "terracore-front": { "branch": "dev", "sha": "702d943676ead4fa3be8de06278c8771fcfbc3ea" },
-    "terracore-page": { "branch": "dev", "sha": "057bb0a29c2757f80c1eed7ec4d6d878d4ad97b0" }
+    "terracore-back": {
+      "branch": "dev",
+      "sha": "fd5a8a5f1f0bcb9400b5ca71f2d3acd0a8cfc1a3"
+    },
+    "terracore-front": {
+      "branch": "dev",
+      "sha": "2fd0aada6eaf1016e1c6149c7f3d53383901e885"
+    },
+    "terracore-page": {
+      "branch": "dev",
+      "sha": "abbfd15daf2eb84594b6b779727dcfed3b6596c3"
+    }
   }
 }

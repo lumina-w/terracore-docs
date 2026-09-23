@@ -8,7 +8,14 @@ Cómo devolver producción a una versión estable anterior cuando un release a
 > una persona desde la UI de GitHub. Lo único automático es el deploy que
 > dispara cualquier push a `main` (ver "Qué pasa en el VPS").
 
-> Última actualización: 2026-09-23. Procedimiento verificado el 2026-09-18 contra `origin/main`; referencias (workflows, checks requeridos, `deploy.sh`, host del VPS) re-verificadas el 2026-09-23 contra `origin/dev` (back `21a13a6`, front `702d943`).
+> Última actualización: 2026-09-23. Procedimiento verificado el 2026-09-18 contra `origin/main`; referencias (workflows, checks requeridos, `deploy.sh`, host del VPS) re-verificadas el 2026-09-23 contra `origin/dev` (back `fd5a8a5`, front `2fd0aad`).
+
+> **Bloqueo vigente al 2026-09-23.** `automerge-dev.yml` ahora arma el auto-merge
+> con el secret `PROMOTE_TOKEN`, y según el `.claude/CHECKPOINT.md` de los tres
+> repos ese secret todavía no existe: el job falla con un error explícito y el PR
+> queda abierto. Mientras siga así, el paso 1 de "Los PRs y los merges" no ocurre
+> solo. En una emergencia, cuenta con que el merge del PR `revert/* -> dev` lo
+> tendrá que hacer una persona una vez los checks requeridos estén en verde.
 
 ## Resumen
 
@@ -173,9 +180,11 @@ Objetivo: un commit nuevo que deshace los cambios del release malo y llega a
 > tienen branch protection en los dos repos, con `enforce_admins` activo:
 > nadie, tampoco un admin, puede empujar directo ni mergear un PR con un check
 > requerido en rojo. Un PR `revert/* -> main` falla `validate-pr-base` (con
-> base `main` solo acepta head `stg`) y queda bloqueado igual que cualquier
-> otro PR. La decisión es: siempre `dev -> stg -> main`, sin excepción. Ese es
-> el único camino.
+> base `main` solo acepta head `stg`, o una rama cuyo árbol sea idéntico a
+> `stg` según `git diff --quiet`, excepción pensada solo para resolver
+> conflictos de promoción; un revert real nunca la cumple) y queda bloqueado
+> igual que cualquier otro PR. La decisión es: siempre `dev -> stg -> main`,
+> sin excepción. Ese es el único camino.
 
 ### Por qué no `git push --force`
 
@@ -266,7 +275,10 @@ Son tres PRs, en este orden:
    cuando los checks requeridos están en verde y la rama está al día; nadie
    lo mergea a mano. Si alguien mergeó a `dev` mientras tanto, trae
    `origin/dev` a la rama `revert/*`, vuelve a hacer push y espera otra ronda
-   de CI.
+   de CI. `automerge-dev.yml` es hoy un llamador de
+   `lumina-w/agents/.github/workflows/automerge-dev.yml@v4` y arma el merge con
+   `PROMOTE_TOKEN`: si el secret falta, el job falla y el PR queda abierto (ver
+   el bloqueo al inicio del documento).
 2. **`dev -> stg`.** `promote-dev-to-stg.yml` lo abre y mergea solo a las
    10:00 UTC (05:00 COT). En una emergencia no esperes: abre el PR
    `dev -> stg` a mano y lo mergea **una persona** desde la UI (`GITHUB`).
@@ -465,3 +477,6 @@ git diff "$STABLE" origin/main -- src/lib/db.ts
 
 Si la versión cambió, no hagas rollback de código del front: corrige hacia
 adelante.
+
+---
+*Sincronizado: 2026-09-23 | Commits revisados: back `fd5a8a5`, front `2fd0aad`*
