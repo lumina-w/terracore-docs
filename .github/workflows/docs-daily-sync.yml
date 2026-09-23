@@ -22,5 +22,4 @@ jobs:
     with:
       config_path: docs-sync.config.yml
       force: ${{ inputs.force || false }}
-      model: opus
     secrets: inherit
