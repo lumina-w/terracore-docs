@@ -109,37 +109,40 @@ El front no tiene tags de git.
 
 ### Backend
 
-`deploy.sh` etiqueta la imagen que estaba sirviendo como
-`backend-web:previous` antes de reconstruir. `web` no tiene `image:` en el
-compose, así que compose la llama `<proyecto>-web`, y el proyecto es `backend`
-(la carpeta del compose). `deploy.sh` lee el nombre del contenedor en marcha
-(`docker inspect --format '{{.Config.Image}}' terracore-web`), y si el deploy
-falla imprime estos mismos dos comandos. Volver a ella:
+Before building, `deploy.sh` points `terracore-web:previous` at the image
+`terracore-web` is running (`tag_rollback_image` in `ops/deploy-lib.sh`).
+`web`, `scheduler`, `celery` and `celery-beat` all run one image,
+`terracore-web:latest` (`image:` in `docker-compose.prod.yml`), so rolling back
+that tag rolls back all four. Only tags are used as sources, never an image ID
+read off a container: on 2026-09-23 the ID prod was running had been pruned
+and `docker tag <id>` aborted the deploy with `No such image`. If there is no
+rollback image the deploy fails before touching anything, unless it is re-run
+with `ALLOW_NO_ROLLBACK=1`. If the deploy fails its health check it prints
+these same commands. Going back:
 
 ```bash
-# VPS
-docker image inspect backend-web:previous --format '{{.Id}} {{.Created}}'   # debe existir
-docker tag backend-web:previous backend-web:latest
-docker compose -f /home/terracore/backend/docker-compose.prod.yml up -d --no-deps web
+# VPS, as deploy
+docker image inspect terracore-web:previous --format '{{.Id}} {{.Created}}'   # must exist
+docker tag terracore-web:previous terracore-web:latest
+docker compose -f /home/terracore/backend/docker-compose.prod.yml \
+  up -d --no-deps --force-recreate web scheduler celery celery-beat
 curl -fsS -k -H "Host: terracoreapp.co" https://127.0.0.1/api/v1/health/
 ```
 
-> **Requiere `fix/rollback-image-tag` en `main`.** Hasta entonces, el
-> `deploy.sh` de `main` etiqueta como `terracore-web:previous` (el origen es el
-> mismo, solo cambia el nombre), y el primer comando es
-> `docker tag terracore-web:previous backend-web:latest`. El comando de
-> rollback que imprimía ese `deploy.sh` al fallar está roto: pasa un ID de
-> imagen como destino de `docker tag`. No lo uses.
+`--force-recreate` is required: a plain `up -d` left every container
+"Running" on the old image on 2026-09-21.
 
-Límites:
+> **Requires `fix/deploy-rollback-image-tags` on `main`.** Until then, `main`'s
+> `deploy.sh` tags `backend-web:previous` from the running image ID, which
+> fails when that ID was pruned, and never recreates the containers.
 
-- `previous` es solo la imagen **del deploy inmediatamente anterior**. Si
-  hubo dos deploys desde la versión estable, esto no te lleva a ella: salta al
-  nivel 2.
-- Solo cambia `web`. Hoy el `deploy.sh` de `main` no reconstruye `scheduler`,
-  `celery` ni `celery-beat`, así que esos no cambiaron con el release malo. En
-  `dev` ya los reconstruye en cada deploy: cuando eso llegue a `main`, el
-  nivel 1 los deja corriendo el código del release malo.
+Limits:
+
+- `previous` is only the image **of the immediately preceding deploy**. If
+  there were two deploys since the stable version, this does not reach it: go
+  to level 2.
+- The nightly `docker image prune -af` on the VPS deletes `:previous`, since
+  no container uses it. The cron must run without `-a` for this level to work.
 - Si el release malo aplicó migraciones, la imagen vieja corre contra el
   esquema nuevo. Ver "Base de datos".
 
@@ -305,12 +308,14 @@ Al mergear el PR `stg -> main`, el push a `main` dispara solo el deploy:
 - **Backend:** `cd-production.yml` corre `pytest` y, si pasa, entra por SSH
   y ejecuta en `/home/terracore`:
   `git fetch origin main && git reset --hard origin/main && bash deploy.sh`.
-  `deploy.sh` etiqueta la imagen actual como `previous`, reconstruye `web` y
-  `nginx`, **hace un `pg_dump` antes de migrar**, corre `migrate`, reinicia
-  `web` y verifica `/api/v1/health/`.
+  `deploy.sh` tags the running image as `terracore-web:previous`, rebuilds
+  `web` and `nginx`, **runs a `pg_dump` before migrating**, runs `migrate`,
+  force-recreates `web`, `scheduler`, `celery` and `celery-beat` and checks
+  `/api/v1/health/`.
 - **Frontend:** `cd-production.yml` construye y publica
-  `main-<sha del merge commit en main>` en GHCR y avisa al back, que actualiza
-  `FRONT_IMAGE_TAG` y hace `docker compose up -d`.
+  `main-<sha del merge commit en main>` en GHCR y avisa al back, which pulls
+  the digest with a short-lived GHCR login, updates `FRONT_IMAGE_TAG` and
+  recreates only `front`.
 
 Sin GitHub Actions no se puede mergear ningún PR, porque los checks
 requeridos nunca llegan a reportar: en ese caso la única opción es el nivel 1.
