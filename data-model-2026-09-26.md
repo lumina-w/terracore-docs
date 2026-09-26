@@ -1,7 +1,7 @@
 # TerraCore - Data Model
 
-> Última actualización: 2026-09-23
-> Fuente: `backend/*/models.py` en `origin/dev` de terracore-back (`fd5a8a5`). Los modelos de Django son la fuente de verdad del schema; este doc es la vista liviana.
+> Última actualización: 2026-09-26
+> Fuente: `backend/*/models.py` en `origin/dev` de terracore-back (`a51ef5e`). Los modelos de Django son la fuente de verdad del schema; este doc es la vista liviana.
 > Reemplaza a `data-model-jul-24.md` y `data-model-ago-04.md`.
 
 ## Convenciones
@@ -25,11 +25,11 @@
 | facilities | `UserFacilityPermission` | Acceso de un usuario a una sede | único `(user, facility)`; campo `role` reservado sin uso |
 | animals | `Animal` | Ganado individual | único `(tenant, code)`; FK opcional `facility`; `location` texto libre convive; índice `(tenant, -created_at)` |
 | crops | `Crop` | Cultivo | `type` platano/cacao/maiz/cafe/otro; `status` activo/cosechado/perdido/otro; `area_hectares`, `planting_date`; FK opcional `facility`; único `(tenant, code)`; índice `(tenant, -created_at)` |
-| inventory | `Supply` | Insumo con stock | FK a Tenant |
-| inventory | `StockMovement` | Entrada/salida de insumo | FK a Supply; índices `(tenant, -created_at)`, `(supply, -created_at)` |
+| inventory | `Supply` | Insumo con stock | FK a Tenant; `quantity` es de solo escritura al crear (vía `create_supply()`, deja un movimiento "Inventario inicial"); después el stock solo cambia por `StockMovement` |
+| inventory | `StockMovement` | Entrada/salida de insumo | FK a Supply; índices `(tenant, -created_at)`, `(supply, -created_at)`; un operador solo edita/revierte sus propios movimientos dentro de una ventana de 10 min (`MOVEMENT_EDIT_WINDOW`) |
 | inventory | `Tool` | Equipo | FK a Tenant |
 | production | `ProductionBatch` | Lote de producción | 11 `product_type`; FK opcional `facility`; FK opcional `crop` (SET_NULL); único `(tenant, batch_code)`; índice `(tenant, -date)` |
-| health | `VaccineRecord` | Registro de vacunación (subsistema activo) | índices `(tenant, -applied_at)`, `(tenant, expires_at)` |
+| health | `VaccineRecord` | Registro de vacunación (subsistema activo) | índices `(tenant, -applied_at)`, `(tenant, expires_at)`; `quantity_used` (decimal, nullable, migración `0010`) registra cuánto insumo se descontó al crear el registro, sin conexión con `LoteCost.health_cost` |
 | health | `Vacuna`, `RegistroVacunacion`, `DosisVacunacion` | Subsistema viejo | Modelos y ViewSets presentes, **sin ruta en `api_router.py`**; eliminación pendiente (TODO #55) |
 | finance | `FinancialStatement` | P&L por período (snapshot) | único `(tenant, period_start, period_end, period_type)`; `plan_level` |
 | finance | `LoteCost` | Costo y margen por lote | 1:1 con ProductionBatch; `labor_cost`, `health_cost` en 0 |
@@ -44,19 +44,25 @@
 
 ## Almacenamiento fuera del backend
 
-La landing (`terracore-page`) guarda sus leads en una base propia, sin relación con el multitenant del back.
+La landing (`terracore-page`) guarda sus leads en una base propia, sin relación con el multitenant del back de TerraCore.
+
+**Cambio de esquema (#111, 2026-09-24):** la tabla dejó de ser exclusiva de `terracore-page`. Ahora es una tabla compartida del Supabase de producción de lumina-w, usada también por `okroot-page` y `luminaw-page`; el DDL (`supabase/leads.sql`) es byte-idéntico en los tres repos.
 
 | Almacén | Tabla | Campos | Reglas |
 |---|---|---|---|
-| Supabase (Postgres) | `public.terracore_leads` | `id` (uuid, default `gen_random_uuid()`), `created_at` (timestamptz), `nombre`, `email`, `whatsapp`, `empresa`, `region`, `tamano_operacion`, `tipo_consulta` (todos `text not null`), `fuente`, `user_agent`, `ip` (opcionales) | RLS activo y sin políticas: solo escribe y lee el servidor con la llave `service_role`. Índice `terracore_leads_created_at_idx` por `created_at desc` |
+| Supabase (Postgres, proyecto compartido lumina-w) | `public.leads` (antes `public.terracore_leads`) | `id` (uuid), `created_at` (timestamptz), `product` (`terracore`/`okroot`/`luminaw`, fijado por el servidor), `name`, `email`, `phone`, `company`, `region`, `operation_size` (`small`/`medium`/`large`), `source` (derivado del Referer), `locale` (null por ahora), `consent_at` (fijado por el servidor), `user_agent` (opcional) | Único `(product, email)`: un repetido responde `200 {ok:true, duplicate:true}` sin fila nueva (antes 502). RLS activo, sin políticas, y con `revoke all ... from anon, authenticated` explícito. Ya no se guarda `ip`. Campos en inglés (antes español); ya no existe `tipo_consulta` |
 
-DDL en `terracore-page/supabase/schema.sql`, aplicado a mano una vez. Escribe `api/lead.ts` (Vercel Function) por la API REST de Supabase. Sin `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` el endpoint responde 500 y no guarda nada; si Supabase rechaza el insert responde 502. El aviso por Resend es best-effort y no se persiste.
+Cambios de comportamiento en `api/lead.ts` (Vercel Function, sin dependencias npm):
+- `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` ahora solo se configuran en Vercel Production; en cualquier otro entorno (incluido stg, que ya no tiene proyecto Supabase propio) responde `503 storage_disabled` aunque las variables estuvieran presentes.
+- Rechaza la petición si `consent !== true` (antes no exigía consentimiento explícito).
+- El aviso por correo pasó de Resend a **Brevo** (`BREVO_API_KEY`, endpoint `https://api.brevo.com/v3/smtp/email`, #101); sigue siendo best-effort y no se persiste. `CONTACT_TO`/`CONTACT_FROM` se mantienen, `CONTACT_FROM` ahora se parsea a `{name, email}` para el formato de Brevo.
 
 ## Observaciones
 
 - Datos de trial/suscripción viven en dos niveles: `Tenant` (`billing_status`, `trial_ends_at`) y `User` (`trial_*`, `subscription_status`). El plan ya se consolidó en `Tenant`; el resto no.
-- `FinancialStatement` y `LoteCost` no usan soft-delete (snapshots regenerables).
+- `FinancialStatement` y `LoteCost` no usan soft-delete (snapshots regenerables). `finance/summary/` y `finance/statements/` ahora excluyen explícitamente filas con soft-delete al calcular el P&L (#198).
+- `FinancialStatement.plan_level`: los campos que expone `statements/` dependen ahora del menor entre el `plan_level` guardado en la fila y el plan actual del tenant (antes solo del plan actual), así una fila generada en Semilla no muestra columnas Profesional/Enterprise en $0 tras un upgrade (#198).
 - Cancelación programada: `POST/DELETE /api/v1/billing/cancel/` con `IsAdminRole` (admin del tenant); la tarea diaria `apply_scheduled_cancellations` aplica el corte sin borrar datos.
 
 ---
-*Sincronizado: 2026-09-23 | Commits revisados: back `fd5a8a5`, page `abbfd15`*
+*Sincronizado: 2026-09-26 | Commits revisados: back `a51ef5e`, page `a5e37fe`*

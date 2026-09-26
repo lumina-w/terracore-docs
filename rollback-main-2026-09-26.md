@@ -8,14 +8,19 @@ Cómo devolver producción a una versión estable anterior cuando un release a
 > una persona desde la UI de GitHub. Lo único automático es el deploy que
 > dispara cualquier push a `main` (ver "Qué pasa en el VPS").
 
-> Última actualización: 2026-09-23. Procedimiento verificado el 2026-09-18 contra `origin/main`; referencias (workflows, checks requeridos, `deploy.sh`, host del VPS) re-verificadas el 2026-09-23 contra `origin/dev` (back `fd5a8a5`, front `2fd0aad`).
+> Última actualización: 2026-09-26. Procedimiento verificado el 2026-09-18 contra `origin/main`; referencias (workflows, checks requeridos, `deploy.sh`, host del VPS) re-verificadas el 2026-09-26 contra `origin/dev` (back `a51ef5e`, front `1171c65`).
 
-> **Bloqueo vigente al 2026-09-23.** `automerge-dev.yml` ahora arma el auto-merge
-> con el secret `PROMOTE_TOKEN`, y según el `.claude/CHECKPOINT.md` de los tres
-> repos ese secret todavía no existe: el job falla con un error explícito y el PR
-> queda abierto. Mientras siga así, el paso 1 de "Los PRs y los merges" no ocurre
-> solo. En una emergencia, cuenta con que el merge del PR `revert/* -> dev` lo
+> **Bloqueo posiblemente parcial al 2026-09-26.** `automerge-dev.yml` arma el
+> auto-merge con el secret `PROMOTE_TOKEN`. Según el `.claude/CHECKPOINT.md`
+> interno del back (fechado 2026-09-23, previo al rango revisado hoy), ese
+> secret ya existiría ahí; **no hay evidencia directa** (sin acceso a la API de
+> GitHub en este sync) y sigue sin confirmarse en front y page. Mientras no se
+> confirme en los tres repos, cuenta con que el paso 1 de "Los PRs y los
+> merges" puede no ocurrir solo, y que el merge del PR `revert/* -> dev` lo
 > tendrá que hacer una persona una vez los checks requeridos estén en verde.
+> Los nombres de esos checks cambiaron: varios workflows ahora son llamadores
+> de `lumina-w/agents@v4` y el check se reporta como `"<job llamador> /
+> <nombre del job>"` (ver "Los PRs y los merges").
 
 ## Resumen
 
@@ -298,6 +303,18 @@ Los tres exigen en verde los mismos checks requeridos:
 informativos (CodeQL, bandit, pip-audit, npm audit, Claude Code Review) no
 bloquean.
 
+> Desde el 2026-09-25, `commit-lint.yml`, `pr-title.yml`, `validate-pr-base.yml`,
+> `promote-dev-to-stg.yml`, el job de gitleaks de `ci.yml`/`security.yml` y
+> CodeQL pasaron a ser llamadores delgados de `lumina-w/agents/.github/workflows/*@v4`.
+> El nombre de check que reporta GitHub cambió a `"<job llamador> / <nombre del
+> job>"` (por ejemplo `gitleaks / Secret scan (gitleaks)`). Si branch protection
+> todavía apunta a los nombres viejos, el check requerido nunca se satisface y
+> el PR queda bloqueado aunque el job pase; confírmalo antes de depender de
+> este flujo en una emergencia. La mayoría de estos jobs, además, ya corre en
+> un runner self-hosted efímero de la org (no `ubuntu-latest`); el job de
+> lint/test con Postgres y el build de Docker del back siguen en
+> `ubuntu-latest`, igual que los pasos de deploy por SSH de `cd-*.yml`.
+
 Si un check requerido falla por algo ajeno al revert (un test intermitente,
 un fallo de infraestructura), la única salida es re-ejecutarlo o arreglarlo.
 
@@ -484,4 +501,4 @@ Si la versión cambió, no hagas rollback de código del front: corrige hacia
 adelante.
 
 ---
-*Sincronizado: 2026-09-23 | Commits revisados: back `fd5a8a5`, front `2fd0aad`*
+*Sincronizado: 2026-09-26 | Commits revisados: back `a51ef5e`, front `1171c65`*
