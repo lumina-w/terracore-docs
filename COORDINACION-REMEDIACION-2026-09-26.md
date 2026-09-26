@@ -11,8 +11,8 @@
 
 | tarea | agente | rama | worktree | archivos | estado | pr |
 |---|---|---|---|---|---|---|
-| F0 Seguridad post-ronda1 (back) | F0 Seguridad post-ronda1 | fix/seguridad-post-ronda1-back-2026-09 | /home/user/wt/fix__seguridad-post-ronda1-back-2026-09 | back: core/middleware.py, accounts/views.py (logout), config/settings/base.py (throttle auth_logout), billing/services.py + billing/views.py, sync/services.py, tests nuevos, docs/API.md (secciones logout/billing/sync), CLAUDE.md (lista AllowAny) | PR abierto | https://github.com/lumina-w/terracore-back/pull/209 |
-| F0 Seguridad post-ronda1 (front) | F0 Seguridad post-ronda1 | fix/seguridad-post-ronda1-back-2026-09 | /home/user/wt/fix__seguridad-post-ronda1-back-2026-09-front | front: src/hooks/useInsumos.ts (adjust offline manda quantity_base + adjustment_id), src/lib/outbox.ts (conserva quantity_base al fusionar), src/lib/sync.ts (rebase tras push en vuelo), tests | PR abierto | https://github.com/lumina-w/terracore-front/pull/171 |
+| F0 Seguridad post-ronda1 (back) | F0 Seguridad post-ronda1 | fix/seguridad-post-ronda1-back-2026-09 | /home/user/wt/fix__seguridad-post-ronda1-back-2026-09 | back: core/middleware.py, accounts/views.py (logout), config/settings/base.py (throttle auth_logout), billing/services.py + billing/views.py, sync/services.py, tests nuevos, docs/API.md (secciones logout/billing/sync), CLAUDE.md (lista AllowAny) | mergeado | https://github.com/lumina-w/terracore-back/pull/209 |
+| F0 Seguridad post-ronda1 (front) | F0 Seguridad post-ronda1 | fix/seguridad-post-ronda1-back-2026-09 | /home/user/wt/fix__seguridad-post-ronda1-back-2026-09-front | front: src/hooks/useInsumos.ts (adjust offline manda quantity_base + adjustment_id), src/lib/outbox.ts (conserva quantity_base al fusionar), src/lib/sync.ts (rebase tras push en vuelo), tests | mergeado | https://github.com/lumina-w/terracore-front/pull/171 |
 | Animales R2 (front) | pendiente | fix/animales-front-r2-2026-09 | /home/user/wt/fix__animales-front-r2-2026-09 | front: features/animales/, hooks/useAnimales.ts | pendiente | |
 | Cultivos R2 (front) | pendiente | fix/cultivos-front-r2-2026-09 | /home/user/wt/fix__cultivos-front-r2-2026-09 | front: features/cultivos/, hooks/useCultivos.ts | pendiente | |
 | Cultivos R2 (back) | pendiente | fix/cultivos-back-r2-2026-09 | /home/user/wt/fix__cultivos-back-r2-2026-09 | back: crops/ (solo si la búsqueda por note no existe) | pendiente | |
@@ -34,3 +34,4 @@
 ## Bitácora
 
 - 2026-09-26 03:58 Tabla creada. Fase 0 arranca.
+- 2026-09-26 04:21 F0 mergeada (back #209, front #171). Arranca Fase 1. useInsumos.ts ya trae el cambio de F0 (adjust offline con quantity_base): Inventario R2 parte de ahí.
