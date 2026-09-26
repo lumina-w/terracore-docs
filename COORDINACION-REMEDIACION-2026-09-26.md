@@ -1,0 +1,36 @@
+# Coordinación de la remediación 2026-09-26 (ronda 2)
+
+- Fuente: `terracore-auditoria-endpoints-2026-09-25.md` (back @ `d2056df`, front @ `2fc9c65`) más los hallazgos nuevos del reporte final de la ronda 1.
+- Punto de partida: `dev` de terracore-back @ `c71b810`, `dev` de terracore-front @ `7d9ce9b`. La ronda 1 (`COORDINACION-REMEDIACION-2026-09-25.md`) es historial cerrado: no se edita.
+- Cada agente actualiza su fila con `/home/user/.tc-tools/coord.py "<tarea>" <columna> "<valor>"` (columnas: agente, rama, worktree, archivos, estado, pr). No editar a mano: el script toma un lock.
+- Estados: pendiente, en progreso, PR abierto, checks verdes, mergeado, no aplica, bloqueado (motivo).
+- Antes de escribir un archivo, revisar esta tabla y la sección "Propiedad de archivos compartidos".
+- Orden: la Fase 0 se mergea a `dev` antes de que arranque la Fase 1.
+
+## Tareas
+
+| tarea | agente | rama | worktree | archivos | estado | pr |
+|---|---|---|---|---|---|---|
+| F0 Seguridad post-ronda1 (back) | F0 Seguridad post-ronda1 | fix/seguridad-post-ronda1-back-2026-09 | /home/user/wt/fix__seguridad-post-ronda1-back-2026-09 | back: core/middleware.py (tenant del JWT), accounts/ (logout), billing/ (reactivación), sync/ (ajuste de stock) | en progreso |  |
+| F0 Seguridad post-ronda1 (front) | pendiente | fix/seguridad-post-ronda1-back-2026-09 | /home/user/wt/fix__seguridad-post-ronda1-back-2026-09-front | front: solo si el punto 4 se resuelve en el cliente | pendiente | |
+| Animales R2 (front) | pendiente | fix/animales-front-r2-2026-09 | /home/user/wt/fix__animales-front-r2-2026-09 | front: features/animales/, hooks/useAnimales.ts | pendiente | |
+| Cultivos R2 (front) | pendiente | fix/cultivos-front-r2-2026-09 | /home/user/wt/fix__cultivos-front-r2-2026-09 | front: features/cultivos/, hooks/useCultivos.ts | pendiente | |
+| Cultivos R2 (back) | pendiente | fix/cultivos-back-r2-2026-09 | /home/user/wt/fix__cultivos-back-r2-2026-09 | back: crops/ (solo si la búsqueda por note no existe) | pendiente | |
+| Producción R2 (front) | pendiente | fix/produccion-front-r2-2026-09 | /home/user/wt/fix__produccion-front-r2-2026-09 | front: features/produccion/, hooks/useProduccion.ts | pendiente | |
+| Inventario R2 (front) | pendiente | fix/inventario-front-r2-2026-09 | /home/user/wt/fix__inventario-front-r2-2026-09 | front: features/insumos/, features/herramientas/, components/Insumos/, components/supplies/, MovimientosTable.tsx, hooks/useInsumos.ts, hooks/useHerramientas.ts | pendiente | |
+| Inventario R2 (back) | pendiente | fix/inventario-back-r2-2026-09 | /home/user/wt/fix__inventario-back-r2-2026-09 | back: inventory/ (solo si se decide validar autoría y ventana de movimientos) | pendiente | |
+| Salud Animal R2 (front) | pendiente | fix/salud-animal-front-r2-2026-09 | /home/user/wt/fix__salud-animal-front-r2-2026-09 | front: features/salud-animal/, hooks/useSaludAnimal.ts | pendiente | |
+| Billing R2 (front) | pendiente | fix/billing-front-r2-2026-09 | /home/user/wt/fix__billing-front-r2-2026-09 | front: features/billing/, components/billing/, hooks/useBilling.ts | pendiente | |
+| Notificaciones R2 (front) | pendiente | fix/notificaciones-front-r2-2026-09 | /home/user/wt/fix__notificaciones-front-r2-2026-09 | front: components/Notificacion*, components/NotificationDetailModal.tsx, features/notifications/, hooks/useNotifications.ts | pendiente | |
+| Exports R2 (back) | pendiente | fix/exports-back-r2-2026-09 | /home/user/wt/fix__exports-back-r2-2026-09 | back: exports/ | pendiente | |
+
+## Propiedad de archivos compartidos
+
+- Flujo de exportación del front (`components/ExportRequestModal.tsx`, y el servicio/hook de exports que use): dueño **Animales R2 (front)**. Inventario R2 y Producción R2 lo reutilizan sin editarlo; si necesitan un cambio ahí, lo reportan y esperan a que Animales R2 esté mergeado.
+- Mostrar/asignar sede en tablas y CSV (Animales, Producción, Inventario): cada tarea lo resuelve dentro de su propia carpeta de feature. No se crean componentes ni helpers compartidos nuevos en `components/` o `lib/` para esto.
+- `components/layout/`, `App.tsx`, `lib/offlineMutation.ts`, `lib/sync.ts`, `lib/db.ts`, `lib/apiError.ts`: nadie los edita en la Fase 1. Si hace falta, se reporta.
+- Backend: Exports R2 solo `exports/`; Inventario R2 (back) solo `inventory/`; Cultivos R2 (back) solo `crops/`. `core/permissions.py` no se edita: si hace falta un permiso nuevo, se define en la app.
+
+## Bitácora
+
+- 2026-09-26 03:58 Tabla creada. Fase 0 arranca.
