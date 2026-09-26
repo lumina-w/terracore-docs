@@ -11,8 +11,8 @@
 
 | tarea | agente | rama | worktree | archivos | estado | pr |
 |---|---|---|---|---|---|---|
-| F0 Seguridad post-ronda1 (back) | F0 Seguridad post-ronda1 | fix/seguridad-post-ronda1-back-2026-09 | /home/user/wt/fix__seguridad-post-ronda1-back-2026-09 | back: core/middleware.py (tenant del JWT), accounts/ (logout), billing/ (reactivación), sync/ (ajuste de stock) | en progreso |  |
-| F0 Seguridad post-ronda1 (front) | pendiente | fix/seguridad-post-ronda1-back-2026-09 | /home/user/wt/fix__seguridad-post-ronda1-back-2026-09-front | front: solo si el punto 4 se resuelve en el cliente | pendiente | |
+| F0 Seguridad post-ronda1 (back) | F0 Seguridad post-ronda1 | fix/seguridad-post-ronda1-back-2026-09 | /home/user/wt/fix__seguridad-post-ronda1-back-2026-09 | back: core/middleware.py, accounts/views.py (logout), config/settings/base.py (throttle auth_logout), billing/services.py + billing/views.py, sync/services.py, tests nuevos, docs/API.md (secciones logout/billing/sync), CLAUDE.md (lista AllowAny) | en progreso |  |
+| F0 Seguridad post-ronda1 (front) | F0 Seguridad post-ronda1 | fix/seguridad-post-ronda1-back-2026-09 | /home/user/wt/fix__seguridad-post-ronda1-back-2026-09-front | front: src/hooks/useInsumos.ts (adjust offline manda quantity_base + adjustment_id), src/lib/outbox.ts (conserva quantity_base al fusionar), src/lib/sync.ts (rebase tras push en vuelo), tests | en progreso |  |
 | Animales R2 (front) | pendiente | fix/animales-front-r2-2026-09 | /home/user/wt/fix__animales-front-r2-2026-09 | front: features/animales/, hooks/useAnimales.ts | pendiente | |
 | Cultivos R2 (front) | pendiente | fix/cultivos-front-r2-2026-09 | /home/user/wt/fix__cultivos-front-r2-2026-09 | front: features/cultivos/, hooks/useCultivos.ts | pendiente | |
 | Cultivos R2 (back) | pendiente | fix/cultivos-back-r2-2026-09 | /home/user/wt/fix__cultivos-back-r2-2026-09 | back: crops/ (solo si la búsqueda por note no existe) | pendiente | |
