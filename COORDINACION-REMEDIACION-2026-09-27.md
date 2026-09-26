@@ -11,7 +11,7 @@
 
 | tarea | agente | rama | worktree | archivos | estado | pr |
 |---|---|---|---|---|---|---|
-| F0 Billing riesgos (back) |  | fix/billing-riesgos-ronda3-back-2026-09 | /home/user/wt/fix__billing-riesgos-ronda3-back-2026-09 | back: billing/tasks.py, billing/services.py, billing/views.py, billing/models.py + migración (si hace falta estado intermedio), inventory/ (decrease_supply_stock), core/middleware.py, tests, docs/API.md (secciones afectadas), CLAUDE.md (si una afirmación deja de ser cierta) | pendiente |  |
+| F0 Billing riesgos (back) | F0 Billing riesgos (back) | fix/billing-riesgos-ronda3-back-2026-09 | /home/user/wt/fix__billing-riesgos-ronda3-back-2026-09 | back: billing/services.py, billing/tasks.py, billing/views.py, core/middleware.py, inventory/services.py, tests (test_billing, test_billing_reactivation, test_tenant_token_claims, test_insufficient_stock_contract), docs/API.md. Sin migración. | mergeado | https://github.com/lumina-w/terracore-back/pull/213 |
 | Cultivos R3 export admin (front) |  | fix/cultivos-export-front-r3-2026-09 | /home/user/wt/fix__cultivos-export-front-r3-2026-09 | front: features/cultivos/cultivos-page.tsx, tests | pendiente |  |
 | Sync R3 conflicto (front) |  | fix/sync-conflicto-front-r3-2026-09 | /home/user/wt/fix__sync-conflicto-front-r3-2026-09 | front: lib/sync.ts, lib/outbox.ts (si hace falta), tests | pendiente |  |
 | Inventario R3 (front) |  | fix/inventario-front-r3-2026-09 | /home/user/wt/fix__inventario-front-r3-2026-09 | front: features/insumos/, features/herramientas/, tests | pendiente |  |
@@ -34,3 +34,6 @@
 ## Bitácora
 
 - 2026-09-26 21:52 Tabla creada. Fase 0 arranca.
+
+- 2026-09-26 22:09 F0 Billing riesgos (back): PR #213 abierto (756c374). Punto 1: guard sobre Payment PENDING (sin estado nuevo ni migración), plazo 3 días y luego ERROR + past_due. Punto 2: política (a) pago tardío anula la cancelación aplicada; la cancelación no se borra, su fecha efectiva pasa al final del período pagado ((b) no implementable: no hay integración de reembolso/anulación Wompi). Punto 5: sin excepción staff (ningún staff sin tenant obtiene JWT utilizable). Esperando CI.
+- 2026-09-26 22:18 F0 mergeada (back #213, merged_at 2026-09-26T22:18:12Z verificado por API). Arranca Fase 1.
