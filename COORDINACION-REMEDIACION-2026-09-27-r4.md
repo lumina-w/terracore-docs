@@ -11,7 +11,7 @@
 
 | tarea | agente | rama | worktree | archivos | estado | pr |
 |---|---|---|---|---|---|---|
-| F0 Billing ronda 4 (back) |  | fix/billing-ronda4-back-2026-09 |  | back: billing/, accounts/serializers.py, inventory/views.py, docs/API.md (Caso 3 y secciones de billing), tests | pendiente |  |
+| F0 Billing ronda 4 (back) | F0 Billing ronda 4 (back) | fix/billing-ronda4-back-2026-09 | /home/user/wt/fix__billing-ronda4-back-2026-09 | back: billing/services.py, billing/tasks.py, accounts/serializers.py, inventory/views.py, docs/API.md (Caso 3, movements reverse, secciones de billing), docs/DEPLOYMENT.md (Troubleshooting: doble cobro), tests (test_billing.py, test_billing_reactivation.py, test_insufficient_stock_contract.py) | mergeado | https://github.com/lumina-w/terracore-back/pull/215 |
 | Insumos repetidos (back) |  | fix/insumos-repetidos-back-r4-2026-09 |  | back: production/views.py (create), production/services.py, sync/services.py, tests | pendiente |  |
 | Version REST (back) |  | fix/version-rest-back-r4-2026-09 |  | back: core/mixins.py, ViewSets de los 10 modelos (solo camino de update), tests | pendiente |  |
 | Sync R4 (front) |  | fix/sync-front-r4-2026-09 |  | front: lib/sync.ts, test/sync.test.ts | pendiente |  |
@@ -31,3 +31,5 @@
 
 
 - 2026-09-27 00:31 Tabla creada. Fase 0 arranca.
+- 2026-09-27 00:46 F0 Billing ronda 4 (back): PR #215 abierto (0525e64), auto-merge armado. Esperando CI.
+- 2026-09-27 00:56 F0 mergeada (back #215, merged_at 2026-09-27T00:56:09Z verificado por API, squash). Arranca Fase 1 (5 tareas en paralelo).
