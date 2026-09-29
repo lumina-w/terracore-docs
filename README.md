@@ -2,7 +2,10 @@
 
 Documentación oficial de TerraCore (Lúmina W). Fuente de verdad: rama `dev` de `terracore-back`, `terracore-front` y `terracore-page`.
 
+> Última actualización: 2026-09-29
+
 - Un archivo vigente por tipo, nombrado `<tipo>-YYYY-MM-DD.md` (fecha de la última actualización real).
+- `docs/brand.md` y `docs/commercial.md` son documentos vivos, sin fecha en el nombre (la fecha va en su cabecera). No están en la lista `managed` de `docs-sync.config.yml`: el sync no los edita.
 - Se actualiza cada día a las 06:00 (America/Bogota) con `.github/workflows/docs-daily-sync.yml`, que llama al workflow reutilizable `lumina-w/agents/.github/workflows/docs-sync.yml@v4`.
 - Config del proyecto: `docs-sync.config.yml`. Estado del último sync: `.docs-sync/state.json`. Último reporte: `.docs-sync/last-report.md`.
 - `business-model` es protegido: el job nunca lo edita.
