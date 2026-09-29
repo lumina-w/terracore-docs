@@ -1,8 +1,28 @@
 # TerraCore - Changelog
 
-> Última actualización: 2026-09-26
+> Última actualización: 2026-09-29
 > Fuente: `git log origin/dev` de cada repo. El job diario agrega arriba una entrada por día con cambios.
 > Esta primera versión cubre desde 2026-08-04 (último doc previo) hasta hoy. Fecha = fecha del commit en `dev`.
+
+## 2026-09-29
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-back | #217 | fix(core): bump version on rest updates for sync conflicts |
+| terracore-back | #216 | fix(api): validate repeated supplies by total in batches |
+| terracore-back | #215 | fix(billing): retry failed trial charges and flag double payments |
+| terracore-back | #214 | ci(ci): call the shared Django CI workflow |
+| terracore-back | #213 | fix(billing): close charge, cancellation and license races |
+| terracore-front | #189 | fix(core): keep in-flight edits on sync rejects and readonly pull |
+| terracore-front | #188 | feat(ui): add animal health csv export via approval |
+| terracore-front | #187 | fix(ui): sort production batches by owner name |
+| terracore-front | #186 | fix(ui): keep decimals in stock filters, add csv facility |
+| terracore-front | #185 | fix(ui): send facility on batch csv import, fix owner filter |
+| terracore-front | #184 | fix(core): keep in-flight edits when sync push conflicts |
+| terracore-front | #181 | ci(config): call shared CI and use dev-standards commitlint |
+| terracore-front | #182 | fix(ui): route admin crop export through approval |
+| terracore-front | - | fix(ui): align animal csv template and import result type |
+| terracore-page | #118 | ci(config): call shared CI/Lighthouse and dev-standards commitlint |
 
 ## 2026-09-26
 
