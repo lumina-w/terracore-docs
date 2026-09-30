@@ -10,6 +10,15 @@ Documentación oficial de TerraCore (Lúmina W). Fuente de verdad: rama `dev` de
 - Espejo de solo lectura en Google Drive (`terracore/terracore-docs`), actualizado tras cada merge del sync. Drive nunca se edita a mano.
 - Qué corre solo y qué hace una persona (sync, dev agent, auto-merge, limpieza, promociones): `git-flow-*.md` en `lumina-w/luminaw-docs`, sección "Automatizaciones".
 
+## Guías escritas a mano
+
+Estos documentos no están en la lista `managed` de `docs-sync.config.yml`: el sync no los actualiza, se mantienen en PR. Si cambian el código o la operación, actualízalos en el mismo cambio.
+
+- `guia-desarrollo-*.md`: flujo de ramas y promociones, trampas del CI, cómo probar y convenciones de dominio de las rondas 5 y 6.
+- `operaciones-*.md`: estado del deploy a stg y producción, Celery, logs, backups, qué verificar en el VPS y qué decidir antes del primer cliente.
+- `hallazgos-abiertos-*.md`: deuda técnica y riesgos abiertos por prioridad.
+- `COORDINACION-REMEDIACION-*.md`: historial de las rondas de remediación (cerradas, no se editan).
+
 ## Cómo funciona el sync
 
 | Caso | Qué pasa | Costo |
