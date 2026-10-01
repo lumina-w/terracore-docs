@@ -36,6 +36,16 @@ Read-only checks run by the VPS session and reported back; they changed nothing.
   - Access tests, without reading contents: `gh-runner` reads and writes both `.env` files and reads both compose files; `docker compose config --quiet` of stg passes as `gh-runner`; `nobody` reads and writes none; `deploy` reads and writes both. `/home/deploy` holds only `certs-stg` (no symlinks, no checkout), so nothing of TerraCore passes through it.
   - Not yet exercised: a real front dispatch to production without those entries. The first one is the real test; if it fails on permissions, restore the entry with `setfacl -m u:gh-runner:rwx <backend directory>`.
 
+## Preparing production (2026-10-01)
+
+Production is being prepared, not opened. The checklist, with who decides each item, is `terracore-back/docs/PRODUCTION_READINESS.md` (back PR #247); the commands are in `terracore-back/docs/DEPLOYMENT.md`, section "Moving production to the isolated stack". Facts that shape it:
+
+- `main` is behind `stg` on both repos. On the back it has no digest support in `deploy.sh`, no `image` job in `cd-production.yml` and no `name:` in `docker-compose.prod.yml`; on the front it differs from `stg` in about 100 files. Both `stg -> main` merges are made by hand by the founder.
+- The first push to `main` of the back builds and publishes the image, and its `deploy` job stops at the project guard of `deploy.sh` until the move runs. That red job is expected.
+- The 2026-09-30 audit found `FRONT_IMAGE_TAG` in the production `.env` to be an image ID of the local image, not a GHCR digest. It has to become a real digest before the first pull.
+- No restore of a backup has ever been tested on the VPS, offsite backups are off, and nothing monitors the service.
+- A read-only inventory of production (containers and project, volumes and free disk, backups and cron, certificates, nginx names, `.env` keys against the example, tenant and user counts, applied migrations) was requested from the VPS session on 2026-10-01; its result is not recorded here yet.
+
 ## What is broken or pending
 
 - **Production deploy failed on 2026-09-30.** The `stg -> main` merges of that day triggered two deploys and both failed at once on the same cause, a path that does not exist on the VPS:
