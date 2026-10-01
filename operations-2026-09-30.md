@@ -10,7 +10,7 @@ Operational summary for whoever deploys or maintains TerraCore. The full referen
 
 - Production: `https://terracoreapp.co`, Hostinger KVM VPS (IP `77.37.49.224`), Docker Compose (`db`, `web`, `nginx`, `scheduler`, `redis`, `celery`, `celery-beat`, `front`).
 - According to the founder there are **no real users in production** and the plan is to start from scratch. That lowers the risk of several items below (stale Celery queue, tenants damaged by earlier behavior, expired-trial notices to old users), but it does not remove the need to test the whole deploy, rollback and restore path before the first customer.
-- "From scratch" is not defined in any document. Emptying the production database or volumes is irreversible and is not part of any written procedure: agree on it explicitly before doing it.
+- Decided by the founder on 2026-10-01: production starts with an empty database. The move does not copy the data, so the old volumes `backend_postgres_data` and `backend_media_data` stay untouched as the rollback and as the only copy of the one tenant and one user of 2026-09-30. Removing them is a separate, explicit decision. The procedure is the variant "Starting empty" in `terracore-back/docs/DEPLOYMENT.md`.
 - The VPS is shared with other projects of the organization. Any TerraCore deploy change must stay within its own containers, volumes, networks, ports, nginx sites, certificates and cron entries. Do not touch the global Docker daemon configuration, the firewall or another project's resources.
 
 ## How code reaches each environment
@@ -59,6 +59,7 @@ Production is being prepared, not opened. The checklist, with who decides each i
 - The production `.env` holds `FRONT_IMAGE_TAG=sha256:444bd10e...19ee`, a GHCR digest that `docker manifest inspect` resolves as `deploy` (checked 2026-09-30; the 2026-09-30 audit had suggested it was a local image ID, and that was wrong). `BACK_IMAGE_TAG` is absent until the first image deploy.
 - No restore of a backup has ever been tested on the VPS, offsite backups are off, and nothing monitors the service.
 - The read-only inventory of production was taken on 2026-09-30 (11:07 p.m. Colombia); it is recorded under "Verified on the VPS" below.
+- Staging was rebuilt from zero on 2026-10-01: everything old was removed and a manual CD Staging run (head `1a19fbf`, back digest `sha256:1cca3792...5692cea`) took the first-deploy path. The VPS check at 12:31 a.m. Colombia found the 8 containers running, `web`, `celery`, `celery-beat` and `db` healthy, new volumes and network created that day, all migrations applied, 0 tenants and 0 users, health 200 through loopback and through Cloudflare, and production unchanged. This is the path production takes on its first deploy.
 
 ## What is broken or pending
 

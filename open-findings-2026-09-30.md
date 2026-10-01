@@ -17,7 +17,7 @@ Paths are relative to `backend/` in `terracore-back` and to `src/` in `terracore
 - **Duplicate charges if the queue accumulates copies** (back, `billing/tasks.py` `charge_single_tenant`, `billing/services.py` `mark_charge_failed`).
   - A rejected or failed charge leaves `next_billing_date` overdue; every extra copy of the task charges the card again (reproduced: 3 copies with a rejected card, 3 calls to `charge_card`).
   - The 12 h expiry in beat reduces the exposure but does not remove it. Daily idempotency of `charge_single_tenant` is missing; it is left for a round of its own with analysis and tests.
-- **Production is not moved to the new deploy yet**: stg deploys by image digest since 2026-09-30 (stack at `/opt/terracore/staging`), but production still runs the old compose project `backend` and needs the move described in `DEPLOYMENT.md`; see `operations-2026-09-30.md`.
+- **Production is not moved to the new deploy yet**: stg deploys by image digest since 2026-09-30 (stack at `/opt/terracore/staging`), but production still runs the old compose project `backend` and needs the move described in `DEPLOYMENT.md`, which starts with an empty database by the founder's decision of 2026-10-01; see `operations-2026-09-30.md`.
 - **The `promote` job of the shared workflow deadlocks with the single runner**: see `developer-guide-2026-09-30.md`. Fix in `lumina-w/agents` (`shared-promote-dev-to-stg.yml`).
 - **An admin cannot reach the card update from some screens** (front). The full-screen states for `past_due` with an expired trial and for `cancelled` or `!active` (overlay z-300, `BlockedScreen` z-400 "Ir a Billing") also cover `/suscripcion`.
 
