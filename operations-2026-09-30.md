@@ -36,15 +36,29 @@ Read-only checks run by the VPS session and reported back; they changed nothing.
   - Access tests, without reading contents: `gh-runner` reads and writes both `.env` files and reads both compose files; `docker compose config --quiet` of stg passes as `gh-runner`; `nobody` reads and writes none; `deploy` reads and writes both. `/home/deploy` holds only `certs-stg` (no symlinks, no checkout), so nothing of TerraCore passes through it.
   - Not yet exercised: a real front dispatch to production without those entries. The first one is the real test; if it fails on permissions, restore the entry with `setfacl -m u:gh-runner:rwx <backend directory>`.
 
+### Production inventory (read-only, 2026-09-30)
+
+- **Containers.** Eight, all `running`, in the compose project `backend`; no container of another project. `web`, `celery`, `celery-beat` and `scheduler` are local `backend-*` images started on 2026-09-19. `nginx` started on 2026-09-29. `front` runs `ghcr.io/lumina-w/terracore-front@sha256:444bd10e...19ee`.
+- **Data and space.** `backend_postgres_data` 68.57 MB and `backend_media_data` 0 B; one tenant and one user. 82 GB free of 96 GB, so a second copy of both volumes fits easily. The `terracore_prod_*` volumes and network do not exist yet.
+- **Migrations.** `finance` is at `0004` and `facilities` at `0003`: `finance 0005` and `facilities 0004` have never run in production.
+- **Celery.** `LLEN celery` is 60 and `LLEN default` is 0, most likely stale beat tasks the old workers (which consume `default`) never read. They were not inspected by name. The move recreates Redis without a volume, which drops them.
+- **Backups.** The cron `0 2 * * *` of `deploy` runs `/opt/terracore/production/ops/backup-all.sh` (server clock UTC, so 9:00 p.m. Colombia); it last ran on 2026-10-01 02:00 UTC with a 24 KB dump and an empty media tar. The checkout still holds the old scripts, which write to `/opt/backups/{postgres,media}`; `/opt/backups/terracore` does not exist yet. `rclone` is not installed and offsite is off. No evidence that a restore was ever tested.
+- **Certificates.** `app.terracoreapp.co` expires on 2026-12-14 and its renewal file says `authenticator = standalone` with no hooks, so the renewal will fail while nginx holds port 80. `/opt/terracore/acme` exists (`deploy:deploy`, 755) and `certbot.timer` is active. The host also holds the `app.okroot.co` certificate of another project.
+- **nginx.** One `server_name`, `app.terracoreapp.co`, and one certificate. The apex `terracoreapp.co` has no `server_name` and is answered by the default server (health 200).
+- **`.env`.** Every key of `backend/.env.example` present and none extra; real Wompi production keys (`pub_prod_`, production API).
+- **Checkout.** `/opt/terracore/production` is on `main` at `2cb2bbc` (2026-09-23); the staging one is at `1a19fbf`.
+- **Email.** Production and staging both send through Brevo's SMTP relay (`smtp-relay.brevo.com:587`) with the same SMTP login and different passwords.
+- **Staging against production.** The staging bundle calls `https://stg.terracoreapp.co` with a `pub_test_` key and the Wompi sandbox, and `.env.stg` has `FRONTEND_URL=https://stg.terracoreapp.co` and the staging settings. `SECRET_KEY`, `DB_PASSWORD`, the Google OAuth client, the Wompi keys and webhook secret and the Brevo API key differ between the two stacks. Staging still serves production's canonical, Open Graph and `robots.txt` address (`https://app.terracoreapp.co/`).
+
 ## Preparing production (2026-10-01)
 
 Production is being prepared, not opened. The checklist, with who decides each item, is `terracore-back/docs/PRODUCTION_READINESS.md` (back PR #247); the commands are in `terracore-back/docs/DEPLOYMENT.md`, section "Moving production to the isolated stack". Facts that shape it:
 
 - `main` is behind `stg` on both repos. On the back it has no digest support in `deploy.sh`, no `image` job in `cd-production.yml` and no `name:` in `docker-compose.prod.yml`; on the front it differs from `stg` in about 100 files. Both `stg -> main` merges are made by hand by the founder.
 - The first push to `main` of the back builds and publishes the image, and its `deploy` job stops at the project guard of `deploy.sh` until the move runs. That red job is expected.
-- The 2026-09-30 audit found `FRONT_IMAGE_TAG` in the production `.env` to be an image ID of the local image, not a GHCR digest. It has to become a real digest before the first pull.
+- The production `.env` holds `FRONT_IMAGE_TAG=sha256:444bd10e...19ee`, a GHCR digest that `docker manifest inspect` resolves as `deploy` (checked 2026-09-30; the 2026-09-30 audit had suggested it was a local image ID, and that was wrong). `BACK_IMAGE_TAG` is absent until the first image deploy.
 - No restore of a backup has ever been tested on the VPS, offsite backups are off, and nothing monitors the service.
-- A read-only inventory of production (containers and project, volumes and free disk, backups and cron, certificates, nginx names, `.env` keys against the example, tenant and user counts, applied migrations) was requested from the VPS session on 2026-10-01; its result is not recorded here yet.
+- The read-only inventory of production was taken on 2026-09-30 (11:07 p.m. Colombia); it is recorded under "Verified on the VPS" below.
 
 ## What is broken or pending
 
@@ -66,6 +80,7 @@ Production is being prepared, not opened. The checklist, with who decides each i
 - Workers: local `-Q celery`; prod and stg `-Q celery,default` during the transition. Remove `default` only when `LLEN default` is 0 and no `PeriodicTask` row names `default`.
 - Beat entries carry `expire_seconds` of 43200 (12 h): at most one live copy of each daily task. It only covers what beat publishes after the restart with that change; anything accumulated before does not expire.
 - With real users, flushing the `celery` list once before starting the new worker is the founder's decision: a rejected charge leaves `next_billing_date` overdue and every extra copy of `charge_single_tenant` charges the card again. With no users or cards today it does not apply, but it does from the first customer. Daily idempotency of `charge_single_tenant` is still pending (see `open-findings-2026-09-30.md`).
+- Production on 2026-09-30: 60 messages in `celery`, none in `default` (see "Production inventory"). The move drops them with Redis.
 - Read-only queries to inspect a running stack: the "Celery queues" section of `DEPLOYMENT.md`.
 
 ## Logs
@@ -77,13 +92,13 @@ Production is being prepared, not opened. The checklist, with who decides each i
 
 ## Backups
 
-- Cron at 02:00 (`ops/install-cron.sh`, idempotent) runs `ops/backup-all.sh`: `pg_dump` and a tar of the media volume into `/opt/backups/{postgres,media}/{daily,weekly}/`, 7 daily and 4 weekly, log in `/var/log/terracore-backup.log`.
+- Cron at 02:00 server time, UTC (`ops/install-cron.sh`, idempotent) runs `ops/backup-all.sh`: `pg_dump` and a tar of the media volume into `/opt/backups/{postgres,media}/{daily,weekly}/`, 7 daily and 4 weekly, log in `/var/log/terracore-backup.log`.
 - Backups live only on the VPS disk. The offsite copy with `rclone` is implemented and switched off (`BACKUP_OFFSITE_ENABLED`).
 - The documentation has no record of a restore test. Restore (`ops/restore-pg.sh`) only against a local or disposable database, never against production.
 
 ## What to verify on the VPS (read-only first)
 
-Items 1 to 4 were done for stg and the runner on 2026-09-30 and 2026-10-01 (see "Verified on the VPS"); the production items are open.
+Items 1 to 4 were done for stg and the runner. For production the inventory of 2026-09-30 covered (see "Verified on the VPS") the containers and image digests (3), the applied migrations (5), the Celery queue lengths (6, but not the queues the worker consumes or the `PeriodicTask` rows), the backup cron and last backup (7), the health and the certificate expiry (8) and the disk space (9, but not memory or log sizes). Still open: the value of the GitHub variable `TERRACORE_REPO_PATH` (1), that a backup restores, and that all of this holds after the move.
 
 1. Where the production and stg stacks really live, and which GitHub Actions variables must point there (`TERRACORE_REPO_PATH`, `TERRACORE_STG_REPO_PATH`).
 2. Owner, permissions and ACL of `/home/deploy` and of each `backend/` for `gh-runner`; permissions of `.env` and `.env.stg` (done 2026-09-30, see above).
@@ -99,7 +114,7 @@ Items 1 to 4 were done for stg and the runner on 2026-09-30 and 2026-10-01 (see 
 
 - A full test on production or stg: signup, email confirmation, trial start, offline sync, plan change and a low-value payment with real Wompi.
 - Production Wompi credentials and the webhook: the front keeps only `pub_test_*` locally; production keys never go in the repo and reach the front build as environment secrets of the CD.
-- Transactional email of the back: today it is Gmail SMTP (password recovery, email confirmation, trial notices). The landing uses Brevo. Define a single provider and configure SPF, DKIM and DMARC for the domain.
+- Transactional email of the back: both stacks send through Brevo's SMTP relay (password recovery, email confirmation, trial notices), as does the landing. Configure SPF, DKIM and DMARC for the domain and decide whether staging and production keep sharing one Brevo account.
 - Offsite backups and a proven restore.
 - Monitoring and alerts: there are none today.
 - Access to `/lw-console/` and `/console/`: only through an SSH tunnel; the first superuser must be created if the database is recreated.
