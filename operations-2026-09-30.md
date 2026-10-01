@@ -1,10 +1,10 @@
 # TerraCore - Operations
 
-> Last updated: 2026-09-30
-> Source: `terracore-back/docs/DEPLOYMENT.md` on `origin/dev`, the GitHub Actions results of 2026-09-29 and 2026-09-30, and the round 5 and 6 notes.
-> Hand-written: the daily sync does not touch this type. Nothing here was checked against the VPS itself.
+> Last updated: 2026-10-01
+> Source: `terracore-back/docs/DEPLOYMENT.md` on `origin/dev`, the GitHub Actions results of 2026-09-29 to 2026-10-01, the round 5 and 6 notes, and the read-only reports of the VPS session of 2026-09-30 and 2026-10-01.
+> Hand-written: the daily sync does not touch this type. Only the section "Verified on the VPS" was checked against the machine, and only for stg and the runner; production was not.
 
-Operational summary for whoever deploys or maintains TerraCore. The full reference and the commands are in `terracore-back/docs/DEPLOYMENT.md`; this document holds the known state at 2026-09-30, what is broken or pending, and what to verify on the VPS.
+Operational summary for whoever deploys or maintains TerraCore. The full reference and the commands are in `terracore-back/docs/DEPLOYMENT.md`; this document holds the known state at 2026-10-01, what is broken or pending, and what to verify on the VPS.
 
 ## Declared state at 2026-09-30
 
@@ -15,11 +15,25 @@ Operational summary for whoever deploys or maintains TerraCore. The full referen
 
 ## How code reaches each environment
 
-- **stg**: a push to `stg` triggers `cd-staging.yml`. It runs the `pytest` gate and then, over SSH, `deploy-stg.sh` from the path in the GitHub Actions variable `TERRACORE_STG_REPO_PATH`. The front publishes its image (`stg-<sha>`) to GHCR and sends a `repository_dispatch` `front-image-updated` to the back; `deploy-on-dispatch.yml` consumes it on a self-hosted runner on the VPS itself.
-- **main (production)**: a push to `main` triggers `cd-production.yml` (`pytest` gate, then SSH and `deploy.sh` from `TERRACORE_REPO_PATH`); the front publishes `main-<sha>` and dispatches the same way. **Every `stg -> main` merge is a production deploy.**
-- `deploy.sh` builds before tearing the old stack down, tags the previous image for rollback, dumps the database before migrating, runs `manage.py migrate --no-input` and checks `/api/v1/health/` at the end.
+- **stg**: a push to `stg` triggers `cd-staging.yml`: the `pytest` gate and the `image` job, which builds the back image from `backend/Dockerfile.prod`, scans it with Trivy (fails on a fixable CRITICAL) and pushes it to GHCR (`ghcr.io/lumina-w/terracore-back`, tag `stg-<sha>`). The `deploy` job then runs, over SSH as `deploy`, `deploy-stg.sh <digest>` from the path in the GitHub Actions variable `TERRACORE_STG_REPO_PATH`: it pulls the image by digest, runs the migration, records the digest in `.env.stg` and recreates `web`, `scheduler`, `celery` and `celery-beat`. The front publishes its image (`stg-<sha>`) to GHCR and sends a `repository_dispatch` `front-image-updated` to the back; `deploy-on-dispatch.yml` consumes it on a self-hosted runner on the VPS itself.
+- **main (production)**: a push to `main` triggers `cd-production.yml` with the same shape (`image` job with tag `main-<sha>`, then SSH and `deploy.sh <digest>` from `TERRACORE_REPO_PATH`); the front publishes `main-<sha>` and dispatches the same way. **Every `stg -> main` merge is a production deploy.** `deploy.sh` refuses to run while `terracore-web` still belongs to the old compose project `backend`, so until production is moved to the isolated stack (`terracore-prod`) a push to `main` builds and publishes the image and the deploy stops at that guard.
+- `deploy.sh` pulls the image by digest while the old stack is still serving, dumps the database before migrating, runs `manage.py migrate --no-input`, records the digest in `.env`, recreates the app and checks `/api/v1/health/` at the end. The rollback is the command it prints on failure, `bash deploy.sh <previous digest>`.
 - The self-hosted runner `terracore-vps` (system user `gh-runner`, in the `docker` group, which is root-equivalent on the VPS) belongs only in the `deploy` job of `deploy-on-dispatch.yml`. Never put it in jobs that run on `pull_request`.
 - Rollback: `rollback-main-2026-09-26.md`.
+
+## Verified on the VPS (2026-09-30 and 2026-10-01)
+
+Read-only checks run by the VPS session and reported back; they changed nothing. Stg and the runner only: production was checked only for the files named below.
+
+- **Runner `terracore-vps`**: the service `actions.runner.lumina-w-terracore-back.terracore-vps` is active and runs as `gh-runner` (uid 1001, groups `gh-runner` and `docker`), working directory `/home/gh-runner/actions-runner`. It is not in the `deploy` group and has no sudo rules. It uses the system Docker daemon (`default` context, not rootless), so its only path to root is the `docker` group.
+- **`docker` group**: `/var/run/docker.sock` is `root:docker`, `srw-rw----`. The group has exactly two members, `deploy` (uid 1000, also in `deploy` and `users`) and `gh-runner`; no account of another project is in it. Both users are therefore root-equivalent on the VPS.
+- **GHCR**: `deploy` and `gh-runner` each have their own login and both can pull the private packages.
+- **Stg stack**: checkout at `/opt/terracore/staging` (`TERRACORE_STG_REPO_PATH`), at `1a19fbf` (merge of back #246), clean tree. web, scheduler, celery and celery-beat run `ghcr.io/lumina-w/terracore-back@sha256:e24fec7dd9584505722f8ded74af68d2cefc8bc4d50396b1de209ab9a78f6485` and the front runs `ghcr.io/lumina-w/terracore-front@sha256:451049d77d874aff64638ee927c243a8c3ef53f513b378c233231a4f3597c422`; nginx is still built on the host. The stg nginx publishes `2053:443` on all interfaces (`0.0.0.0` and `[::]`). Through `127.0.0.1:2053` with `Host: stg.terracoreapp.co`, `/api/v1/health/` and `/` answer 200. Celery consumes `celery` and `default` on 1 node. Whether 2053 is reachable from the internet depends on the provider firewall, which the VPS cannot show.
+- **Env file ACLs**: the production `.env` matches `DEPLOYMENT.md` (`deploy:deploy`, `group::r--`, `mask::rw-`, `other::---`, one named entry `user:gh-runner:rw-`; `stat` shows `660` because the mask replaces the group bits). Three differences:
+  - `.env.stg` has `group::rw-` and an extra named entry `user:deploy:rw-` (`deploy` already owns the file). `other::---` holds. It only matters for `deploy`, since nobody else is in the `deploy` group. `deploy-stg.sh` writes the file in place and never changes its mode or ACL, so it did not cause this; when it appeared is not recorded.
+  - `backend/` of both stacks (`deploy:deploy`, `775`) still carries `user:gh-runner:rwx` with `mask::rwx`.
+  - `/home/deploy` (`750`) still carries `user:gh-runner:--x`.
+  - `DEPLOYMENT.md` (section "Runner permissions") says the runner needs neither of the last two and gives the removal commands (`setfacl -x`). They have not been run, and the dispatch deploy has not been tested without those entries.
 
 ## What is broken or pending
 
@@ -27,13 +41,13 @@ Operational summary for whoever deploys or maintains TerraCore. The full referen
   - back `CD Production` (run 36673346893): the `pytest` gate passed, then the SSH step failed with `bash: line 1: cd: /home/deploy/terracore-back: No such file or directory` (SSH user `deploy`, host `77.37.49.224`).
   - `Deploy on Front Image Update` for `main` (run 36674013327, on the `terracore-vps` runner, machine `srv1980758`): `cd: /home/deploy/terracore-back/backend: No such file or directory`.
   - Result: the round 5 and 6 code and the new front image (`main-<sha>`, published to GHCR) are in the `main` branches but **not running in production**, and the migrations `finance` 0005 and `facilities` 0004 have not run there. The previous production run of the back (run 10, 2026-09-25) had failed as well; the last successful one is not recorded here.
-  - `TERRACORE_REPO_PATH` is `/home/deploy/terracore-back`. Either the stack moved or that variable is stale. Find the real location first; the variable is changed in GitHub (Settings, Secrets and variables, Actions, Variables), not on the VPS.
-- **Staging deploy broken (seen 2026-09-29).** `CD Staging` of the back fails in 2 seconds with `cd: /home/deploy/terracore-stg: No such file or directory` (`TERRACORE_STG_REPO_PATH`). The front dispatch deploy to stg also failed (run 36647262488). The last successful stg deploy of the back was on 2026-09-27. Same family of problem as production: both stack paths look stale.
-- **`gh-runner` ACL on production not applied.** `DEPLOYMENT.md` marks as pending the `rwx` ACL on `/home/deploy/terracore-back/backend`. Without it, a dispatch with `environment: main` fails at the `sed -i` of `.env` even after the path is fixed.
-- **`.env.stg` has `664` permissions** and holds secrets. It should be `640` with a read ACL only for `gh-runner`.
-- **New migrations never rehearsed in stg.** `finance` 0005 (`supplier_tenant_name_live_uniq`) and `facilities` 0004 (`facility_tenant_name_live_uniq`) replace `unique_together` with partial constraints (`deleted_at IS NULL`). They are laxer, so applying them is safe on existing data; the reverse can fail if there is an active record and a deleted one with the same name in the same tenant (the detection SQL is in back #222). They never ran in stg because the deploy failed, so their first real run will be in production.
-- **`deploy-stg.sh` only rebuilds and recreates `web` and `nginx`** (round 6 finding, `deploy-stg.sh` lines ~80-91). In stg, `celery`, `celery-beat` and `scheduler` may keep the image of the first deploy: the new `-Q` and the beat expiry do not arrive until an `up -d` recreates them. `deploy.sh` for production does recreate `web`, `scheduler`, `celery` and `celery-beat` on every deploy.
-- **No verified health signal of stg** from the Claude environment: the outbound proxy rejects the `CONNECT` to `stg.terracoreapp.co`.
+  - `TERRACORE_REPO_PATH` was `/home/deploy/terracore-back`, a path that does not exist. Update 2026-10-01: the production checkout and `.env` exist at `/opt/terracore/production` (verified), but production still runs as the old compose project `backend`. The move to the isolated stack `terracore-prod` (stage 3 of the production move in `DEPLOYMENT.md`) is pending, and `deploy.sh` stops at its project guard until then. The variable is changed in GitHub (Settings, Secrets and variables, Actions, Variables), not on the VPS.
+- **Staging deploy (fixed 2026-09-30).** On 2026-09-29 `CD Staging` of the back failed in 2 seconds with `cd: /home/deploy/terracore-stg: No such file or directory` (`TERRACORE_STG_REPO_PATH`), and the front dispatch deploy failed too (run 36647262488). The stack now lives at `/opt/terracore/staging`, and the first image deploy (back run 36801155742, 2026-09-30 8:41 p.m. Colombia) went through: `pytest`, image build, Trivy, GHCR push, deploy by digest and health check.
+- **Leftover `gh-runner` ACLs.** The entries on both `backend/` directories and on `/home/deploy`, and the `.env.stg` differences, are described in "Verified on the VPS". `DEPLOYMENT.md` says the runner needs none of them; removing them is the founder's decision.
+- **`.env.stg` permissions (fixed 2026-09-30).** It was `664` and holds secrets. It is now `deploy:deploy` with `other::---` and read/write only for `gh-runner` by ACL; the remaining difference is in "Verified on the VPS".
+- **New migrations: rehearsed in stg, not yet in production.** `finance` 0005 (`supplier_tenant_name_live_uniq`) and `facilities` 0004 (`facility_tenant_name_live_uniq`) replace `unique_together` with partial constraints (`deleted_at IS NULL`). They are laxer, so applying them is safe on existing data; the reverse can fail if there is an active record and a deleted one with the same name in the same tenant (the detection SQL is in back #222). They ran in stg on 2026-09-30 (both were already applied when the VPS session checked, and the first image deploy had nothing pending). In production they have not run yet.
+- **`deploy-stg.sh` recreated only `web` and `nginx` (fixed by back #244).** It now recreates `web`, `scheduler`, `celery` and `celery-beat` from the same image, and all four were recreated by the 2026-09-30 deploy, so the new `-Q` and the beat expiry reach stg.
+- **Health of stg from outside is not verified.** It is verified from the VPS through loopback (see above). The outbound proxy of the Claude environment rejects the `CONNECT` to `stg.terracoreapp.co`, and the Cloudflare Origin Rule and the firewall rule for port 2053 are pending on the founder's side, so the domain may still show production.
 
 ## Celery
 
@@ -57,6 +71,8 @@ Operational summary for whoever deploys or maintains TerraCore. The full referen
 - The documentation has no record of a restore test. Restore (`ops/restore-pg.sh`) only against a local or disposable database, never against production.
 
 ## What to verify on the VPS (read-only first)
+
+Items 1 to 4 were done for stg and the runner on 2026-09-30 and 2026-10-01 (see "Verified on the VPS"); the production items are open.
 
 1. Where the production and stg stacks really live, and which GitHub Actions variables must point there (`TERRACORE_REPO_PATH`, `TERRACORE_STG_REPO_PATH`).
 2. Owner, permissions and ACL of `/home/deploy` and of each `backend/` for `gh-runner`; permissions of `.env` and `.env.stg`.
