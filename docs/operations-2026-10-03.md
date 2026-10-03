@@ -10,7 +10,7 @@ Operational summary for whoever deploys or maintains TerraCore. The full referen
 
 ## Declared state at 2026-09-30
 
-- Production: `https://terracoreapp.co` (the audit notes that the deployment documents name `app.terracoreapp.co` for the app and the apex for the landing; see "Before the first customer"), Hostinger KVM VPS (IP `77.37.49.224`), Docker Compose (`db`, `web`, `nginx`, `scheduler`, `redis`, `celery`, `celery-beat`, `front`).
+- Production: `https://terracoreapp.co` (which host the app answers at is open: see "Before the first customer"), Hostinger KVM VPS (IP `77.37.49.224`), Docker Compose (`db`, `web`, `nginx`, `scheduler`, `redis`, `celery`, `celery-beat`, `front`).
 - According to the founder there are **no real users in production** and the plan is to start from scratch. That lowers the risk of several items below (stale Celery queue, tenants damaged by earlier behavior, expired-trial notices to old users), but it does not remove the need to test the whole deploy, rollback and restore path before the first customer.
 - Decided by the founder on 2026-10-01: production starts with an empty database. The move does not copy the data. The old volumes `backend_postgres_data` and `backend_media_data` (the only copy of the one tenant and one user of 2026-09-30) are removed too, also decided on 2026-10-01: at the end of the window, after the checks pass and with a separate written confirmation; until then they are the rollback. The procedure is the variant "Starting empty" in `terracore-back/docs/DEPLOYMENT.md`.
 - The VPS is shared with other projects of the organization. Any TerraCore deploy change must stay within its own containers, volumes, networks, ports, nginx sites, certificates and cron entries. Do not touch the global Docker daemon configuration, the firewall or another project's resources.
@@ -18,7 +18,7 @@ Operational summary for whoever deploys or maintains TerraCore. The full referen
 ## How code reaches each environment
 
 - **stg**: a push to `stg` triggers `cd-staging.yml`: the `pytest` gate and the `image` job, which builds the back image from `backend/Dockerfile.prod`, scans it with Trivy (fails on a fixable CRITICAL) and pushes it to GHCR (`ghcr.io/lumina-w/terracore-back`, tag `stg-<sha>`). The `deploy` job then runs, over SSH as `deploy`, `deploy-stg.sh <digest>` from the path in the GitHub Actions variable `TERRACORE_STG_REPO_PATH`: it pulls the image by digest, runs the migration, records the digest in `.env.stg` and recreates `web`, `scheduler`, `celery` and `celery-beat`. The front publishes its image (`stg-<sha>`) to GHCR and sends a `repository_dispatch` `front-image-updated` to the back; `deploy-on-dispatch.yml` consumes it on a self-hosted runner on the VPS itself.
-- **main (production)**: a push to `main` triggers `cd-production.yml` with the same shape (`image` job with tag `main-<sha>`, then SSH and `deploy.sh <digest>` from `TERRACORE_REPO_PATH`); the front publishes `main-<sha>` and dispatches the same way. **Every `stg -> main` merge is a production deploy.** `deploy.sh` refuses to run while `terracore-web` still belongs to the old compose project `backend`, so until production is moved to the isolated stack (`terracore-prod`) a push to `main` builds and publishes the image and the deploy stops at that guard.
+- **main (production)**: a push to `main` triggers `cd-production.yml` with the same shape (`image` job with tag `main-<sha>`, then SSH and `deploy.sh <digest>` from `TERRACORE_REPO_PATH`); the front publishes `main-<sha>` and dispatches the same way. **Every `stg -> main` merge is a production deploy.** `deploy.sh` refuses to run while `terracore-web` still belongs to the old compose project `backend`, so until production is moved to the isolated stack (`terracore-prod`) a push to `main` builds and publishes the image and the deploy stops at that guard (that red job is expected).
 - `deploy.sh` pulls the image by digest while the old stack is still serving, dumps the database before migrating, runs `manage.py migrate --no-input`, records the digest in `.env`, recreates the app and checks `/api/v1/health/` at the end. The rollback is the command it prints on failure, `bash deploy.sh <previous digest>`.
 - The self-hosted runner `terracore-vps` (system user `gh-runner`, in the `docker` group, which is root-equivalent on the VPS) belongs only in the `deploy` job of `deploy-on-dispatch.yml`. Never put it in jobs that run on `pull_request`.
 - Rollback: `rollback-main-2026-09-26.md`.
@@ -44,7 +44,7 @@ Read-only checks run by the VPS session and reported back; they changed nothing.
 - **Data and space.** `backend_postgres_data` 68.57 MB and `backend_media_data` 0 B; one tenant and one user. 82 GB free of 96 GB, so a second copy of both volumes fits easily. The `terracore_prod_*` volumes and network do not exist yet.
 - **Migrations.** `finance` is at `0004` and `facilities` at `0003`: `finance 0005` and `facilities 0004` have never run in production.
 - **Celery.** `LLEN celery` is 60 and `LLEN default` is 0, most likely stale beat tasks the old workers (which consume `default`) never read. They were not inspected by name. The move recreates Redis without a volume, which drops them.
-- **Backups.** The cron `0 2 * * *` of `deploy` runs `/opt/terracore/production/ops/backup-all.sh` (server clock UTC, so 9:00 p.m. Colombia); it last ran on 2026-10-01 02:00 UTC with a 24 KB dump and an empty media tar. The checkout still holds the old scripts, which write to `/opt/backups/{postgres,media}`; `/opt/backups/terracore` does not exist yet. `rclone` is not installed and offsite is off. No evidence that a restore was ever tested.
+- **Backups.** The cron `0 2 * * *` of `deploy` runs `/opt/terracore/production/ops/backup-all.sh` (server clock UTC, so 9:00 p.m. Colombia); it last ran on 2026-10-01 02:00 UTC with a 24 KB dump and an empty media tar. The checkout still holds the old scripts, which write to `/opt/backups/{postgres,media}`; `/opt/backups/terracore` does not exist yet. `rclone` is not installed (see "Backups").
 - **Certificates.** `app.terracoreapp.co` expires on 2026-12-14 and its renewal file says `authenticator = standalone` with no hooks, so the renewal will fail while nginx holds port 80. `/opt/terracore/acme` exists (`deploy:deploy`, 755) and `certbot.timer` is active. The host also holds the `app.okroot.co` certificate of another project.
 - **nginx.** One `server_name`, `app.terracoreapp.co`, and one certificate. The apex `terracoreapp.co` has no `server_name` and is answered by the default server (health 200).
 - **`.env`.** Every key of `backend/.env.example` present and none extra; real Wompi production keys (`pub_prod_`, production API).
@@ -57,9 +57,8 @@ Read-only checks run by the VPS session and reported back; they changed nothing.
 Production is being prepared, not opened. The checklist, with who decides each item, is `terracore-back/docs/PRODUCTION_READINESS.md` (back PR #247); the commands are in `terracore-back/docs/DEPLOYMENT.md`, section "Moving production to the isolated stack". Facts that shape it:
 
 - `main` is behind `stg` on both repos. On the back it has no digest support in `deploy.sh`, no `image` job in `cd-production.yml` and no `name:` in `docker-compose.prod.yml`; on the front it differs from `stg` in about 100 files. Both `stg -> main` merges are made by hand by the founder.
-- The first push to `main` of the back builds and publishes the image, and its `deploy` job stops at the project guard of `deploy.sh` until the move runs. That red job is expected.
 - The production `.env` holds `FRONT_IMAGE_TAG=sha256:444bd10e...19ee`, a GHCR digest that `docker manifest inspect` resolves as `deploy` (checked 2026-09-30; the 2026-09-30 audit had suggested it was a local image ID, and that was wrong). `BACK_IMAGE_TAG` is absent until the first image deploy.
-- No restore of a backup has ever been tested on the VPS, offsite backups are off, and nothing monitors the service.
+- Nothing monitors the service (see "Logs"); restore and offsite state are in "Backups".
 - The read-only inventory of production was taken on 2026-09-30 (11:07 p.m. Colombia); it is recorded under "Verified on the VPS" below.
 - Staging was rebuilt from zero on 2026-10-01: everything old was removed and a manual CD Staging run (head `1a19fbf`, back digest `sha256:1cca3792...5692cea`) took the first-deploy path. The VPS check at 12:31 a.m. Colombia found the 8 containers running, `web`, `celery`, `celery-beat` and `db` healthy, new volumes and network created that day, all migrations applied, 0 tenants and 0 users, health 200 through loopback and through Cloudflare, and production unchanged. This is the path production takes on its first deploy.
 
@@ -83,22 +82,21 @@ Production is being prepared, not opened. The checklist, with who decides each i
 - A single queue, `celery` (`CELERY_TASK_DEFAULT_QUEUE`). Before, the worker consumed `-Q default` and nothing published there, so monthly charges, trial expiry and scheduled cancellations were enqueued and never ran.
 - Workers: local `-Q celery`; prod and stg `-Q celery,default` during the transition. Remove `default` only when `LLEN default` is 0 and no `PeriodicTask` row names `default`.
 - Beat entries carry `expire_seconds` of 43200 (12 h): at most one live copy of each daily task. It only covers what beat publishes after the restart with that change; anything accumulated before does not expire.
-- With real users, flushing the `celery` list once before starting the new worker is the founder's decision: a rejected charge leaves `next_billing_date` overdue and every extra copy of `charge_single_tenant` charges the card again. With no users or cards today it does not apply, but it does from the first customer. Daily idempotency of `charge_single_tenant` is still pending (see `open-findings-2026-10-03.md`).
-- Production on 2026-09-30: 60 messages in `celery`, none in `default` (see "Production inventory"). The move drops them with Redis.
+- With real users, flushing the `celery` list once before starting the new worker is the founder's decision, because extra copies of `charge_single_tenant` charge the card again (see `open-findings-2026-10-03.md`, "Duplicate charges"). With no users or cards today it does not apply, but it does from the first customer. The 60 stale messages of production are in "Production inventory"; the move drops them with Redis.
 - Read-only queries to inspect a running stack: the "Celery queues" section of `DEPLOYMENT.md`.
 
 ## Logs
 
 - Web, scheduler, celery and celery-beat rotate with `json-file` (10 MB by 5 files) in prod and stg. `db`, `nginx`, `redis` and `front` do not rotate; the nginx access log is the one that grows most.
 - Container logs are lost when containers are recreated on each deploy. The options to persist them are documented in `DEPLOYMENT.md` and none is implemented.
-- Format: stdout with date, level and logger; `django.request` at ERROR level. A double payment with an active license is tagged `[BILLING_DOUBLE_PAYMENT]`.
+- Format: stdout with date, level and logger; `django.request` at ERROR level. The double-payment tag is in `context-2026-10-03.md`, Arquitectura.
 - There is no error-tracking or external uptime service among the back dependencies (no Sentry in `requirements`) or documented in `DEPLOYMENT.md`.
 
 ## Backups
 
 - Cron at 02:00 server time, UTC (`ops/install-cron.sh`, idempotent) runs `ops/backup-all.sh`: `pg_dump` and a tar of the media volume into `/opt/backups/{postgres,media}/{daily,weekly}/`, 7 daily and 4 weekly, log in `/var/log/terracore-backup.log`.
 - Backups live only on the VPS disk. The offsite copy with `rclone` is implemented and switched off (`BACKUP_OFFSITE_ENABLED`).
-- The documentation has no record of a restore test. Restore (`ops/restore-pg.sh`) only against a local or disposable database, never against production.
+- The documentation has no record of a restore test, and stg has no backups (audit, `DEPLOYMENT.md:122-123`). Restore (`ops/restore-pg.sh`) only against a local or disposable database, never against production.
 
 ## What to verify on the VPS (read-only first)
 
@@ -118,14 +116,14 @@ Items 1 to 4 were done for stg and the runner. For production the inventory of 2
 
 - A full test on production or stg: signup, email confirmation, trial start, offline sync, plan change and a low-value payment with real Wompi.
 - Production Wompi credentials and the webhook: the front keeps only `pub_test_*` locally; production keys never go in the repo and reach the front build as environment secrets of the CD.
-- Transactional email of the back: both stacks send through Brevo's SMTP relay, as does the landing. The back sends only three emails (email confirmation code, password recovery and user invitation); trial, payment, cancellation and export notices are in-app notifications only (the audit corrected an earlier mention of trial notices by email, and `docs/PRODUCTION_READINESS.md` still says otherwise). Configure SPF, DKIM and DMARC for the domain and decide whether staging and production keep sharing one Brevo account.
-- Offsite backups and a proven restore. The audit confirms the 24 KB production dump, offsite off and no restore evidence, and that stg has no backups (`DEPLOYMENT.md:122-123`); the landing promise "copia de seguridad automática cada noche" has no verified backing.
-- The nginx CSP (`connect-src 'self' https://terracoreapp.co`) has neither `sandbox.wompi.co` nor `production.wompi.co`, and the browser tokenizes the card with a direct `fetch` to Wompi: confirm in a browser that saving a card works in stg and, before the first charge, in production (Audit 2.2 #7, [CONFIRM IN BROWSER]).
-- Wompi in production: credentials still pending from the founder; check with the sandbox whether `POST /transactions` needs `acceptance_token` and an integrity signature (the charge payload sends neither), whether a card token can be reused for monthly charges, and that Cloudflare lets the Wompi webhook POST through [NOT VERIFIED].
+- Transactional email: both stacks and the landing send through Brevo's SMTP relay (see "Production inventory"). Configure SPF, DKIM and DMARC for the domain (without them the emails may land in spam) and decide whether staging and production keep sharing one Brevo account. What the back sends is in `product-2026-10-03.md`, Correos; the stale `docs/PRODUCTION_READINESS.md` is in `open-findings-2026-10-03.md`.
+- Offsite backups and a proven restore (state in "Backups"; the landing promise "copia de seguridad automática cada noche" has no verified backing).
+- The nginx CSP and the Wompi card tokenization (`open-findings-2026-10-03.md`, High priority): confirm in a browser that saving a card works in stg and, before the first charge, in production.
+- Wompi in production: credentials still pending from the founder; check with the sandbox the open questions of the charge payload (`open-findings-2026-10-03.md`, "Wompi charge payload and webhook") and that Cloudflare lets the Wompi webhook POST through [NOT VERIFIED].
 - Cloudflare and nginx: which IP nginx and DRF see behind Cloudflare (login quota shared between people), how many gunicorn processes run in stg (DRF counters live per process) and whether port 2053 answers directly by IP outside Cloudflare [NOT VERIFIED].
-- Google sign-in: the origin `https://stg.terracoreapp.co` must be authorized in the OAuth client, the app asks the sensitive scope `user.phonenumbers.read`, and in "Testing" mode only listed test users get in [NOT VERIFIED].
+- Google sign-in: the origin `https://stg.terracoreapp.co` must be authorized in the OAuth client, and in "Testing" mode only listed test users get in [NOT VERIFIED] (the sensitive scope is in `open-findings-2026-10-03.md`).
 - Production host: the documents disagree on whether the app answers at `terracoreapp.co` (back `CLAUDE.md`) or `app.terracoreapp.co` (`DEPLOYMENT.md`, `nginx.prod.conf`), and the production `VITE_API_URL` points to the apex with unconfirmed routing [NOT VERIFIED]; this decides the production webhook URL.
-- Monitoring and alerts: there are none today.
+- Monitoring and alerts: none today (see "Logs").
 - Access to `/lw-console/` and `/console/`: only through an SSH tunnel; the first superuser must be created if the database is recreated.
 - The VPS is a single point of failure and shares the machine with other projects.
 - Legal texts pending: the 90-day retention wording and the backup sentence in Privacy section 8.1.
