@@ -1,0 +1,122 @@
+---
+title: 'Finanzas'
+summary: 'Resumen del mes, histórico y patrimonio estimado, en solo lectura.'
+icon: 'wallet'
+---
+
+Finanzas te da una idea rápida de cómo va tu finca en plata: cuánto vendiste este mes, cuánto gastaste en salud animal, cuánto te queda y cuánto vale lo que tienes. En el plan Semilla es una pantalla de consulta: no se llena ni se edita, porque todas las cifras salen de lo que ya registraste en Producción, Salud animal, Insumos y Animales.
+
+Los valores son estimados: se calculan con los precios y costos que registraste en cada módulo. Si falta un precio, esa parte no suma. Por eso lo mejor que puedes hacer para que Finanzas sea útil es mantener esos datos al día.
+
+Finanzas aparece en el menú del Administrador.
+
+## Qué ves en la pantalla
+
+<Shot
+  title="Finanzas, pestaña Resumen"
+  hint="Pantalla Finanzas con el título, la insignia Plan Semilla, el subtítulo Resumen financiero estimado de octubre 2026, el aviso de valores estimados, las pestañas Resumen e Histórico y las tarjetas de ingresos, gastos de salud animal y utilidad."
+/>
+
+Arriba ves el título **Finanzas** con la insignia **Plan Semilla**, el subtítulo "Resumen financiero estimado" con el mes actual (por ejemplo "octubre 2026") y el aviso "Los valores son estimados basados en precios registrados en cada módulo." Debajo hay dos pestañas: **Resumen** e **Histórico**.
+
+Los valores en pesos se muestran con punto de miles y sin decimales: $ 1.234.567. Si la utilidad es negativa, se pinta en rojo. El mes cambia a la medianoche de Colombia.
+
+## Pestaña Resumen
+
+Muestra el mes en curso. Cada tarjeta tiene el botón **¿Cómo se calcula?** que despliega la fórmula, de dónde vienen los datos y un ejemplo con números.
+
+<Fields title="Tarjetas del Resumen" subtitle="Qué significa cada una y cómo se calcula">
+  <Field name="Ingresos del mes" tag="Automático">
+    Lo que vendiste este mes según tus lotes de [Producción](/finca/produccion/): suma de la
+    cantidad por el precio de venta de cada lote del mes. Solo cuentan los lotes con precio de
+    venta. Ejemplo: 20 L de leche a $ 2.000 y 10 kg de queso a $ 15.000 suman $ 190.000. Un lote sin
+    precio no suma.
+  </Field>
+  <Field name="Ingresos por tipo de producto" tag="Automático">
+    Los mismos ingresos separados por producto, de mayor a menor. Ejemplo: Leche $ 200.000 y Queso $
+    150.000. Esta tarjeta aparece solo cuando hay ingresos.
+  </Field>
+  <Field name="Gastos salud animal" tag="Automático">
+    Lo que gastaste este mes en vacunas y tratamientos: la suma del costo de los registros de [Salud
+    animal](/finca/salud-animal/) cuya fecha de aplicación cae en el mes. Ejemplo: una vacuna de $
+    25.000 aplicada este mes suma $ 25.000. Una de $ 10.000 aplicada el mes pasado no suma.
+  </Field>
+  <Field name="Utilidad estimada" tag="Automático">
+    Ingresos del mes menos gastos de salud animal. Ejemplo: $ 350.000 de ingresos menos $ 25.000 de
+    salud dan $ 325.000. En Semilla los gastos que se descuentan son solo los de salud animal.
+  </Field>
+  <Field name="Valor inventario insumos" tag="Automático">
+    Lo que vale tu bodega hoy: para cada insumo, cantidad por costo unitario, todo sumado. Ejemplo:
+    50 sacos a $ 40.000 valen $ 2.000.000. Un insumo sin costo unitario aporta $ 0. No depende del
+    mes: es una foto de hoy.
+  </Field>
+  <Field name="Valor del hato" tag="Automático">
+    La suma del precio de adquisición de tus animales registrados. Ejemplo: dos animales de $
+    2.000.000 y $ 1.000.000 suman $ 3.000.000. Incluye también los animales marcados como Fallecido
+    mientras no elimines su registro.
+  </Field>
+  <Field name="Total patrimonio" tag="Automático">
+    Valor inventario insumos más Valor del hato. Ejemplo: inventario $ 500.000 más hato $ 2.000.000
+    dan $ 2.500.000. Es una estimación de lo que tienes, no un balance contable.
+  </Field>
+</Fields>
+
+Si todavía no registras nada, verás todo en $ 0 y no aparece la tarjeta de ingresos por producto.
+
+<Notice tone="warning">
+  En Semilla, el campo Costo de producción de un lote y el costo de los insumos que consumió no
+  restan en la utilidad. Solo restan los gastos de salud animal.
+</Notice>
+
+### Cómo hacer que las cifras reflejen tu realidad
+
+- Escribe el **Precio de venta por unidad** en cada lote. Sin precio, el lote no suma a tus ingresos. Los lotes que importas por CSV no traen precio: edítalos para agregarlo.
+- Escribe el **Costo** en cada registro de Salud animal para que sume a los gastos.
+- Mantén el **Costo unitario** de tus insumos actualizado.
+- Registra el **Precio de adquisición** de tus animales.
+
+## Pestaña Histórico
+
+El Histórico guarda una foto de cada mes para que puedas comparar. Tiene un selector **Período** con opciones como "1 oct 2026 a 31 oct 2026 · Mensual". Para el período elegido muestra:
+
+<Shot
+  title="Finanzas, pestaña Histórico"
+  hint="Pestaña Histórico con el selector de período, la fecha de generación y las tarjetas Resultado del período (Ingresos, Gastos, Utilidad neta), Ingresos por tipo de producto, Gastos del período con Salud animal y Total gastos, y Patrimonio al cierre del período."
+/>
+
+- **Resultado del período:** Ingresos, Gastos y Utilidad neta.
+- **Ingresos por tipo de producto.**
+- **Gastos del período:** en Semilla, **Salud animal** y **Total gastos**.
+- **Patrimonio al cierre del período.**
+- La fecha en que se generó ("Generado el").
+
+Cómo se arma el Histórico, para que no te sorprenda:
+
+- La foto del mes se guarda cuando alguien abre la pestaña **Histórico** durante ese mes. Cada vez que la abres, se actualiza la del mes en curso.
+- Un mes aparece solo si abriste el Histórico durante ese mes, y queda con las cifras de la última vez que lo abriste. Si no lo abres durante un mes, ese mes no aparece.
+- Por eso, el Histórico no es un registro contable. Es una forma cómoda de guardar la foto de cada mes. Para que un mes quede bien, ábrelo al final del mes, cuando ya registraste todo.
+- El Resumen y el Histórico del mes en curso muestran las mismas cifras.
+
+## Sin conexión
+
+Finanzas también funciona sin internet. Las cifras se recalculan en tu dispositivo con los datos que tienes guardados, y verás un aviso: "Sin conexión: estas cifras se calculan en este dispositivo con tus datos locales. Se recalculan al sincronizar." Si solo hay una copia guardada verás "Sin conexión: se muestra el último cálculo guardado. Se recalcula al sincronizar."
+
+Si nunca abriste Finanzas con internet en ese dispositivo, verás "Sin conexión y todavía no hay datos guardados de esta pantalla. Ábrela una vez con internet." Al volver la señal, el aviso desaparece y se muestran las cifras del servidor.
+
+## Lo que no hay en Semilla
+
+En Semilla, Finanzas es de solo lectura: no hay botones para crear ni editar. Otras funciones, como la rentabilidad por lote, los proveedores y las compras, llegan con el plan Profesional. Mira la lista completa en [Qué no incluye Semilla](/referencia/no-incluye-semilla/). Semilla tampoco exporta datos a CSV.
+
+## Siguientes pasos
+
+<Cards cols={3}>
+  <Card title="Producción" icon="factory" href="/finca/produccion/">
+    Agrega precios para sumar ingresos.
+  </Card>
+  <Card title="Insumos" icon="package" href="/finca/insumos/">
+    Mantén el costo de tu inventario.
+  </Card>
+  <Card title="Salud animal" icon="syringe" href="/finca/salud-animal/">
+    Registra costos de vacunas.
+  </Card>
+</Cards>
