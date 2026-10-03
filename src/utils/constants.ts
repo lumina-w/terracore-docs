@@ -74,6 +74,21 @@ export const GROUPS: NavGroup[] = [
     pages: ['suscripcion/estado-cuenta', 'suscripcion/tarjeta-pagos', 'suscripcion/cancelar'],
   },
   {
+    id: 'flujos',
+    label: 'Flujos de la app',
+    icon: 'workflow',
+    pages: [
+      'flujos/recuperar-contrasena',
+      'flujos/restablecer-contrasena',
+      'flujos/contrasena-temporal',
+      'flujos/aceptar-invitacion',
+      'flujos/cuenta-bloqueada',
+      'flujos/solo-lectura',
+      'flujos/plan-requerido',
+      'flujos/solicitud-exportacion',
+    ],
+  },
+  {
     id: 'referencia',
     label: 'Referencia',
     icon: 'book-open',

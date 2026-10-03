@@ -6,9 +6,25 @@ icon: 'package'
 
 Insumos es tu bodega dentro de TerraCore: alimentos, medicamentos, vacunas, fertilizantes, combustible y todo lo que usas para trabajar la finca. Sirve para saber cuánto tienes de cada cosa, cuánto vale, quién lo movió y cuándo se está acabando. Lo usas cada vez que compras algo, lo gastas o quieres revisar el estado de tu bodega.
 
-El stock de cada insumo cambia por movimientos (entradas y salidas). Cada movimiento queda con su razón, su fecha y la persona que lo hizo, así que siempre puedes ver de dónde salió la cantidad que tienes hoy.
+El módulo tiene **dos vistas**: **Inventario**, que es la foto de lo que tienes hoy, y **Movimientos**, que es el historial de cada entrada y salida. El stock de cada insumo cambia solo por movimientos, y cada movimiento queda con su razón, su fecha y la persona que lo hizo, así que siempre puedes ver de dónde salió la cantidad que tienes hoy.
 
-## Qué ves en la pantalla
+## Las dos vistas de Insumos
+
+Arriba de la pantalla ves dos pestañas. Cambias de una a otra con un toque.
+
+<Shot
+  title="Pestañas Inventario y Movimientos"
+  hint="Parte superior de la pantalla Insumos con las dos pestañas, Inventario (activa) y Movimientos, y debajo las cuatro tarjetas de resumen."
+/>
+
+| Vista           | Para qué sirve                                                                  | Qué muestra                                                                            | Qué puedes hacer ahí                                                                                         |
+| --------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Inventario**  | Saber cuánto tienes hoy de cada insumo, cuánto vale y cuáles se están acabando. | Una fila por insumo, con cantidad, mínimo, proveedor y estado de stock.                | Crear, editar y eliminar insumos, ajustar stock, importar CSV, escribir notas y abrir el historial de stock. |
+| **Movimientos** | Revisar qué entró y qué salió, cuándo, por qué razón y quién lo hizo.           | Una fila por cada entrada o salida de todos tus insumos, con el stock antes y después. | Filtrar el historial y corregir un movimiento con **Invertir** o **Eliminar**, según tus permisos.           |
+
+Una forma sencilla de pensarlo: en **Inventario** ves el resultado y en **Movimientos** ves la historia que lo explica.
+
+## Vista Inventario
 
 <Shot
   title="Pantalla Insumos"
@@ -24,7 +40,30 @@ Arriba hay cuatro tarjetas de resumen:
 | **Stock bajo**           | Cuántos insumos todavía están por encima del mínimo, pero ya cerca de él.          |
 | **Valor del inventario** | Lo que vale tu bodega: para cada insumo, cantidad por costo unitario, todo sumado. |
 
-Debajo están el buscador, los chips de categoría y la tabla de insumos. La tabla muestra, entre otros datos, el código, el nombre, la categoría, la cantidad con su unidad, el mínimo, el proveedor y el estado de stock de cada insumo.
+Debajo están el buscador, los chips de categoría y la tabla de insumos, con una fila por cada insumo. Arriba a la derecha están los botones **Nuevo insumo** y, solo para el Administrador, **Importar CSV**.
+
+### Qué muestra cada columna
+
+| Columna            | Qué muestra                                                                                                 | Para qué te sirve                                        |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| **Código**         | El identificador del insumo, como `INS-001`.                                                                | Nombrarlo sin confusión, aunque dos insumos se parezcan. |
+| **Nombre**         | El nombre con el que lo registraste.                                                                        | Reconocerlo rápido.                                      |
+| **Categoría**      | Alimento, Medicamento, Vacuna, Fertilizante y las demás.                                                    | Agrupar y filtrar la bodega.                             |
+| **Cantidad**       | Lo que tienes hoy, con su unidad (por ejemplo 100 kg).                                                      | Saber cuánto hay. Cambia solo con movimientos.           |
+| **Mínimo**         | La cantidad por debajo de la cual quieres que te avise.                                                     | Es la referencia del estado de stock.                    |
+| **Proveedor**      | A quién le compras, tal como lo escribiste.                                                                 | Saber a quién llamar cuando toca reponer.                |
+| **Costo unitario** | Lo que te cuesta una unidad, en pesos.                                                                      | Con él se calcula el valor del inventario.               |
+| **Última compra**  | La fecha de tu última compra.                                                                               | Ver hace cuánto no repones un insumo.                    |
+| **Estado**         | <Badge tone="error">Crítico</Badge>, <Badge tone="warning">Bajo</Badge> u <Badge tone="success">OK</Badge>. | Decidir qué comprar primero.                             |
+
+En cada fila encuentras estas acciones:
+
+- **Editar:** corrige nombre, categoría, mínimo, proveedor, costo unitario, última compra y notas.
+- **Ajustar stock:** registra una entrada o una salida de cantidad.
+- **Historial de stock:** abre solo los movimientos de ese insumo.
+- **Eliminar:** solo la ve el Administrador.
+
+La exportación solo aplica al plan Profesional. Más información en [Qué no incluye Semilla](/referencia/no-incluye-semilla/).
 
 ### Qué significa Crítico, Bajo y OK
 
@@ -126,9 +165,9 @@ Si creas el insumo con una cantidad mayor que 0, TerraCore registra solo un movi
 
 Para cambiar la cantidad no se edita el insumo: se usa **Ajustar stock** (más abajo). Así el historial siempre explica de dónde sale cada número.
 
-## Buscar y filtrar
+## Buscar y filtrar en Inventario
 
-La tabla se filtra al instante, sin esperar al servidor:
+La tabla de **Inventario** se filtra al instante, sin esperar al servidor:
 
 - **Buscador:** escribe parte del nombre o del código.
 - **Chips de categoría:** toca una categoría para ver solo esos insumos.
@@ -139,9 +178,42 @@ La tabla se filtra al instante, sin esperar al servidor:
 
 Desde el Panel puedes llegar ya filtrado: la tarjeta de alertas abre Insumos solo con los **Crítico**, y el enlace de la lista Stock bajo abre solo los **Bajo**.
 
-## Movimientos de stock
+## Vista Movimientos
 
-Un movimiento es cualquier cambio en la cantidad de un insumo. Hay dos tipos: **entrada** (suma) y **salida** (resta). Cada uno guarda la cantidad, el stock antes y después, la razón, una nota opcional, la fecha y quién lo hizo.
+Un movimiento es cualquier cambio en la cantidad de un insumo. Hay dos tipos: **entrada** (suma) y **salida** (resta). La pestaña **Movimientos** es el libro de esos cambios: te sirve para saber por qué un insumo tiene la cantidad que tiene, quién hizo cada cambio y cuándo.
+
+<Shot
+  title="Pestaña Movimientos"
+  hint="Pestaña Movimientos de Insumos con la lista de movimientos: cantidad con signo más o menos, stock antes y después, insignia de la razón, nota entre comillas, fecha y usuario. Filtros arriba y botones Invertir y Eliminar en cada fila."
+/>
+
+### Qué muestra cada columna
+
+La pestaña lista todos los movimientos de todos tus insumos. Cada fila trae:
+
+| Dato                      | Qué muestra                                                                                | Ejemplo                               |
+| ------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------- |
+| **Cantidad con signo**    | Cuánto se movió. Con **+** es una entrada y con **-** es una salida.                       | +50 kg o -44 kg                       |
+| **Stock antes y después** | El stock del insumo justo antes y justo después del movimiento.                            | 56 kg a 106 kg                        |
+| **Razón**                 | Una insignia con el motivo del movimiento (ver la tabla de abajo).                         | Producción registrada                 |
+| **Nota**                  | El comentario que se escribió, entre comillas. Si no hay, queda vacío.                     | "Compra a Solla, factura 1234"        |
+| **Fecha**                 | Cuándo ocurrió.                                                                            | 3 de octubre de 2026                  |
+| **Usuario**               | La persona que lo registró.                                                                | El nombre del Administrador           |
+| **Invertir y Eliminar**   | Los botones para corregir el movimiento. Se activan o se ponen en gris según tus permisos. | Ver la sección Revertir un movimiento |
+
+Fíjate en el stock antes y después: si no te cuadra una cantidad, esas dos cifras te dicen exactamente cuánto había y cuánto quedó en cada paso.
+
+### Cómo filtrar los movimientos
+
+Arriba de la lista puedes combinar estos filtros:
+
+- **Tipo:** solo entradas o solo salidas.
+- **Razón:** solo los movimientos de un motivo, por ejemplo **Producción registrada**.
+- **Insumo:** solo los de un insumo.
+- **Usuario:** solo los que hizo una persona.
+- **Fecha:** solo los de un día o un rango de fechas.
+
+La lista se pagina de 25 en 25. Para ver de una vez todos los movimientos de un solo insumo, también puedes abrir su **Historial de stock** desde su fila en **Inventario**.
 
 ### De dónde sale el stock y adónde va
 
@@ -152,16 +224,7 @@ Un movimiento es cualquier cambio en la cantidad de un insumo. Hay dos tipos: **
 | **Producción registrada** | Cuando registras un lote en [Producción](/finca/produccion/) que consume ese insumo.    | Salida           |
 | **Vacuna registrada**     | Cuando registras una vacuna en [Salud animal](/finca/salud-animal/) que usa ese insumo. | Salida           |
 
-Es decir: el stock sube cuando tú lo registras (Inventario inicial o una entrada de Ajuste manual) y baja cuando lo consume Producción o Salud animal, o cuando registras una salida.
-
-<Shot
-  title="Pestaña Movimientos"
-  hint="Pestaña Movimientos de Insumos con la lista de movimientos: cantidad con signo más o menos, stock antes y después, insignia de la razón, nota entre comillas, fecha y usuario. Filtros arriba y botones Invertir y Eliminar en cada fila."
-/>
-
-La pestaña **Movimientos** lista todos los movimientos de todos tus insumos. Cada fila muestra la cantidad con signo (+ o -), el stock antes y después, una insignia con la razón, la nota entre comillas, la fecha y el usuario. Puedes filtrar por tipo, razón, insumo, usuario y fecha, y la lista se pagina de 25 en 25.
-
-Para ver solo los movimientos de un insumo, abre su **Historial de stock** desde la fila.
+Es decir: el stock sube cuando tú lo registras (Inventario inicial o una entrada de Ajuste manual) y baja cuando lo consume Producción o Salud animal, o cuando registras una salida. Nadie puede crear un movimiento "a mano" desde la lista: los movimientos nacen de estas acciones.
 
 ### Ajustar stock
 
@@ -198,27 +261,44 @@ TerraCore no deja que un insumo baje de 0. Si intentas sacar más de lo que hay:
 - Si otra persona o dispositivo cambió el stock justo antes y tu salida ya no alcanza, la app muestra "Stock insuficiente. Disponible: 5.0." con la cantidad real que hay.
 - Un lote de producción que pide más de lo disponible se rechaza con "Stock insuficiente: Concentrado (hay 5, pides 10)." Lo explicamos en [Producción](/finca/produccion/).
 
-### Invertir o eliminar un movimiento
+## Revertir un movimiento
 
-Si registraste algo mal, puedes corregirlo desde la pestaña **Movimientos** o desde el **Historial de stock** del insumo.
+Si registraste algo mal, puedes corregirlo desde la pestaña **Movimientos** o desde el **Historial de stock** del insumo. Hay dos formas de revertir un movimiento: **Invertir** y **Eliminar**. Ambas devuelven el stock a como estaba antes, pero se diferencian en el rastro que dejan.
 
-| Acción       | Qué hace                                                                                                                                                                                                           | ¿Deja rastro?                 |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------- |
-| **Invertir** | Crea un movimiento contrario (una entrada se cancela con una salida y al revés), con razón **Ajuste manual** y la nota "Inversión de movimiento" más el número del original. El original se queda en el historial. | Sí, quedan los dos.           |
-| **Eliminar** | Deshace el efecto del movimiento sobre el stock y lo borra del historial.                                                                                                                                          | No: el movimiento desaparece. |
+| Acción       | Qué hace con el stock                                                                             | Qué queda en el historial                                                                                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Invertir** | Crea un movimiento contrario: una entrada se cancela con una salida y una salida con una entrada. | Quedan **los dos movimientos**: el original y el nuevo, con razón **Ajuste manual** y la nota "Inversión de movimiento" más el número del original. |
+| **Eliminar** | Deshace el efecto del movimiento sobre el stock, como si nunca hubiera ocurrido.                  | **No queda rastro**: el movimiento desaparece del historial.                                                                                        |
+
+Ejemplo: registraste por error una entrada de 50 kg de concentrado y el stock pasó de 56 a 106 kg. Con **Invertir**, TerraCore agrega una salida de 50 kg y el stock vuelve a 56 kg; en **Movimientos** verás las dos filas. Con **Eliminar**, el stock vuelve a 56 kg y la fila de los 50 kg deja de existir.
 
 Si necesitas conservar la historia de lo que pasó, prefiere **Invertir**. Al terminar verás "Movimiento invertido correctamente" o "Movimiento eliminado".
 
-Reglas para corregir movimientos:
+### Quién puede revertir y hasta cuándo
 
-- El **Administrador** puede invertir o eliminar cualquier movimiento, siempre.
-- El **Operario** solo puede hacerlo con los movimientos que él mismo registró y dentro de los **10 minutos** siguientes. Pasado ese tiempo, los botones quedan en gris. Si pasas el cursor verás "Solo el creador puede modificar este movimiento" (no es tuyo) o "Ventana de edición cerrada" (ya pasaron los 10 minutos).
-- No puedes invertir una entrada si el stock ya bajó y no alcanza para devolverla. La app avisa "Stock insuficiente para invertir: disponible 5 kg, se requieren 20 kg".
-- Tampoco puedes eliminar una entrada si al quitarla el stock quedaría negativo: "No se puede eliminar: el stock resultante sería negativo".
+El tiempo para revertir depende de tu rol:
+
+| Rol               | Qué movimientos puede revertir    | Hasta cuándo                                              |
+| ----------------- | --------------------------------- | --------------------------------------------------------- |
+| **Administrador** | Cualquiera, de cualquier persona. | Siempre. No hay límite de tiempo.                         |
+| **Operario**      | Solo los que él mismo registró.   | Solo dentro de los **10 minutos** siguientes al registro. |
+
+- Pasados los 10 minutos, el Operario ya no puede revertir ese movimiento: los botones **Invertir** y **Eliminar** quedan en gris. Si necesita corregirlo, debe pedirle al Administrador que lo haga, o registrar un ajuste nuevo con **Ajustar stock** y dejar una nota que lo explique.
+- Si pasas el cursor por un botón en gris verás el motivo: "Solo el creador puede modificar este movimiento" (el movimiento es de otra persona) o "Ventana de edición cerrada" (ya pasaron los 10 minutos).
+
+### Qué pasa con el stock al revertir
+
+TerraCore revisa que el stock nunca quede en negativo:
+
+- No puedes **invertir** una entrada si el stock ya bajó y no alcanza para devolverla. La app avisa "Stock insuficiente para invertir: disponible 5 kg, se requieren 20 kg".
+- Tampoco puedes **eliminar** una entrada si al quitarla el stock quedaría negativo: "No se puede eliminar: el stock resultante sería negativo".
+- Revertir una salida (por ejemplo, una salida de **Ajuste manual** que hiciste por error) devuelve esa cantidad al insumo.
+
+Cuando el movimiento ya no se puede revertir, la solución es registrar primero una entrada con **Ajustar stock** y luego intentar de nuevo, o dejar el movimiento como está y registrar el ajuste que lo compense.
 
 <Notice tone="warning">
-  Eliminar un movimiento borra su rastro del historial. Si quieres dejar constancia de una
-  corrección, usa Invertir.
+  Eliminar un movimiento borra su rastro del historial: después no podrás ver que existió. Si
+  quieres dejar constancia de una corrección, usa Invertir.
 </Notice>
 
 ## Notas
@@ -309,7 +389,7 @@ Mensajes que puedes ver en la vista previa:
 Cada insumo importado con cantidad queda con su cantidad inicial registrada en **Movimientos**. Importar muchos insumos a la vez también genera avisos de actividad para tu equipo.
 
 <Notice tone="info">
-  Semilla no exporta datos a CSV, solo importa. Consulta [Qué no incluye
+  La exportación solo aplica al plan Profesional. Consulta [Qué no incluye
   Semilla](/referencia/no-incluye-semilla/).
 </Notice>
 
@@ -368,7 +448,7 @@ Más información en [Funcionamiento sin conexión](/datos/sin-conexion/).
 - No suma stock por una compra: la forma de reponer es registrar una **Entrada** con **Ajustar stock**.
 - No convierte unidades: si compras en kg y consumes en g, son insumos distintos o debes registrar siempre en la misma unidad.
 - No conecta el proveedor con una lista de proveedores: es solo un texto.
-- No exporta a CSV en Semilla.
+- No exporta datos. La exportación solo aplica al plan Profesional ([Qué no incluye Semilla](/referencia/no-incluye-semilla/)).
 
 ### Herramientas
 

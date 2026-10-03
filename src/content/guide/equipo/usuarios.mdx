@@ -115,31 +115,9 @@ Algunos consejos para llenar el formulario:
   hint="Ventana Invitar usuario con los campos Nombre completo, Correo electrónico, Teléfono, Cargo en la finca, Fecha de ingreso, Rol (Administrador y Operario) y el botón Enviar invitación."
 />
 
-### El correo de invitación
+### Qué pasa con la invitación
 
-La persona recibe un correo con el asunto **Te invitaron a TerraCore**. El mensaje le dice quién la invitó y a qué empresa, e incluye un botón (**Crear mi contrasena**) con el enlace para crear su contraseña. Estos correos se escriben sin tildes ni eñes, por eso el botón dice "contrasena". Le avisa además que el enlace vence en 7 días.
-
-### Qué hace quien recibe la invitación
-
-<Steps title="Aceptar la invitación" subtitle="Lo hace la persona invitada, desde su correo">
-<Step title="Abre el correo">
-
-Busca el mensaje "Te invitaron a TerraCore" (revisa también la carpeta de correo no deseado) y toca el botón del enlace.
-
-</Step>
-<Step title="Crea su contraseña">
-
-Escribe la contraseña y su confirmación. Debe tener al menos 10 caracteres, una mayúscula, una minúscula y un símbolo (por ejemplo `!`, `#` o `-`). La pantalla le muestra cuáles reglas ya cumple.
-
-</Step>
-<Step title="Guarda e ingresa">
-
-Al guardar, TerraCore lo lleva a la pantalla de ingreso con el mensaje "Contraseña actualizada. Inicia sesión para continuar." Entra con su correo y la contraseña nueva.
-
-</Step>
-</Steps>
-
-Si el enlace se vence (pasaron más de 7 días) o ya se usó, la persona verá el aviso "El enlace es inválido o expiró." No pasa nada grave: tú le envías uno nuevo, como se explica más abajo en **Reenviar una invitación**.
+La persona recibe un correo con el asunto **Te invitaron a TerraCore** y un enlace, válido por 7 días, para crear su contraseña. Cómo lo usa paso a paso, qué ve después de entrar y qué hacer si el enlace falla está en [Aceptar una invitación](/flujos/aceptar-invitacion/).
 
 ### Si el correo no sale
 
@@ -199,6 +177,18 @@ Si más adelante quieres volver a invitar a esa misma persona con el mismo corre
 
 Gracias a esto, no puedes quedarte sin acceso por error.
 
+## Cómo se relacionan usuarios y sedes
+
+Cada usuario se relaciona con tus sedes a través de los **Accesos por sede**, y cada registro (animales, cultivos, lotes, insumos) puede pertenecer a una sede. Por eso conviene tener tu sede creada antes de invitar a tu equipo: agregar por lo menos una sede es obligatorio antes de operar (mira [Sedes](/equipo/sedes/)).
+
+- **Administrador:** siempre ve todas las sedes, aunque le asignes accesos, y también las que crees después.
+- **Operario sin accesos asignados:** ve todo lo de la finca.
+- **Operario con accesos asignados:** ve solo los registros de las sedes a las que tiene acceso.
+
+Ejemplo: invitas a Carlos como Operario y quieres que trabaje solo en **Finca Santa Rosa**. Primero lo invitas desde esta pantalla. Después, en la fila de Carlos, usas **Accesos por sede** y le das acceso a esa sede. Carlos sigue siendo Operario, pero solo ve lo de Finca Santa Rosa.
+
+El detalle completo, con el paso a paso, la regla de qué pasa al quitar el último acceso y un ejemplo, está en [Sedes](/equipo/sedes/#cómo-se-relacionan-usuarios-y-sedes). Si eliminas a un usuario, sus accesos por sede desaparecen con él.
+
 ## Quién puede hacer qué
 
 | Acción                                                           | Administrador                    | Operario                                     |
@@ -230,5 +220,5 @@ Cuando la prueba gratuita terminó sin tarjeta, o un cobro falló, tu cuenta pas
 ## Siguientes pasos
 
 - [Roles y permisos](/equipo/roles-permisos/): qué puede hacer cada rol, módulo por módulo.
-- [Sedes](/equipo/sedes/): limita qué sede ve cada persona.
+- [Sedes](/equipo/sedes/): crea tu sede (obligatoria antes de operar) y limita qué sede ve cada persona.
 - [Perfil](/equipo/perfil/): tus datos y tu contraseña.

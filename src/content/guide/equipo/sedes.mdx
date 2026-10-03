@@ -4,18 +4,35 @@ summary: 'Registra la sede de tu operación y decide qué sede puede ver cada pe
 icon: 'map-pin'
 ---
 
-Una sede es un lugar físico de tu operación: la finca principal, una sala de ordeño, un corral de engorde, una bodega. Sirve para organizar tus registros por lugar y, en planes con varias sedes, para ver los datos de una sola o de todas juntas. También permite que una persona del equipo vea solo lo que ocurre en su sede.
+Una sede es un lugar físico de tu operación: la finca principal, una sala de ordeño, un corral de engorde, una bodega. Sirve para organizar tus registros por lugar y para decidir qué sede puede ver cada persona de tu equipo.
 
-El plan Semilla incluye **1 sede**. Por eso la pantalla **Sedes** es simple: registras tu sede y, si lo necesitas, decides quién la ve.
+<Notice tone="warning">
+  **Antes de operar, agrega por lo menos una sede.** Es el primer paso de configuración de tu finca:
+  crea tu sede antes de registrar animales, cultivos, insumos o lotes, y antes de dar accesos a tu
+  equipo. Cómo hacerlo está más abajo, en "Crear tu sede".
+</Notice>
+
+El plan Semilla incluye **1 sede**. Por eso la pantalla **Sedes** es simple: registras tu sede y, si lo necesitas, decides quién la ve. Esta página explica qué es una sede, cómo se crea y cómo se relaciona con tus usuarios y tus registros.
 
 ## Cuenta nueva: empiezas sin sedes
 
-Cuando creas tu cuenta no se crea ninguna sede por ti. La primera vez que abres **Sedes** ves el mensaje "Sin sedes" y "Todavía no registraste ninguna sede." Tus módulos (Animales, Insumos, Producción y los demás) funcionan igual sin sedes: registrar una es opcional.
+Cuando creas tu cuenta no se crea ninguna sede por ti: la tienes que agregar tú, y es lo primero que debes hacer. Mientras no tengas ninguna, la pantalla **Sedes** muestra el mensaje "Sin sedes" y "Todavía no registraste ninguna sede." Tampoco puedes dar accesos por sede: la pantalla **Accesos por sede** te dice "Necesitas al menos una sede registrada para asignar accesos."
 
 <Shot
   title="Sedes sin registros"
   hint="Pantalla Sedes de una cuenta nueva con el estado vacío 'Sin sedes' y 'Todavía no registraste ninguna sede.' y los botones Accesos por sede y Nueva sede."
 />
+
+### Tu primer día: la sede va primero
+
+Si estás armando tu finca por primera vez, este es el orden recomendado:
+
+1. Crea tu cuenta y entra.
+2. **Crea tu sede** (esta página, sección "Crear tu sede").
+3. Invita a tu equipo en [Usuarios](/equipo/usuarios/).
+4. Carga tus animales, cultivos e insumos.
+
+Así, cuando carguen datos, ya existe el lugar al que pertenecen. Mira el recorrido completo en [Guías de punta a punta](/referencia/guias/).
 
 ## Tipos de sede
 
@@ -32,7 +49,7 @@ Al crear una sede eliges qué tipo de lugar es. Es solo una etiqueta para que te
 
 Solo el Administrador puede crear, editar, activar, desactivar o eliminar sedes. Está en el menú, grupo **Administración**, opción **Sedes**.
 
-<Steps title="Crear una sede" subtitle="Toma 1 minuto">
+<Steps title="Crear tu primera sede" subtitle="Toma 1 minuto">
 <Step title="Abre Sedes">
 
 En el menú, grupo **Administración**, toca **Sedes**. En el celular, abre **Más** y elige **Sedes**.
@@ -148,6 +165,34 @@ La pantalla explica: "Elige a qué sedes entra cada usuario. Los administradores
   animales y cultivos, o con la columna Sede al importar). Si quitas el último acceso de una
   persona, vuelve a ver todo.
 </Notice>
+
+## Cómo se relacionan usuarios y sedes
+
+Las sedes y los usuarios se cruzan en tres puntos. Aquí está el detalle completo; en [Usuarios](/equipo/usuarios/) encuentras un resumen con enlace a esta sección.
+
+- **Cada registro puede pertenecer a una sede.** Un animal, un cultivo, un lote de producción o un insumo se asocia a la sede donde está. Una vacuna toma la sede del animal al que se aplicó.
+- **Cada persona del equipo tiene sus accesos por sede.** Con ellos decides qué sede ve cada Operario. Si no le asignas ninguno, ve todo.
+- **El Administrador siempre ve todas las sedes**, aunque le asignes accesos, y también las sedes que crees después.
+
+La regla de los accesos, resumida (el paso a paso está en "Accesos por sede", más abajo):
+
+| Quién es la persona                   | Qué ve                            |
+| ------------------------------------- | --------------------------------- |
+| Administrador                         | Todas las sedes, siempre.         |
+| Operario sin accesos asignados        | Todo lo de la finca.              |
+| Operario con acceso a una o más sedes | Solo los registros de esas sedes. |
+
+### Ejemplo
+
+Tienes la sede **Finca Santa Rosa** y dos Operarios: Carlos, que trabaja en la finca, y Marcela, que lleva el inventario de toda la operación.
+
+1. Creas la sede **Finca Santa Rosa** y, al editar tus animales, les asignas esa sede en el campo **Sede**.
+2. En **Accesos por sede** eliges **Finca Santa Rosa** y tocas **Dar acceso** en la fila de Carlos.
+3. Desde ese momento Carlos ve solo los registros de Finca Santa Rosa. Si un animal no tiene sede, Carlos no lo ve.
+4. Marcela no tiene accesos asignados, así que sigue viendo todo. Tú, como Administrador, también ves todo.
+5. Si más adelante le quitas a Carlos su único acceso, vuelve a ver todo, como Marcela.
+
+Los accesos por sede no cambian el rol de nadie: Carlos sigue siendo Operario.
 
 ## Sin conexión
 

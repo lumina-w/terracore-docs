@@ -1,12 +1,12 @@
 ---
-title: 'Tu perfil'
-summary: 'Consulta y edita tus datos, los de tu empresa y cambia tu contraseña.'
+title: 'Mi perfil'
+summary: 'Abre Mi perfil para ver y editar tus datos personales, los de tu empresa y cambiar tu contraseña, en tres pestañas.'
 icon: 'circle-user-round'
 ---
 
-Tu perfil es la ficha con tus datos personales dentro de TerraCore: quién eres, cómo te contactan y los datos de tu empresa o finca. También es el lugar donde cambias tu contraseña. Lo usas cuando cambió tu teléfono, cuando quieres completar tu documento o cuando prefieres una contraseña nueva por seguridad.
+**Mi perfil** es la ficha con tus datos dentro de TerraCore: quién eres, cómo te contactan y los datos de tu empresa o finca. También es el lugar donde cambias tu contraseña. Lo usas cuando cambió tu teléfono, cuando quieres completar tu documento o cuando prefieres una contraseña nueva por seguridad.
 
-Cada persona del equipo tiene el suyo, y lo que puede editar depende de su rol.
+Mi perfil tiene **tres vistas**, que la app muestra como pestañas: **Personal**, **Empresarial** y **Contraseña**. Cada persona del equipo tiene el suyo, y lo que puede editar en cada pestaña depende de su rol (la tabla resumen está más abajo).
 
 ## Cómo abrir tu perfil
 
@@ -28,12 +28,22 @@ En la pantalla [Usuarios](/equipo/usuarios/) hay un botón **Mi perfil**, y en t
 </Step>
 </Steps>
 
-La ventana se titula **Editar perfil** y dice "Actualiza tu información personal y credenciales." Tiene tres pestañas: **Personal**, **Empresarial** y **Contraseña**.
+Se abre una ventana titulada **Editar perfil** que dice "Actualiza tu información personal y credenciales." Arriba tiene las tres pestañas: **Personal**, **Empresarial** y **Contraseña**. Al abrirla, la primera que ves es **Personal**.
 
 <Shot
   title="Ventana Editar perfil"
   hint="Ventana Editar perfil con las pestañas Personal, Empresarial y Contraseña, la pestaña Personal abierta con nombre y correo con candado, cargo, teléfono, documento, rol y plan visibles."
 />
+
+## Las tres pestañas de un vistazo
+
+| Pestaña         | Para qué sirve                           | Qué puede editar un Administrador                      | Qué puede editar un Operario     |
+| --------------- | ---------------------------------------- | ------------------------------------------------------ | -------------------------------- |
+| **Personal**    | Tus datos como persona.                  | Cargo, teléfono y documento.                           | Solo el documento.               |
+| **Empresarial** | Los datos de tu finca o empresa.         | Nombre de la finca / empresa, NIT y dirección empresa. | Nada: los puede ver, no cambiar. |
+| **Contraseña**  | Cambiar la contraseña con la que entras. | Su propia contraseña.                                  | Su propia contraseña.            |
+
+Nombre completo y correo no se editan desde ninguna pestaña.
 
 ## Pestaña Personal
 
@@ -57,7 +67,12 @@ Reglas del documento y el teléfono:
 - **CE:** de 4 a 15 letras o números.
 - **Teléfono:** escríbelo con el indicativo del país y un espacio. Ejemplo: +57 3001234567.
 
-Cuando guardas, aparece el aviso "Perfil actualizado correctamente".
+Cuando guardas, aparece el aviso "Perfil actualizado correctamente". Antes de guardar, la app te muestra el error junto al campo si algo no cumple la regla, por ejemplo "Elige el tipo de documento (CC o CE)." cuando escribes un número sin elegir el tipo.
+
+<Shot
+  title="Mi perfil, pestaña Personal de un Operario"
+  hint="Ventana Editar perfil de un Operario con la pestaña Personal abierta: nombre y correo con candado, Cargo y Teléfono bloqueados con el texto 'Solo un administrador puede editar cargo y teléfono.', Documento editable, y Rol y plan visibles."
+/>
 
 ## Pestaña Empresarial
 
@@ -69,7 +84,12 @@ Reúne los datos de tu finca o empresa. Se usan, por ejemplo, en los estados fin
 | NIT                          | El número tributario de tu empresa. Ejemplo: 900123456-7.                                             |
 | Dirección empresa            | Dónde está tu empresa. Ejemplo: Vereda La Cruz, Rionegro, Antioquia.                                  |
 
-Estos datos **solo los edita el Administrador**. El Operario puede verlos pero no modificarlos. Al guardar verás "Información empresarial actualizada".
+Estos datos **solo los edita el Administrador**. El Operario puede verlos pero no modificarlos: los campos le aparecen bloqueados. Al guardar verás "Información empresarial actualizada". Si cambias el **Nombre de la finca / empresa**, el nuevo nombre se ve enseguida en el menú.
+
+<Shot
+  title="Mi perfil, pestaña Empresarial"
+  hint="Ventana Editar perfil con la pestaña Empresarial abierta de un Administrador, con Nombre de la finca / empresa, NIT y Dirección empresa llenos y el botón de guardar."
+/>
 
 El **tipo de operación** de la finca (Ganadera, Agrícola o Mixta) no se cambia aquí. Se cambia en **Suscripción**, en la sección **Tipo de operación**, y decide qué módulos aparecen en el menú. Lo explicamos en [Estado de tu cuenta](/suscripcion/estado-cuenta/).
 
@@ -85,7 +105,7 @@ Desde tu perfil, toca la pestaña **Contraseña**.
 </Step>
 <Step title="Escribe tu contraseña actual y la nueva">
 
-La pantalla te muestra una lista de reglas y marca cuáles ya cumple tu contraseña nueva.
+Primero tu contraseña actual, para confirmar que eres tú, y luego la contraseña nueva. La pantalla te muestra una lista de reglas y marca cuáles ya cumple tu contraseña nueva.
 
 </Step>
 <Step title="Toca Actualizar contraseña">
@@ -102,6 +122,11 @@ Reglas de la contraseña nueva:
 - Al menos una letra minúscula.
 - Al menos un carácter especial, es decir, ni letra ni número (por ejemplo `!`, `#`, `-`).
 
+<Shot
+  title="Mi perfil, pestaña Contraseña"
+  hint="Ventana Editar perfil con la pestaña Contraseña abierta, los campos de contraseña actual y nueva, la lista de reglas con algunas marcadas y el botón Actualizar contraseña."
+/>
+
 Mensajes que puedes ver:
 
 | Mensaje                                                                                  | Qué significa                                                                                                                                                                             |
@@ -115,7 +140,7 @@ Mensajes que puedes ver:
   Cambiar la contraseña no cierra tus sesiones en otros dispositivos ni envía un correo de aviso.
 </Notice>
 
-Si entraste con Google no tienes una contraseña de TerraCore que cambiar. Si quieres crear una, en la pantalla de ingreso toca **¿Olvidaste tu contraseña?** y sigue el enlace que te llega al correo.
+Si entraste con Google no tienes una contraseña de TerraCore que cambiar. Si quieres crear una, sigue [Recuperar tu contraseña](/flujos/recuperar-contrasena/).
 
 ## Sin conexión
 

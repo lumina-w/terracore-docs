@@ -12,29 +12,132 @@ Un lote también conecta tres cosas de tu finca: descuenta del inventario los in
 
 <Shot
   title="Pantalla Producción"
-  hint="Pantalla Producción con el selector de periodo (7 días, 30 días, 90 días, Año, Personalizado), las tarjetas de resumen, el gráfico por semana o mes, la distribución por producto, los chips Todo, Ganadería y Cultivos, el botón Nuevo lote y la tabla de lotes."
+  hint="Pantalla Producción completa con el selector de periodo, las cinco tarjetas de resumen, el gráfico por semana o mes, la distribución por producto, Mes vs Mes, los chips Todo, Ganadería y Cultivos, el botón Nuevo lote y la tabla de lotes."
 />
 
-La parte de arriba resume tu producción. La parte de abajo es la tabla con cada lote.
+La pantalla tiene dos partes. Arriba está el **resumen**, con tarjetas y gráficos que te ayudan a entender lo que has producido. Abajo está la **tabla de lotes**, con cada registro. El botón **Colapsar resumen** esconde las tarjetas y los gráficos para que veas más filas de la tabla, y lo vuelves a abrir cuando quieras.
 
-- **Periodo:** 7 días, 30 días (el que se muestra al entrar), 90 días, Año o Personalizado. En Personalizado eliges tú las fechas de inicio y fin. Los gráficos siguen el periodo que elijas.
-- **Tarjetas:** **Producción este mes**, **Mes anterior**, **Variación vs. mes anterior**, **Promedio diario** y **Mejor día**. Te dicen de un vistazo si este mes vas mejor o peor que el pasado y cuál fue tu día más productivo.
-- **Gráfico de producción:** puedes verlo por semana o por mes, en barras o en líneas. Muestra cómo sube y baja lo que produces con el tiempo.
-- **Distribución por producto:** una gráfica circular con la parte que representa cada producto (leche, huevos, café...).
-- **Mes vs Mes:** compara el mes actual con el anterior.
-- **Colapsar resumen:** esconde las tarjetas y gráficos para ver más filas de la tabla.
-- **Chips Todo, Ganadería y Cultivos:** filtran solo la tabla de lotes. Las tarjetas y gráficos siguen mostrando todo.
+Los controles de la pantalla son:
+
+- **Periodo:** 7 días, 30 días (el que se muestra al entrar), 90 días, Año o Personalizado.
+- **Chips Todo, Ganadería y Cultivos:** filtran solo la tabla de lotes. Las tarjetas y los gráficos siguen mostrando todo.
 - **Buscador y filtros por columna:** para encontrar un lote por código, producto, fecha y más. La tabla muestra 25 lotes por página.
+- **Nuevo lote:** abre el formulario para registrar un lote.
 
-Un detalle importante para leer bien las cifras: TerraCore suma las cantidades tal como las registraste, sin convertir unidades. Si registras leche en litros y queso en kilos, el total mezcla litros y kilos. Para que los números tengan sentido, mira cada producto por separado en la distribución.
+## Gráficos y tarjetas de Producción
 
-Los productos disponibles se agrupan en dos familias:
+Todo el resumen sale de los lotes que has registrado. Si no hay lotes en el periodo, los gráficos aparecen vacíos y las tarjetas en 0. Cada pieza responde una pregunta distinta, así que conviene mirarlas juntas.
+
+### Selector de periodo
+
+El **periodo** decide qué fechas entran en los gráficos. Cámbialo con los botones de arriba:
+
+| Opción            | Qué muestra                                                                                               |
+| ----------------- | --------------------------------------------------------------------------------------------------------- |
+| **7 días**        | La última semana. Sirve para ver el ritmo de estos días.                                                  |
+| **30 días**       | El último mes. Es el que se muestra al entrar.                                                            |
+| **90 días**       | Los últimos tres meses. Sirve para ver tendencias y estaciones.                                           |
+| **Año**           | Un periodo largo para comparar la evolución de la finca.                                                  |
+| **Personalizado** | El rango que tú elijas: toca la fecha de inicio y la fecha de fin, y los gráficos se ajustan a ese rango. |
+
+Si llegas a Producción desde el enlace **Ver detalles** del gráfico de 6 meses del [Panel](/numeros/panel/), se abre mostrando los últimos 6 meses.
+
+Cuando elijas **Personalizado**, revisa siempre las dos fechas antes de leer los gráficos, para estar seguro de que el rango es el que quieres.
+
+### Tarjetas de resumen
+
+<Shot
+  title="Tarjetas de resumen de Producción"
+  hint="Las cinco tarjetas de resumen de Producción: Producción este mes, Mes anterior, Variación vs. mes anterior (con flecha y porcentaje), Promedio diario y Mejor día (con la fecha)."
+/>
+
+| Tarjeta                        | Qué mide                                                                 | Cómo leerla                                                                   |
+| ------------------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| **Producción este mes**        | La suma de las cantidades de todos los lotes con fecha del mes en curso. | Es tu total del mes hasta hoy. Sube cada vez que registras un lote.           |
+| **Mes anterior**               | La misma suma, pero del mes calendario pasado.                           | Es tu punto de comparación.                                                   |
+| **Variación vs. mes anterior** | Cuánto subió o bajó este mes frente al anterior, en porcentaje.          | Positiva: vas mejor que el mes pasado. Negativa: vas por debajo.              |
+| **Promedio diario**            | Cuánto produces en promedio por día.                                     | Te ayuda a saber tu ritmo normal y a notar cuándo un día se sale de lo común. |
+| **Mejor día**                  | El día en que registraste la mayor producción, con su fecha.             | Te dice cuándo tuviste tu día más productivo, para repetir lo que funcionó.   |
+
+Ejemplo (cifras de ejemplo): este mes llevas 4.200 y el mes anterior fueron 3.500. La variación es de más 20 %, porque produjiste 700 más que el mes pasado y 700 es el 20 % de 3.500.
+
+### Gráfico de producción por semana o por mes
+
+<Shot
+  title="Gráfico de producción en barras"
+  hint="Gráfico de producción en barras por semana, con el selector Semana o Mes y el selector Barras o Líneas arriba, el tiempo en el eje horizontal y la cantidad en el eje vertical."
+/>
+
+Este es el gráfico principal. Te muestra **cómo sube y baja lo que produces con el tiempo**.
+
+- **Eje horizontal:** el tiempo, dividido en semanas o en meses.
+- **Eje vertical:** la cantidad producida, sumando los lotes de cada semana o de cada mes.
+- **Agrupación:** eliges si cada punto o barra representa una **semana** o un **mes**. Usa semana para ver el día a día de un periodo corto (7 o 30 días) y mes para periodos largos (90 días o Año).
+- **Forma:** puedes verlo en **barras** o en **líneas**. Las barras sirven para comparar un periodo contra otro. Las líneas sirven para ver la tendencia, es decir, si en general vas subiendo, bajando o estable.
+- **Periodo:** el gráfico sigue el periodo que elegiste arriba.
+
+Para leerlo, busca primero la tendencia (¿sube, baja o se mantiene?) y luego las barras que se salen del resto: una semana muy baja puede ser una falla de registro o un problema real en la finca.
+
+<Shot
+  title="Gráfico de producción en líneas"
+  hint="El mismo gráfico de producción en formato de líneas por mes, con puntos marcados en cada mes."
+/>
+
+### Distribución por producto
+
+<Shot
+  title="Distribución por producto"
+  hint="Gráfica circular (dona) con una porción por producto, por ejemplo Leche, Huevos y Café, con sus nombres y su parte del total."
+/>
+
+Es una gráfica circular que muestra **qué parte del total representa cada producto** (leche, huevos, café, queso y los demás) dentro del periodo elegido.
+
+- Cada porción es un producto. Una porción grande significa que ese producto pesa mucho en tu producción.
+- Sirve para ver de qué vive tu finca y si dependes demasiado de un solo producto.
+- Solo aparecen los productos que tienen lotes en el periodo.
+
+Si cambias el periodo, la distribución cambia con él. Esta gráfica es la mejor forma de mirar cada producto por separado (ver la nota sobre unidades más abajo).
+
+### Mes vs Mes
+
+<Shot
+  title="Mes vs Mes"
+  hint="Gráfico Mes vs Mes que compara la producción del mes actual con la del mes anterior."
+/>
+
+Compara **el mes actual con el mes anterior**. Es la vista rápida para responder si este mes va mejor o peor que el pasado. Complementa la tarjeta **Variación vs. mes anterior**: la tarjeta te da el porcentaje y esta gráfica te deja ver los dos meses lado a lado.
+
+### Cómo se conectan los gráficos con la tabla
+
+Los gráficos y las tarjetas suman **todos los lotes**, sin importar si son de ganadería o de cultivos. Los chips **Todo**, **Ganadería** y **Cultivos** solo cambian la tabla de lotes de abajo. Si quieres ver los números de un solo grupo, filtra la tabla y mira la distribución por producto.
+
+<Notice tone="info">Los lotes que borras dejan de contar en las tarjetas y en los gráficos.</Notice>
+
+## Operación mixta, ganadera o agrícola
+
+TerraCore le da a cada finca un tipo de operación: **Ganadera**, **Agrícola** o **Mixta** (la que viene por defecto). El Administrador lo cambia en [Estado de la cuenta](/suscripcion/estado-cuenta/). Producción es la pantalla donde se juntan las dos mitades de la finca.
+
+Los productos se agrupan en dos familias:
 
 | Familia    | Productos                               |
 | ---------- | --------------------------------------- |
 | Ganadería  | Leche, Huevos, Carne, Queso, Miel, Lana |
 | Cultivos   | Cultivo, Frutas, Hortalizas, Café       |
 | En las dos | Otro                                    |
+
+- **Si tu operación es mixta:** en esta pantalla se concentran las dos categorías de productos, ganadería y cultivos, en los mismos gráficos y en la misma lista. Los gráficos suman todo y la distribución por producto muestra, por ejemplo, Leche y Café en la misma gráfica. Los chips **Ganadería** y **Cultivos** te sirven para separar la tabla cuando lo necesites.
+- **Si tu operación es solo ganadera:** el menú no muestra Cultivos, y en la práctica lo que registras en Producción son productos de ganadería (leche, huevos, carne, queso, miel, lana). Los gráficos muestran solo lo que registraste.
+- **Si tu operación es solo agrícola:** el menú no muestra Animales ni Salud animal, y lo que registras son productos de cultivos (cultivo, frutas, hortalizas, café). Los gráficos muestran solo lo que registraste.
+
+En los tres casos las tarjetas y los gráficos funcionan igual: suman los lotes que hayas registrado. El tipo de operación decide qué módulos ves en el menú y qué productos te sugiere la plantilla de importación, pero no impide registrar un lote de otro grupo ni esconde los gráficos.
+
+### Una nota sobre las unidades
+
+TerraCore suma las cantidades tal como las registraste, sin convertir unidades. Si registras leche en litros y queso en kilos, el total mezcla litros y kilos. Esto afecta sobre todo a las tarjetas y al gráfico por semana o mes, que suman todos los productos. Para leer bien los números:
+
+- Usa siempre la misma unidad para un mismo producto (por ejemplo, leche siempre en L).
+- Mira cada producto por separado en la **Distribución por producto** o filtrando la tabla.
+- Toma los totales generales como una referencia de volumen, no como una cifra exacta de un solo producto.
 
 ## Registrar un lote
 
@@ -194,7 +297,7 @@ Reglas que conviene saber:
 - La importación no trae costo, precio de venta ni cultivo. Como Finanzas solo suma ingresos de lotes con precio de venta, los lotes importados no generan ingresos hasta que los edites y agregues el precio.
 - Una fecha futura la rechaza el servidor aunque pase la vista previa.
 - Como en Insumos, el archivo debe ir separado por comas y por ahora no se importa Excel (.xlsx).
-- Semilla no exporta lotes a CSV. Consulta [Qué no incluye Semilla](/referencia/no-incluye-semilla/).
+- La exportación solo aplica al plan Profesional. Consulta [Qué no incluye Semilla](/referencia/no-incluye-semilla/).
 
 ## Quién puede hacer qué
 
@@ -235,7 +338,7 @@ Más información en [Funcionamiento sin conexión](/datos/sin-conexion/).
 - No convierte unidades entre insumos (kg y g, L y ml).
 - No relaciona un lote con un animal o grupo de animales.
 - No calcula rendimiento por animal, por hectárea o por cultivo.
-- No exporta a CSV en Semilla.
+- No exporta datos. La exportación solo aplica al plan Profesional ([Qué no incluye Semilla](/referencia/no-incluye-semilla/)).
 
 ## Consejos
 

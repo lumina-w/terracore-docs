@@ -19,11 +19,10 @@ Al entrar ves el título **Animales** y la frase "Registro y seguimiento del gan
 
 ### Botones de la cabecera
 
-| Botón            | Para qué sirve                                     | Quién lo ve                            |
-| ---------------- | -------------------------------------------------- | -------------------------------------- |
-| **Nuevo animal** | Abre el formulario para registrar un animal.       | Administrador y Operario               |
-| **Importar CSV** | Carga muchos animales de una vez desde un archivo. | Solo Administrador                     |
-| **Exportar CSV** | Descargar tus animales a un archivo.               | Visible, pero no disponible en Semilla |
+| Botón            | Para qué sirve                                     | Quién lo ve              |
+| ---------------- | -------------------------------------------------- | ------------------------ |
+| **Nuevo animal** | Abre el formulario para registrar un animal.       | Administrador y Operario |
+| **Importar CSV** | Carga muchos animales de una vez desde un archivo. | Solo Administrador       |
 
 En el celular, **Nuevo animal** es un botón flotante en la esquina de la pantalla y cada animal se muestra como una tarjeta con sus botones **Editar** y **Eliminar** (según tu rol).
 
@@ -276,15 +275,14 @@ Lo que registras aquí alimenta otras partes de TerraCore:
 
 ## Quién puede hacer qué
 
-| Acción                  | Administrador                                           | Operario                                                |
-| ----------------------- | ------------------------------------------------------- | ------------------------------------------------------- |
-| Ver la lista y la ficha | <Badge tone="success">Sí</Badge>                        | <Badge tone="success">Sí</Badge>                        |
-| Crear y editar          | <Badge tone="success">Sí</Badge>                        | <Badge tone="success">Sí</Badge>                        |
-| Nota rápida             | <Badge tone="success">Sí</Badge>                        | <Badge tone="success">Sí</Badge>                        |
-| Eliminar un animal      | <Badge tone="success">Sí</Badge>                        | <Badge tone="neutral" dot={false}>No</Badge>            |
-| Borrado masivo          | <Badge tone="success">Sí</Badge>                        | <Badge tone="neutral" dot={false}>No</Badge>            |
-| Importar CSV            | <Badge tone="success">Sí</Badge>                        | <Badge tone="neutral" dot={false}>No</Badge>            |
-| Exportar CSV            | <Badge tone="neutral" dot={false}>No en Semilla</Badge> | <Badge tone="neutral" dot={false}>No en Semilla</Badge> |
+| Acción                  | Administrador                    | Operario                                     |
+| ----------------------- | -------------------------------- | -------------------------------------------- |
+| Ver la lista y la ficha | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |
+| Crear y editar          | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |
+| Nota rápida             | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             |
+| Eliminar un animal      | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Borrado masivo          | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Importar CSV            | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 
 Si un Operario intenta eliminar, la app lo rechaza y muestra un aviso de permiso. Los roles se explican en [Roles y permisos](/equipo/roles-permisos/).
 
@@ -332,7 +330,7 @@ Para evitar confusiones, estas cosas no existen hoy en el módulo:
 - No registra ventas ni la baja de un animal (fecha o motivo). Para dejar de contarlo como activo, cámbialo a **Fallecido** o elimínalo.
 - No avisa por edad ni por peso. Las únicas alertas ligadas a animales son el aviso de animal enfermo y las de vacunas.
 - No tiene botón para recuperar animales eliminados.
-- En Semilla no exporta a CSV. Mira [Qué no incluye Semilla](/referencia/no-incluye-semilla/).
+- La exportación solo aplica al plan Profesional (ver [Qué no incluye Semilla](/referencia/no-incluye-semilla/)).
 
 ## Consejos
 
