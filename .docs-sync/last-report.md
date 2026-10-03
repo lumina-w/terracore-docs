@@ -1,15 +1,17 @@
 # Reporte de sync 2026-09-29 (incremental)
 
+> Nota 2026-10-03: este reporte es el del sync del 2026-09-29. Los nombres de archivo de la tabla "Docs" se actualizaron a mano tras la alineación con el audit de producto del 2026-10-02 (los documentos se renombraron a `-2026-10-03`). El estado del sync (`state.json`, `manifest.json`) no cambió.
+
 Rango: back `a51ef5e..bd20a78` (5 commits), front `1171c65..dbd6df4` (9), page `a5e37fe..9d304a3` (1).
 
 ## Docs
 
 | Doc | Resultado |
 |---|---|
-| context | Actualizado, renombrado a `context-2026-09-29.md` |
-| status | Actualizado, renombrado a `status-2026-09-29.md` |
-| roadmap | Actualizado, renombrado a `roadmap-2026-09-29.md` |
-| product | Actualizado, renombrado a `product-2026-09-29.md` |
+| context | Actualizado, renombrado a `context-2026-10-03.md` |
+| status | Actualizado, renombrado a `status-2026-10-03.md` |
+| roadmap | Actualizado, renombrado a `roadmap-2026-10-03.md` |
+| product | Actualizado, renombrado a `product-2026-10-03.md` |
 | business-model | Protegido, no se tocó |
 | changelog, checkpoint | Los genera el workflow, no se tocaron |
 
