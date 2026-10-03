@@ -23,10 +23,10 @@ Todos los módulos del plan Semilla funcionan sin internet. Ver, buscar, filtrar
 | Animales                       | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | La ficha del animal se abre; su lista de vacunas y las tarjetas de refuerzos solo se ven si antes las abriste con internet.          |
 | Cultivos                       | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | Funciona igual que Animales.                                                                                                         |
 | Insumos                        | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | El historial de movimientos de un insumo solo se ve sin conexión si lo abriste antes con internet.                                   |
-| Producción                     | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | El código del lote se asigna al sincronizar y el stock de los insumos se descuenta entonces.                                         |
-| Salud animal                   | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | La lista de veterinarios sale de una copia guardada; si nunca la abriste con internet, el selector puede quedar vacío.               |
+| Producción                     | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | El código del lote se asigna al sincronizar. El stock de los insumos usados sí se descuenta en tu dispositivo.                       |
+| Salud Animal                   | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | La lista de veterinarios sale de una copia guardada; si nunca la abriste con internet, el selector puede quedar vacío.               |
 | Sedes                          | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | El límite de 1 sede se revisa con lo último guardado.                                                                                |
-| Panel                          | <Badge tone="success">Sí</Badge> | No aplica                        | Se calcula con los datos de tu dispositivo.                                                                                          |
+| Panel Central                  | <Badge tone="success">Sí</Badge> | No aplica                        | Se calcula con los datos de tu dispositivo.                                                                                          |
 | Finanzas (Resumen e Histórico) | <Badge tone="success">Sí</Badge> | No aplica                        | Las cifras se calculan en tu dispositivo y la pantalla lo avisa. Abre la app con internet al menos una vez para que conozca tu plan. |
 | Usuarios                       | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | Invitar, editar, eliminar y reenviar quedan pendientes.                                                                              |
 | Notificaciones                 | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge> | Marcar como leídas queda pendiente. Lo que haces sin conexión genera sus avisos al sincronizar.                                      |
@@ -35,7 +35,7 @@ Todos los módulos del plan Semilla funcionan sin internet. Ver, buscar, filtrar
 Dos cosas más que cambian un poco sin conexión:
 
 - **Ajustes de stock en Insumos:** la cantidad se suma o resta bien, pero la nota y el motivo que escribas no se guardan. Al sincronizar quedan como "Ajuste manual" y "Ajuste registrado sin conexión".
-- **Lotes de Producción:** mientras no sincronizan, se ven con el aviso "Pendiente de sincronizar" en lugar de su código final.
+- **Lotes de Producción:** mientras no sincronizan, se ven con el aviso "Pendiente de sincronizar" en lugar de su código final. Además, el stock de los insumos usados sí se descuenta en tu dispositivo; el valor real y definitivo se refleja en Insumos cuando vuelve el internet y se sincroniza, para que no se descuente dos veces. Por eso no debes volver a ajustar el stock a mano (ver [Producción](/finca/produccion/#sin-conexión)).
 
 ## Qué siempre necesita internet
 
@@ -48,7 +48,6 @@ Estas acciones involucran tu seguridad o tu dinero, por eso no se pueden hacer s
 | Ingresar con Google                                     | Google debe confirmar tu identidad.                                           |
 | Recuperar o restablecer tu contraseña                   | El enlace llega por correo.                                                   |
 | Cambiar tu contraseña                                   | Por seguridad no se guarda en tu dispositivo.                                 |
-| Activar una licencia                                    | Se valida el código en el servidor.                                           |
 | Pagar o agregar, cambiar o quitar tu tarjeta            | Es un pago, se hace directo con Wompi. Verás "Necesitas conexión para pagar". |
 | Abrir TerraCore por primera vez en un dispositivo nuevo | La app debe descargar tus datos para poder guardarlos.                        |
 
@@ -174,7 +173,7 @@ En ambos casos tienes los botones **Cancelar** y **Cerrar sesión**. Antes de ce
 - **Deja la sesión abierta.** Cerrarla sin internet te impide volver a entrar y borra lo pendiente.
 - **Revisa el indicador.** Si dice **Sincronizado**, tu trabajo ya está a salvo.
 - **Al volver a la señal, abre la app unos minutos.** Sincroniza solo mientras está abierta.
-- **Ten cuidado con el stock.** Sin conexión puedes registrar más consumo del que hay; si el servidor lo rechaza, lo verás en **Cambios rechazados**.
+- **Ten cuidado con el stock.** Sin conexión puedes registrar más consumo del que hay; si el servidor lo rechaza, lo verás en **Cambios rechazados**. No ajustes a mano el stock de un lote guardado sin conexión.
 - **Instálala como app.** Abre más rápido y se siente como una aplicación más. Mira [Instalar TerraCore como app](/datos/instalar-app/).
 - **Revisa tu fecha y hora.** Un reloj desajustado puede hacer que se rechacen fechas que la app cree que son futuras.
 

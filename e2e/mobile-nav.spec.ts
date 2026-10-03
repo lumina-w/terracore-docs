@@ -5,7 +5,7 @@ test('the menu opens a sheet with the pages and closes with Escape', async ({ pa
   await page.getByRole('button', { name: 'Abrir menú' }).click();
   const sheet = page.getByRole('dialog', { name: 'Menú de la guía' });
   await expect(sheet).toBeVisible();
-  await sheet.getByRole('link', { name: 'Salud animal' }).click();
+  await sheet.getByRole('link', { name: 'Salud Animal' }).click();
   await expect(page).toHaveURL(/\/finca\/salud-animal\/$/);
   await page.getByRole('button', { name: 'Abrir menú' }).click();
   await page.keyboard.press('Escape');

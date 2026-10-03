@@ -8,6 +8,11 @@ Aquí llevas el registro de lo que tienes sembrado: plátano, cacao, maíz, caf�
 
 Cultivos aparece en el menú lateral, en el grupo **Inventario**. Si tu operación es de tipo Ganadera, este módulo no se muestra (se explica más abajo).
 
+<Notice tone="info">
+  Para registrar cultivos necesitas tener tu sede creada: tus cultivos quedan en ella. Mira [Tu sede
+  es obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
+</Notice>
+
 ## Qué ves en la pantalla Cultivos
 
 Al entrar ves el título **Cultivos** y la frase "Lotes sembrados, área, variedad y estado de cada cultivo." Arriba a la derecha están los botones de acción. Debajo, las tarjetas de resumen, la búsqueda, los chips de estado y la tabla.
@@ -66,7 +71,7 @@ Si aún no registraste ninguno verás "Sin cultivos registrados" y el texto "Agr
     **Cosechado**.
   </Field>
   <Field name="Campos opcionales" tag="Opcional">
-    Variedad, Sede, Notas.
+    Variedad, Notas.
   </Field>
 </Fields>
 
@@ -84,7 +89,7 @@ Al guardar, TerraCore valida lo anterior. Por defecto el estado inicial es **Act
 
 El número es el siguiente libre que ve TerraCore. Si cambias de tipo en un cultivo nuevo, el código se recalcula con el prefijo del tipo elegido. Si el código ya existe verás "Ya existe un cultivo con este código en esta finca."
 
-Sobre los opcionales: **Variedad** admite hasta 100 caracteres (por ejemplo Hartón o CCN-51), **Sede** solo aparece al editar y trae la opción "Sin sede", y **Notas** admite hasta 2.000 caracteres.
+Sobre los opcionales: **Variedad** admite hasta 100 caracteres (por ejemplo Hartón o CCN-51), y **Notas** admite hasta 2.000 caracteres.
 
 ## Paso a paso
 
@@ -110,12 +115,10 @@ Sobre los opcionales: **Variedad** admite hasta 100 caracteres (por ejemplo Hart
 
 El formulario dice abajo "Se guarda aunque no tengas conexión." Si estás en el lote sin señal, registra igual: se guarda en tu dispositivo y se envía al volver internet.
 
-<Steps title="Editar un cultivo" subtitle="Actualiza el estado, la variedad o la sede">
+<Steps title="Editar un cultivo" subtitle="Actualiza el estado o la variedad">
   <Step title="Ubica el cultivo">Búscalo en la tabla o abre su ficha.</Step>
   <Step title="Toca Editar">El **Código** se muestra pero no se cambia.</Step>
-  <Step title="Cambia lo que necesites">
-    Por ejemplo, el **Estado** a Cosechado, o asigna una **Sede**.
-  </Step>
+  <Step title="Cambia lo que necesites">Por ejemplo, el **Estado** a Cosechado.</Step>
   <Step title="Guarda">Toca **Guardar cambios**. Verás "(código) actualizado".</Step>
 </Steps>
 
@@ -157,7 +160,7 @@ Para quitar varios, marca sus casillas y confirma. Verás "N cultivos eliminados
 Si ya tienes tus lotes en una hoja de cálculo, el **Administrador** puede cargarlos con **Importar CSV**. El procedimiento general está en [Importar datos desde CSV](/datos/importar-csv/). Lo esencial para Cultivos:
 
 - Descarga la plantilla "plantilla_cultivos.csv" desde la ventana de importación y tómala como modelo. También puedes tocar **Ver especificaciones de columnas**.
-- Columnas obligatorias: **Codigo**, **Tipo**, **Hectareas** y **Siembra**. Opcionales: **Variedad**, **Estado** (vacío se toma como Activo), **Notas** y **Sede**.
+- Columnas obligatorias: **Codigo**, **Tipo**, **Hectareas** y **Siembra**. Opcionales: **Variedad**, **Estado** (vacío se toma como Activo), **Notas** y **Sede** (si va vacía, se usa tu sede).
 - **Tipo**: Plátano, Cacao, Maíz, Café u Otro. **Estado**: Activo, Cosechado, Perdido u Otro.
 - **Hectareas**: con punto decimal y hasta dos decimales (2.50), mayor que 0.
 - **Siembra**: año-mes-día (2026-01-15) y no futura.
@@ -178,7 +181,7 @@ Cultivos es un registro bastante independiente:
 
 - **Producción**: al registrar un lote de producción de la familia de cultivos (por ejemplo, café o hortalizas), puedes elegir en el campo opcional **Cultivo** de cuál salió, para saber de dónde viene cada cosecha. La lista muestra "código · tipo y variedad". Si el cultivo vinculado se elimina, el lote lo muestra como "Cultivo no visible en esta sede". Mira [Producción](/finca/produccion/).
 - **Notificaciones**: cada alta, edición o eliminación genera un aviso para el equipo ("Cultivo registrado", "Cultivo actualizado", "Cultivo eliminado"). Una edición que no cambia nada no genera aviso.
-- **Panel y Finanzas**: Cultivos no alimenta estas pantallas. Las hectáreas y el estado que registras aquí no suman al patrimonio ni a las cifras del Panel.
+- **Panel Central y Finanzas**: Cultivos no alimenta estas pantallas. Las hectáreas y el estado que registras aquí no suman al patrimonio ni a las cifras del Panel Central.
 
 ## Quién puede hacer qué
 

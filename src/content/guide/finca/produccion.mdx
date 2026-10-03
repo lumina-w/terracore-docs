@@ -40,7 +40,7 @@ El **periodo** decide qué fechas entran en los gráficos. Cámbialo con los bot
 | **Año**           | Un periodo largo para comparar la evolución de la finca.                                                  |
 | **Personalizado** | El rango que tú elijas: toca la fecha de inicio y la fecha de fin, y los gráficos se ajustan a ese rango. |
 
-Si llegas a Producción desde el enlace **Ver detalles** del gráfico de 6 meses del [Panel](/numeros/panel/), se abre mostrando los últimos 6 meses.
+Si llegas a Producción desde el enlace **Ver detalles** del gráfico de 6 meses del [Panel Central](/numeros/panel/), se abre mostrando los últimos 6 meses.
 
 Cuando elijas **Personalizado**, revisa siempre las dos fechas antes de leer los gráficos, para estar seguro de que el rango es el que quieres.
 
@@ -127,7 +127,7 @@ Los productos se agrupan en dos familias:
 
 - **Si tu operación es mixta:** en esta pantalla se concentran las dos categorías de productos, ganadería y cultivos, en los mismos gráficos y en la misma lista. Los gráficos suman todo y la distribución por producto muestra, por ejemplo, Leche y Café en la misma gráfica. Los chips **Ganadería** y **Cultivos** te sirven para separar la tabla cuando lo necesites.
 - **Si tu operación es solo ganadera:** el menú no muestra Cultivos, y en la práctica lo que registras en Producción son productos de ganadería (leche, huevos, carne, queso, miel, lana). Los gráficos muestran solo lo que registraste.
-- **Si tu operación es solo agrícola:** el menú no muestra Animales ni Salud animal, y lo que registras son productos de cultivos (cultivo, frutas, hortalizas, café). Los gráficos muestran solo lo que registraste.
+- **Si tu operación es solo agrícola:** el menú no muestra Animales ni Salud Animal, y lo que registras son productos de cultivos (cultivo, frutas, hortalizas, café). Los gráficos muestran solo lo que registraste.
 
 En los tres casos las tarjetas y los gráficos funcionan igual: suman los lotes que hayas registrado. El tipo de operación decide qué módulos ves en el menú y qué productos te sugiere la plantilla de importación, pero no impide registrar un lote de otro grupo ni esconde los gráficos.
 
@@ -142,6 +142,11 @@ TerraCore suma las cantidades tal como las registraste, sin convertir unidades. 
 ## Registrar un lote
 
 Registra un lote al terminar la jornada o la cosecha, mientras tienes frescos los datos. Así el inventario y los ingresos se mantienen al día.
+
+<Notice tone="info">
+  Para registrar lotes necesitas tener tu sede creada: los lotes quedan en ella. Mira [Tu sede es
+  obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
+</Notice>
 
 <Shot
   title="Formulario Nuevo lote"
@@ -318,7 +323,7 @@ Producción funciona sin internet, siempre que ya hayas abierto TerraCore con co
 
 - Puedes consultar lotes, tarjetas y gráficos, y también crear, editar, borrar e importar. Lo que hagas se guarda en el dispositivo y se envía al volver la señal. Verás un aviso como "Lote guardado sin conexión. Se enviará al reconectar."
 - El **código del lote** se asigna al sincronizar. Mientras tanto verás "Pendiente de sincronizar".
-- Si el lote usa insumos, **TerraCore descuenta el stock cuando el lote se sincroniza**, no antes. En tu dispositivo el stock se queda igual hasta que vuelva la señal. No lo ajustes a mano para compensar, porque se descontaría dos veces.
+- Si el lote usa insumos, el stock de esos insumos **sí se descuenta en tu dispositivo** al guardar el lote. El valor real y definitivo se refleja en [Insumos](/finca/insumos/) cuando vuelve el internet y se sincroniza, para que no se descuente dos veces. Por eso no debes volver a ajustar el stock a mano.
 - Si al sincronizar ya no alcanza el stock (por ejemplo, otro dispositivo gastó el insumo antes), el lote se rechaza, desaparece de tu dispositivo y lo ves en **Cambios rechazados**, en el encabezado. Repón el insumo y registra el lote otra vez.
 - El selector de responsable necesita que hayas abierto la pantalla con conexión alguna vez.
 
@@ -329,8 +334,8 @@ Más información en [Funcionamiento sin conexión](/datos/sin-conexion/).
 - **Insumos:** cada lote descuenta lo que consumió. Ver [Insumos](/finca/insumos/).
 - **Cultivos:** un lote de la familia de cultivos puede apuntar a un cultivo registrado. Ver [Cultivos](/finca/cultivos/).
 - **Finanzas:** los **Ingresos del mes** son la cantidad por el precio de venta de cada lote del mes que tenga precio. El campo **Costo de producción (COP)** es informativo: en Semilla no se resta de la utilidad. Ver [Finanzas](/numeros/finanzas/).
-- **Panel:** la tarjeta **Producción mensual** y el gráfico de 6 meses salen de tus lotes. Ver [Panel](/numeros/panel/).
-- **Notificaciones:** crear, editar o borrar un lote avisa a tu equipo. Ver [Notificaciones](/numeros/notificaciones/).
+- **Panel Central:** la tarjeta **Producción mensual** y el gráfico de 6 meses salen de tus lotes. Ver [Panel Central](/numeros/panel/).
+- **Notificaciones:** crear, editar o borrar un lote avisa a tu equipo. Ver [Notificaciones y actividad](/numeros/notificaciones/).
 
 ## Lo que no hace
 
@@ -353,7 +358,7 @@ Más información en [Funcionamiento sin conexión](/datos/sin-conexion/).
   <Card title="Insumos" icon="package" href="/finca/insumos/">
     Stock, movimientos y alertas.
   </Card>
-  <Card title="Panel" icon="layout-dashboard" href="/numeros/panel/">
+  <Card title="Panel Central" icon="layout-dashboard" href="/numeros/panel/">
     Tu producción del mes de un vistazo.
   </Card>
   <Card title="Finanzas" icon="wallet" href="/numeros/finanzas/">

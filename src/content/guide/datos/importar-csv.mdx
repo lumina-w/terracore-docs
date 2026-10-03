@@ -14,6 +14,11 @@ Antes de guardar nada, la app te muestra una vista previa y te marca fila por fi
   exportar datos a CSV (ver [Qué no incluye Semilla](/referencia/no-incluye-semilla/)).
 </Notice>
 
+<Notice tone="warning">
+  Necesitas tener tu sede creada para importar: sin sede, la app no te deja importar CSV en ningún
+  módulo. Mira [Tu sede es obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
+</Notice>
+
 ## Quién puede importar y dónde
 
 Solo el rol **Administrador** puede importar. El botón **Importar CSV** no aparece para el Operario. Cada módulo tiene su propio botón, en la parte de arriba de su pantalla:
@@ -24,7 +29,7 @@ Solo el rol **Administrador** puede importar. El botón **Importar CSV** no apar
 | [Cultivos](/finca/cultivos/)                                   | <Badge tone="success">Sí</Badge> | Todo o nada                                                               |
 | [Insumos](/finca/insumos/)                                     | <Badge tone="success">Sí</Badge> | Parcial: se guardan las filas válidas y se reportan las demás             |
 | [Producción](/finca/produccion/)                               | <Badge tone="success">Sí</Badge> | Parcial                                                                   |
-| [Salud animal](/finca/salud-animal/) (historial de vacunación) | <Badge tone="success">Sí</Badge> | Todo o nada                                                               |
+| [Salud Animal](/finca/salud-animal/) (historial de vacunación) | <Badge tone="success">Sí</Badge> | Todo o nada                                                               |
 
 No se importan: movimientos de stock, sedes, usuarios ni Finanzas.
 
@@ -86,7 +91,7 @@ Si trabajas en Excel con configuración de Colombia, "Guardar como" puede crear 
 
 ## Qué columnas acepta cada módulo
 
-Todos los módulos tienen una columna opcional **Sede**: escribe el nombre exacto de una sede que ya hayas creado (no importan las mayúsculas). Si no coincide, la fila muestra el error "Columna Sede" con el nombre. Déjala vacía para no asignar sede (ver [Sedes](/equipo/sedes/)).
+Todos los módulos tienen una columna opcional **Sede**: escribe el nombre exacto de una sede que ya hayas creado (no importan las mayúsculas). Si no coincide, la fila muestra el error "Columna Sede" con el nombre. Si la dejas vacía, se usa tu sede (ver [Sedes](/equipo/sedes/)).
 
 ### Animales
 
@@ -227,11 +232,11 @@ Dos cosas que conviene saber de la importación de Producción:
 - El archivo no trae precio de venta ni costo, así que los lotes importados no suman ingresos ni costos en [Finanzas](/numeros/finanzas/).
 - En **Responsable** escribe el nombre o el correo de la persona tal como aparece en [Usuarios](/equipo/usuarios/), o deja la celda vacía.
 
-### Salud animal (historial de vacunación)
+### Salud Animal (historial de vacunación)
 
 Plantilla: `plantilla_historiales_sanitarios.csv`. Es todo o nada: si una fila falla en el servidor, no se guarda ninguna. Sirve para cargar vacunas ya aplicadas.
 
-<Fields title="Columnas de Salud animal" subtitle="Escríbelas en este orden">
+<Fields title="Columnas de Salud Animal" subtitle="Escríbelas en este orden">
   <Field name="Animal" tag="Obligatorio">
     El código de un animal que ya esté registrado en tu finca. Ejemplo: `BOV-001`. Si no existe, la
     fila dice "Columna Animal" con el código y que no existe en tu finca.
@@ -267,9 +272,9 @@ La vista previa explica cada problema en la columna de errores. Algunos ejemplos
 | "Columna Hectareas" con "un número mayor a 0, con punto y hasta 2 decimales" | Escribe 2.5, no 2,5.                                                             |
 | "Producto" con "no reconocido"                                               | Usa uno de los productos de la lista.                                            |
 | "Responsable" con "no coincide con ningún usuario"                           | Escribe el nombre o correo como está en Usuarios, o deja la celda vacía.         |
-| "Columna Sede" con "no coincide con ninguna sede"                            | Escribe el nombre exacto de tu sede, o deja la celda vacía.                      |
+| "Columna Sede" con "no coincide con ninguna sede"                            | Escribe el nombre exacto de tu sede, o deja la celda vacía para usar tu sede.    |
 
-En Animales, Cultivos y Salud animal, si el servidor rechaza el archivo, aparece el resumen con los errores por fila y el botón **Descargar CSV de errores**, que baja un archivo con las columnas Fila, Campo y Razón. El número de fila que muestra el servidor cuenta solo las filas que se enviaron, así que si no coincide con tu archivo, busca por el código del registro.
+En Animales, Cultivos y Salud Animal, si el servidor rechaza el archivo, aparece el resumen con los errores por fila y el botón **Descargar CSV de errores**, que baja un archivo con las columnas Fila, Campo y Razón. El número de fila que muestra el servidor cuenta solo las filas que se enviaron, así que si no coincide con tu archivo, busca por el código del registro.
 
 En Insumos y Producción, si se guardaron unas filas y otras no, el aviso dice, por ejemplo, "5 importados y 2 con error". Anota las filas con error de la pantalla, corrígelas en tu archivo y cárgalas de nuevo.
 
@@ -280,12 +285,12 @@ En Insumos y Producción, si se guardaron unas filas y otras no, el aviso dice, 
 - **No cargues dos veces el mismo archivo.** En Animales y Cultivos los códigos repetidos se rechazan. En Insumos, repetir la importación puede crear insumos duplicados.
 - **Anota el ID.** En Animales e Insumos escribe siempre el ID de cada fila.
 - **Revisa las mayúsculas** en Tipo, Salud y Categoría, y evita espacios de más.
-- **Importa en este orden:** primero Animales, después Salud animal (necesita que los animales ya existan).
+- **Importa en este orden:** primero Animales, después Salud Animal (necesita que los animales ya existan).
 - **Guarda una copia** de tu archivo original: la importación no lo modifica.
 
 ## Sin conexión
 
-Puedes importar sin internet. Cada fila válida se guarda en tu dispositivo y la app te avisa, por ejemplo, "2 animales guardados en este dispositivo. Se sincronizarán al volver la conexión." Las filas aparecen marcadas como pendientes y el servidor las revisa una por una al sincronizar (aquí no aplica el todo o nada). Si alguna se rechaza, queda en **Cambios rechazados** con su motivo (ver [Trabajar sin conexión](/datos/sin-conexion/)). En Salud animal, un código de animal que no esté en tu dispositivo hace que se rechace el archivo.
+Puedes importar sin internet. Cada fila válida se guarda en tu dispositivo y la app te avisa, por ejemplo, "2 animales guardados en este dispositivo. Se sincronizarán al volver la conexión." Las filas aparecen marcadas como pendientes y el servidor las revisa una por una al sincronizar (aquí no aplica el todo o nada). Si alguna se rechaza, queda en **Cambios rechazados** con su motivo (ver [Trabajar sin conexión](/datos/sin-conexion/)). En Salud Animal, un código de animal que no esté en tu dispositivo hace que se rechace el archivo.
 
 Después de cada importación, TerraCore deja una sola nota en **Actividad**, "Importación CSV", con quién la hizo y cuántos registros se crearon.
 

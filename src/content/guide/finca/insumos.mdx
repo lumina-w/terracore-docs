@@ -8,6 +8,11 @@ Insumos es tu bodega dentro de TerraCore: alimentos, medicamentos, vacunas, fert
 
 El módulo tiene **dos vistas**: **Inventario**, que es la foto de lo que tienes hoy, y **Movimientos**, que es el historial de cada entrada y salida. El stock de cada insumo cambia solo por movimientos, y cada movimiento queda con su razón, su fecha y la persona que lo hizo, así que siempre puedes ver de dónde salió la cantidad que tienes hoy.
 
+<Notice tone="info">
+  Para crear insumos necesitas tener tu sede creada: tus insumos quedan en ella. Mira [Tu sede es
+  obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
+</Notice>
+
 ## Las dos vistas de Insumos
 
 Arriba de la pantalla ves dos pestañas. Cambias de una a otra con un toque.
@@ -176,7 +181,7 @@ La tabla de **Inventario** se filtra al instante, sin esperar al servidor:
 - **Tamaño de página:** la tabla muestra 25 insumos por página por defecto.
 - **Limpiar filtros:** quita todos los filtros de una vez.
 
-Desde el Panel puedes llegar ya filtrado: la tarjeta de alertas abre Insumos solo con los **Crítico**, y el enlace de la lista Stock bajo abre solo los **Bajo**.
+Desde el Panel Central puedes llegar ya filtrado: la tarjeta de alertas abre Insumos solo con los **Crítico**, y el enlace de la lista Stock bajo abre solo los **Bajo**.
 
 ## Vista Movimientos
 
@@ -222,13 +227,13 @@ La lista se pagina de 25 en 25. Para ver de una vez todos los movimientos de un 
 | **Inventario inicial**    | Al crear un insumo con cantidad mayor que 0 (o al importarlo con cantidad).             | Entrada          |
 | **Ajuste manual**         | Cuando usas **Ajustar stock**, invertes un movimiento o corriges un lote.               | Entrada o salida |
 | **Producción registrada** | Cuando registras un lote en [Producción](/finca/produccion/) que consume ese insumo.    | Salida           |
-| **Vacuna registrada**     | Cuando registras una vacuna en [Salud animal](/finca/salud-animal/) que usa ese insumo. | Salida           |
+| **Vacuna registrada**     | Cuando registras una vacuna en [Salud Animal](/finca/salud-animal/) que usa ese insumo. | Salida           |
 
-Es decir: el stock sube cuando tú lo registras (Inventario inicial o una entrada de Ajuste manual) y baja cuando lo consume Producción o Salud animal, o cuando registras una salida. Nadie puede crear un movimiento "a mano" desde la lista: los movimientos nacen de estas acciones.
+Es decir: el stock sube cuando tú lo registras (Inventario inicial o una entrada de Ajuste manual) y baja cuando lo consume Producción o Salud Animal, o cuando registras una salida. Nadie puede crear un movimiento "a mano" desde la lista: los movimientos nacen de estas acciones.
 
 ### Ajustar stock
 
-Usa **Ajustar stock** cuando compras algo (entrada) o cuando gastas o pierdes algo fuera de Producción y Salud animal (salida).
+Usa **Ajustar stock** cuando compras algo (entrada) o cuando gastas o pierdes algo fuera de Producción y Salud Animal (salida).
 
 <Shot
   title="Ajustar stock"
@@ -363,7 +368,8 @@ Al terminar verás un aviso como "12 insumos importados" o "12 importados · 2 c
     Número con punto para decimales, en pesos y sin el signo $. Ejemplo: 18500.
   </Field>
   <Field name="Campos opcionales" tag="Opcional">
-    ID (la columna debe existir, la celda puede ir vacía), Nota, Sede (déjala vacía en Semilla).
+    ID (la columna debe existir, la celda puede ir vacía), Nota, Sede (si la dejas vacía, se usa tu
+    sede).
   </Field>
 </Fields>
 
@@ -415,13 +421,13 @@ Si tu cuenta está en solo lectura (por ejemplo, con la prueba vencida o un pago
 
 ## Alertas de stock
 
-TerraCore te avisa del stock bajo de tres maneras, siempre dentro de la app (no por correo ni notificación al celular):
+TerraCore te avisa del stock bajo de tres maneras, dentro de la app (no por correo). Si instalas la app, también puedes ver los avisos como notificaciones del dispositivo, y en camino hay avisos por WhatsApp (ver [Recibir tus avisos](/numeros/notificaciones/#recibir-tus-avisos)):
 
 - **Aviso inmediato:** cuando un movimiento deja un insumo por debajo de su mínimo, tú y tu equipo reciben una notificación de **Stock bajo**, por ejemplo "Stock bajo: Concentrado (INS-001) tiene 20 kg (mínimo: 25)". Si el stock queda justo en el mínimo, no hay aviso.
 - **Aviso diario:** cada mañana a las 8:00 (hora de Colombia), TerraCore revisa tus insumos y avisa de los que siguen por debajo del mínimo, una vez al día por insumo.
-- **En el Panel:** la tarjeta **Alertas stock crítico** cuenta los insumos por debajo del mínimo y la lista **Stock bajo** muestra los que se acercan.
+- **En el Panel Central:** la tarjeta **Alertas stock crítico** cuenta los insumos por debajo del mínimo y la lista **Stock bajo** muestra los que se acercan.
 
-Las notificaciones las reciben los Administradores y Operarios activos. Más detalle en [Notificaciones](/numeros/notificaciones/) y [Panel](/numeros/panel/).
+Las notificaciones las reciben los Administradores y Operarios activos. Más detalle en [Notificaciones y actividad](/numeros/notificaciones/) y [Panel Central](/numeros/panel/).
 
 ## Sin conexión
 
@@ -430,6 +436,7 @@ Insumos funciona sin internet, siempre que ya hayas abierto TerraCore con conexi
 - Puedes consultar, buscar, crear, editar, eliminar, escribir notas e importar CSV. Lo que hagas queda guardado en el dispositivo y se envía al volver la señal. Arriba verás el indicador de sincronización: "Sin conexión · 3" mientras hay cambios pendientes y "Sincronizado" cuando todo llegó.
 - Al importar sin conexión verás "3 insumos guardados en este dispositivo. Se sincronizarán al volver la conexión."
 - Un ajuste de stock sin conexión cambia la cantidad al instante en tu dispositivo. Si dos dispositivos hacen ajustes distintos sin conexión, al sincronizar se suman las diferencias: ninguno pisa al otro. Si una salida ya no alcanza porque otro dispositivo sacó antes, se rechaza y la ves en **Cambios rechazados**, en el encabezado.
+- Si registras un lote de [Producción](/finca/produccion/) sin conexión, el stock de los insumos usados sí se descuenta en tu dispositivo. El valor real y definitivo se refleja aquí cuando vuelve el internet y se sincroniza, para que no se descuente dos veces. No lo ajustes a mano.
 - Si necesitas dejar una nota junto con un ajuste de stock, hazlo con conexión.
 - El **Historial de stock** de un insumo se abre sin conexión solo si ya lo habías abierto antes con internet. Si no, verás "Sin conexión y todavía no hay datos guardados de esta pantalla. Ábrela una vez con internet." Los ajustes hechos sin conexión aparecen en el historial después de sincronizar.
 - Invertir o eliminar un movimiento sin conexión también se guarda y se aplica al volver la señal ("Reversión guardada. Se aplicará al volver la conexión.").
@@ -439,9 +446,9 @@ Más información en [Funcionamiento sin conexión](/datos/sin-conexion/).
 ## Cómo se conecta con otros módulos
 
 - **Producción:** cada lote que registras con insumos descuenta su stock automáticamente. Importar lotes por CSV no descuenta nada. Ver [Producción](/finca/produccion/).
-- **Salud animal:** una vacuna registrada con un insumo puede descontarlo. Ver [Salud animal](/finca/salud-animal/).
+- **Salud Animal:** una vacuna registrada con un insumo puede descontarlo. Ver [Salud Animal](/finca/salud-animal/).
 - **Finanzas:** el **Valor del inventario** y el patrimonio salen de tus insumos (cantidad por costo unitario). Un insumo sin costo unitario aporta 0. Ver [Finanzas](/numeros/finanzas/).
-- **Panel y notificaciones:** las alertas de stock se muestran en ambos.
+- **Panel Central y notificaciones:** las alertas de stock se muestran en ambos.
 
 ## Lo que no hace
 
@@ -467,7 +474,7 @@ Las herramientas y su mantenimiento son parte del plan Profesional y no aparecen
   <Card title="Producción" icon="factory" href="/finca/produccion/">
     Registra lotes y descuenta insumos solo.
   </Card>
-  <Card title="Panel" icon="layout-dashboard" href="/numeros/panel/">
+  <Card title="Panel Central" icon="layout-dashboard" href="/numeros/panel/">
     Alertas de stock en tu resumen diario.
   </Card>
   <Card title="Notificaciones" icon="bell" href="/numeros/notificaciones/">

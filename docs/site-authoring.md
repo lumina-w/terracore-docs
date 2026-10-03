@@ -27,18 +27,45 @@ tocar también `GROUPS` en `src/utils/constants.ts` (la navegación y el orden d
 - Decisiones de la dueña del producto que mandan sobre el audit:
   - Semilla NO exporta CSV (ni habrá botón de exportar en Semilla). Dilo solo donde importe y enlaza a
     `/referencia/no-incluye-semilla/`.
-  - Salud animal SÍ genera recordatorios automáticos: cuando el usuario registra la fecha de la próxima dosis, la
+  - Salud Animal SÍ genera recordatorios automáticos: cuando el usuario registra la fecha de la próxima dosis, la
     vacuna aparece en Alertas y en el calendario (alertas de vencidas y próximas a 30 días). La app NO programa el
     refuerzo por ti ni cambia el estado de salud del animal.
   - Importar: hoy solo CSV (se está trabajando Excel; no prometas Excel).
   - Implementación en 24 horas es una promesa comercial vigente de Semilla; no la contradigas.
-  - Todo funciona sin conexión en los módulos de Semilla (Animales, Cultivos, Insumos, Producción, Salud animal,
-    Sedes, Panel y Finanzas). Registrarse, ingresar, ingresar con Google, cambiar contraseña, recuperar contraseña
-    y activar licencia SÍ necesitan internet. Revisa el anexo 05 para los matices.
+  - Todo funciona sin conexión en los módulos de Semilla (Animales, Cultivos, Insumos, Producción, Salud Animal,
+    Sedes, Panel Central y Finanzas). Registrarse, ingresar, ingresar con Google, cambiar contraseña, recuperar contraseña
+    y pagar o guardar la tarjeta SÍ necesitan internet. Revisa el anexo 05 para los matices.
+- Hay códigos de uso interno que NO se documentan para clientes (no los menciones). El código de referido sí se documenta.
 - Cifras: usa SOLO las del audit (prueba 14 días sin tarjeta, 5 usuarios, 1 sede, roles Admin y Operario,
-  COP 2.500.000 al mes, cobro cada 30 días, cancelación con 30 días de aviso). Si dudas de una cifra, no la pongas.
-- Ten cuidado con los nombres de los módulos como aparecen en la app: Panel, Animales, Cultivos, Insumos,
-  Producción, Salud animal, Finanzas, Sedes, Usuarios, Suscripción, Notificaciones (Actividad).
+  cobro cada 30 días, cancelación con 30 días de aviso). Si dudas de una cifra, no la pongas.
+- SIN PRECIOS: la guía no habla de precios. No pongas cifras de precio de los planes ni de cobros (nada de
+  "COP 2.500.000"): di "el precio de tu plan" o "el valor de tu plan". Los plazos (30 días, 14 días) sí van. Los
+  ejemplos de dinero de datos del cliente (costos de insumos, ventas en Finanzas) no son precios de plan y se quedan.
+- Nombres de los módulos tal como aparecen en la app: Panel Central, Animales, Cultivos, Insumos, Producción,
+  Salud Animal (con A mayúscula), Finanzas, Sedes, Usuarios, Suscripción, Notificaciones (Actividad). En la barra
+  móvil la app muestra "Salud". "Salud animal" en minúscula solo como frase genérica o dentro de nombres como
+  "Gastos salud animal".
+- Dominios: la landing es https://terracoreapp.co y la app es https://app.terracoreapp.co.
+- Más decisiones de la dueña (cada regla vive completa en UNA página y las demás la enlazan):
+  - Notificaciones: por ahora los avisos son dentro de la app. Las notificaciones del dispositivo (la app es una
+    PWA) se dicen con prudencia ("si tu navegador o dispositivo te ofrece activar las notificaciones de TerraCore,
+    puedes permitirlas"). Los avisos por WhatsApp están en camino, sin fechas. Todo en
+    `numeros/notificaciones.mdx` (sección "Recibir tus avisos"); `datos/instalar-app.mdx` solo resume y enlaza.
+  - Veterinario: solo los usuarios con cargo exactamente Veterinario aparecen como responsables al registrar
+    vacunas. La regla y el contacto (WhatsApp +57 310 828 3088, contact@luminaw.co) viven en
+    `finca/salud-animal.mdx`, sección "Si como Administrador quieres poder registrar vacunas, cuéntanos".
+  - Sede obligatoria: sin sede la app no deja crear registros ni importar CSV en ningún módulo; los registros
+    quedan en la sede. El flujo del primer ingreso (perfil, equipo, sede) vive en `empezar/crear-cuenta.mdx`
+    ("Tu primer ingreso") y la regla en `equipo/sedes.mdx` ("Tu sede es obligatoria"). Cada módulo lleva una nota
+    corta con enlace. En CSV la columna Sede es opcional: vacía usa tu sede. Nunca escribas que los registros
+    "nacen sin sede".
+  - Producción sin conexión: el stock de los insumos usados SÍ se descuenta en el dispositivo; el valor definitivo
+    se refleja en Insumos al sincronizar. No se ajusta a mano (se descontaría dos veces). No cites el aviso viejo
+    "ajústalo en Insumos".
+  - Prueba gratuita de 14 días: es un beneficio temporal (sin fecha de retiro).
+  - Profesional está en preventa, con lista de espera: formulario de https://terracoreapp.co/#demo o WhatsApp
+    +57 310 828 3088 (https://wa.me/573108283088). Vive en `referencia/no-incluye-semilla.mdx`; no prometas que el
+    cambio "queda activo" ni des más detalles del plan.
 
 ## Estructura recomendada de cada página
 
@@ -49,7 +76,7 @@ tocar también `GROUPS` en `src/utils/constants.ts` (la navegación y el orden d
    Quién puede hacer qué (Administrador / Operario), Sin conexión, Cómo se conecta con otros módulos,
    Avisos y mensajes que puedes ver, Lo que no hace (si evita confusión), Consejos.
 4. Termina con una sección `## Siguientes pasos` con enlaces a 2 o 3 páginas relacionadas (enlaces absolutos con
-   barra final, por ejemplo `[Salud animal](/finca/salud-animal/)`).
+   barra final, por ejemplo `[Salud Animal](/finca/salud-animal/)`).
 5. Detalle: el cliente quiere el MAYOR detalle posible. Cubre cada pantalla, cada campo, cada botón, cada regla
    (límites, obligatorios, formatos), cada mensaje que el cliente pueda ver y cada flujo del módulo que aparezca en
    el audit para Semilla. Prefiere ser completo antes que breve, pero claro y sin relleno.

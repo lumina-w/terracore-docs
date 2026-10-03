@@ -4,9 +4,14 @@ summary: 'Registra y controla tu ganado: fichas, estado de salud, búsqueda, fil
 icon: 'paw-print'
 ---
 
-Aquí llevas el registro de cada animal de tu finca. Sirve para saber cuántos tienes, de qué tipo y raza, cómo están de salud, dónde están y cuánto te costaron. Es la base de otros módulos: las vacunas de [Salud animal](/finca/salud-animal/) se registran sobre un animal, y el Panel y Finanzas usan sus datos para calcular cifras.
+Aquí llevas el registro de cada animal de tu finca. Sirve para saber cuántos tienes, de qué tipo y raza, cómo están de salud, dónde están y cuánto te costaron. Es la base de otros módulos: las vacunas de [Salud Animal](/finca/salud-animal/) se registran sobre un animal, y el Panel Central y Finanzas usan sus datos para calcular cifras.
 
 Animales aparece en el menú lateral, en el grupo **Inventario**. Si tu operación es de tipo Agrícola, este módulo no se muestra (más abajo explicamos cómo cambiarlo).
+
+<Notice tone="info">
+  Para registrar animales necesitas tener tu sede creada: tus animales quedan en ella. Mira [Tu sede
+  es obligatoria](/equipo/sedes/#tu-sede-es-obligatoria).
+</Notice>
 
 ## Qué ves en la pantalla Animales
 
@@ -33,7 +38,7 @@ Encima de la tabla hay tarjetas que se actualizan solas con lo que registras:
 - **Total** de animales.
 - Animales **por tipo** (Bovino, Porcino, etc.).
 - Animales **por estado de salud**.
-- **Refuerzos próximos 30 días**: cuántas vacunas tienen su próxima dosis cerca. Para decidir qué hacer con una vacuna, usa siempre las cifras de [Salud animal](/finca/salud-animal/), que son las de referencia.
+- **Refuerzos próximos 30 días**: cuántas vacunas tienen su próxima dosis cerca. Para decidir qué hacer con una vacuna, usa siempre las cifras de [Salud Animal](/finca/salud-animal/), que son las de referencia.
 
 En escritorio puedes colapsar las tarjetas. En el celular ves tres fichas: **Total**, **Con alertas** y **Refuerzos**.
 
@@ -41,7 +46,7 @@ En escritorio puedes colapsar las tarjetas. En el celular ves tres fichas: **Tot
 
 En escritorio la tabla tiene estas columnas: **ID**, **Nombre**, **Tipo**, **Raza**, **Nacimiento**, **Peso**, **Precio adq.**, **Salud**, **Ubicación**, **Sede**, **Notas** y **Acciones**. El Administrador además ve una casilla de selección al inicio de cada fila.
 
-La tabla se pagina de 10, 25, 50 o 100 filas por página (por defecto 25). Si tu cuenta no tiene sede, la columna **Sede** muestra un guion.
+La tabla se pagina de 10, 25, 50 o 100 filas por página (por defecto 25). La columna **Sede** muestra la sede donde quedó cada animal.
 
 Cuando todavía no hay animales verás "Sin animales registrados" y el texto "Agrega tu primer animal para comenzar." con el botón **Nuevo animal**.
 
@@ -92,11 +97,11 @@ Cuando todavía no hay animales verás "Sin animales registrados" y el texto "Ag
     Finanzas.
   </Field>
   <Field name="Campos opcionales" tag="Opcional">
-    Sede, Notas.
+    Notas.
   </Field>
 </Fields>
 
-El botón de guardar queda apagado hasta que completes los nueve campos obligatorios. Así te aseguras de que cada animal tenga la información mínima para que el Panel y Finanzas calculen bien. **Sede** solo aparece al editar y solo si ya creaste sedes; **Notas** admite hasta 500 caracteres.
+El botón de guardar queda apagado hasta que completes los nueve campos obligatorios. Así te aseguras de que cada animal tenga la información mínima para que el Panel Central y Finanzas calculen bien. **Notas** admite hasta 500 caracteres.
 
 ### Tipos de animal y razas disponibles
 
@@ -153,7 +158,7 @@ En la parte de abajo del formulario verás el texto "Se guarda aunque no tengas 
     muestran pero no se pueden cambiar.
   </Step>
   <Step title="Cambia lo que necesites">
-    Aquí sí puedes elegir o cambiar la **Sede**, si tienes sedes creadas.
+    Cambia los datos que necesites y revisa que todo quede correcto.
   </Step>
   <Step title="Guarda">
     Toca **Guardar cambios**. El botón se activa solo cuando algo cambió. Verás "(nombre)
@@ -175,7 +180,7 @@ La ficha muestra:
 - Las iniciales del animal y su estado de salud.
 - **Peso**, **Ubicación**, **Nacimiento** y **Precio adq.**
 - **Edad**, que TerraCore calcula sola: "recién nacido" si tiene menos de un mes, "N meses", "N años" o "N años y M meses".
-- **Historial sanitario**: las vacunas del animal cuya próxima dosis está cerca (30 días o menos) o ya pasó. Las vacunas completas se consultan en [Salud animal](/finca/salud-animal/).
+- **Historial sanitario**: las vacunas del animal cuya próxima dosis está cerca (30 días o menos) o ya pasó. Las vacunas completas se consultan en [Salud Animal](/finca/salud-animal/).
 - **Nota**, o "Sin notas" si no hay ninguna.
 - Los botones **Editar** y **Eliminar**.
 
@@ -188,7 +193,7 @@ En la tabla, la columna **Notas** te deja escribir sin abrir el formulario compl
 El estado de salud lo cambias tú, editando el animal. No cambia solo. Si cambias un animal a **Enfermo**, TerraCore avisa al resto del equipo (ver la sección de alertas más abajo).
 
 <Notice tone="info">
-  El estado de salud del animal y las vacunas de Salud animal son cosas separadas: registrar una
+  El estado de salud del animal y las vacunas de Salud Animal son cosas separadas: registrar una
   vacuna no cambia el estado de salud del animal. Si hace falta, cámbialo tú al editarlo.
 </Notice>
 
@@ -203,8 +208,8 @@ El estado de salud lo cambias tú, editando el animal. No cambia solo. Si cambia
 Si los filtros no encuentran nada, verás "Sin resultados" con un resumen de los filtros activos y el botón **Limpiar filtros**.
 
 <Notice tone="brand">
-  El Panel enlaza a esta pantalla con los chips Saludable, En tratamiento, Enfermo y Cuarentena ya
-  marcados: es la lista de animales activos (sin los fallecidos).
+  El Panel Central enlaza a esta pantalla con los chips Saludable, En tratamiento, Enfermo y
+  Cuarentena ya marcados: es la lista de animales activos (sin los fallecidos).
 </Notice>
 
 ## Eliminar animales
@@ -220,7 +225,7 @@ Si los filtros no encuentran nada, verás "Sin resultados" con un resumen de los
   </Step>
 </Steps>
 
-Verás el aviso "(nombre) eliminado". El animal desaparece de la lista, de las tarjetas y del Panel.
+Verás el aviso "(nombre) eliminado". El animal desaparece de la lista, de las tarjetas y del Panel Central.
 
 <Notice tone="error">
   Eliminar no se puede deshacer: no hay papelera ni forma de recuperar un animal. Si solo quieres
@@ -248,7 +253,7 @@ Si ya tienes tu ganado en una hoja de cálculo, el **Administrador** puede carga
 
 - El archivo debe ser CSV separado por comas y guardado en UTF-8. En Excel con configuración regional de Colombia, el CSV suele salir separado por punto y coma: cámbialo antes de cargarlo.
 - Descarga la plantilla "plantilla_animales.csv" desde la ventana "Importar animales desde CSV".
-- Columnas obligatorias: **ID**, **Nombre**, **Tipo**, **Raza**, **Nacimiento**, **Peso**, **Salud**, **Ubicacion** (sin tilde) y **Precio_adq**. Opcionales: **Notas** y **Sede**.
+- Columnas obligatorias: **ID**, **Nombre**, **Tipo**, **Raza**, **Nacimiento**, **Peso**, **Salud**, **Ubicacion** (sin tilde) y **Precio_adq**. Opcionales: **Notas** y **Sede** (si va vacía, se usa tu sede).
 - El **Tipo** se escribe tal cual aparece en la app: Bovino, Porcino, Ovino, Caprino, Equino, Avícola u Otro. **Salud** también: Saludable, En tratamiento, Enfermo, Cuarentena o Fallecido.
 - El **ID** debe tener el formato del código (por ejemplo `BOV-001`), con el prefijo que corresponde al tipo, y no puede repetirse ni estar ya en uso.
 - La fecha de **Nacimiento** va como año-mes-día (2024-03-21) y no puede ser futura.
@@ -268,10 +273,10 @@ Al terminar verás "N filas importadas" con las opciones **Importar más** y **C
 Lo que registras aquí alimenta otras partes de TerraCore:
 
 - **Animal enfermo**: cuando editas un animal y cambias su estado a **Enfermo**, el Administrador y los Operarios reciben la notificación "Animal enfermo" (nombre y código del animal). No se genera si registras el animal ya como Enfermo desde el principio. Aparece además el aviso normal "Animal actualizado".
-- **Registro de actividad**: cada alta, edición o eliminación genera una notificación para el equipo ("Animal registrado", "Animal actualizado", "Animal eliminado"). Mira [Notificaciones](/numeros/notificaciones/).
-- **Panel**: la tarjeta **Animales activos** cuenta los animales que no están en estado Fallecido y muestra cuántos se agregaron este mes. La gráfica de distribución por tipo sale de aquí.
+- **Registro de actividad**: cada alta, edición o eliminación genera una notificación para el equipo ("Animal registrado", "Animal actualizado", "Animal eliminado"). Mira [Notificaciones y actividad](/numeros/notificaciones/).
+- **Panel Central**: la tarjeta **Animales activos** cuenta los animales que no están en estado Fallecido y muestra cuántos se agregaron este mes. La gráfica de distribución por tipo sale de aquí.
 - **Finanzas**: el **Valor del hato** suma el precio de adquisición de los animales que tienes registrados y entra en el **Patrimonio estimado**. Si quitas un animal del registro, deja de sumar. Más detalle en [Finanzas](/numeros/finanzas/).
-- **Salud animal**: cada vacuna pertenece a un animal. Ver [Salud animal](/finca/salud-animal/).
+- **Salud Animal**: cada vacuna pertenece a un animal. Ver [Salud Animal](/finca/salud-animal/).
 
 ## Quién puede hacer qué
 
@@ -319,7 +324,7 @@ La primera vez que abres TerraCore en un dispositivo necesitas internet. Más en
 
 ### Tipo de operación
 
-En **Suscripción** el Administrador elige el tipo de operación de la finca: Ganadera, Agrícola o Mixta. Ganadera y Mixta muestran Animales y Salud animal. Agrícola los oculta (y Ganadera oculta Cultivos). Cambiarlo no borra datos: al volver a mostrarlos, todo sigue ahí.
+En **Suscripción** el Administrador elige el tipo de operación de la finca: Ganadera, Agrícola o Mixta. Ganadera y Mixta muestran Animales y Salud Animal. Agrícola los oculta (y Ganadera oculta Cultivos). Cambiarlo no borra datos: al volver a mostrarlos, todo sigue ahí.
 
 ## Lo que Animales no hace
 
@@ -340,6 +345,6 @@ Para evitar confusiones, estas cosas no existen hoy en el módulo:
 
 ## Siguientes pasos
 
-- [Salud animal](/finca/salud-animal/): registra vacunas y revisa las alertas de próximas dosis.
+- [Salud Animal](/finca/salud-animal/): registra vacunas y revisa las alertas de próximas dosis.
 - [Importar datos desde CSV](/datos/importar-csv/): carga tu ganado desde una hoja de cálculo.
-- [Panel](/numeros/panel/): mira el resumen de tu finca.
+- [Panel Central](/numeros/panel/): mira el resumen de tu finca.

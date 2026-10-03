@@ -25,7 +25,7 @@ test('search finds a page by its content', async ({ page }) => {
   const input = page.locator('.topbar [data-search-input]');
   await input.fill('vacuna');
   await expect(
-    page.locator('.topbar .res-row').filter({ hasText: 'Salud animal' }).first(),
+    page.locator('.topbar .res-row').filter({ hasText: 'Salud Animal' }).first(),
   ).toBeVisible();
 });
 

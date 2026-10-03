@@ -21,7 +21,7 @@ El Administrador ve el estado en **Suscripción**, en la sección **Estado del p
 | ----------------------- | -------------------------------- | -------------------------------------------- | ------------------------------------------------ |
 | **En prueba** (vigente) | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | Durante los 14 días de la prueba.                |
 | **En prueba** (vencida) | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | Terminó la prueba y aún no hay un pago aprobado. |
-| **Activo**              | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | Tu pago está al día o activaste una licencia.    |
+| **Activo**              | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | Tu pago está al día.                             |
 | **Pago pendiente**      | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | Un cobro fue rechazado o falló.                  |
 | **Cancelado**           | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | Llegó la fecha de una cancelación programada.    |
 
@@ -39,8 +39,7 @@ Los primeros 14 días tienes acceso completo. Cuando termina la prueba, pasa una
 Es el estado normal de una cuenta al día: puedes consultar y registrar sin restricciones, según tu rol.
 
 - TerraCore cobra tu plan cada 30 días con la tarjeta guardada. La fecha aparece en **Próximo cobro**.
-- Si quitas tu tarjeta y no tienes una licencia ni una cancelación programada, la cuenta pasa a **Pago pendiente** hasta que agregues una nueva. Antes de quitarla, la app te lo advierte.
-- Una cuenta con código de licencia también queda **Activo**, sin fecha de vencimiento ni cobro con tarjeta.
+- Si quitas tu tarjeta y no tienes una cancelación programada, la cuenta pasa a **Pago pendiente** hasta que agregues una nueva. Antes de quitarla, la app te lo advierte.
 
 ## Pago pendiente
 
@@ -55,7 +54,7 @@ Tu cuenta llega a este estado cuando se cumple la fecha de una cancelación prog
 
 - En **Suscripción** se ve el mensaje "Tu suscripción está cancelada. Tus datos siguen disponibles en modo solo lectura."
 - Agregar o cambiar la tarjeta no reactiva una cuenta cancelada.
-- Para volver a trabajar, escribe al equipo (WhatsApp +57 310 828 3088 o contact@luminaw.co): se reactiva con un código de licencia.
+- Para volver a trabajar, escribe al equipo (WhatsApp +57 310 828 3088 o contact@luminaw.co): te ayudan a reactivarla.
 
 Todo el proceso está en [Cancelar tu suscripción](/suscripcion/cancelar/).
 
@@ -66,10 +65,6 @@ Cuando tu cuenta está en solo lectura (prueba vencida, pago pendiente o cancela
 ## Cuenta inactiva y suscripción pausada
 
 Es una situación poco común: tu cuenta fue desactivada por el equipo de TerraCore, o tu suscripción quedó pausada. En lugar de tus datos ves una pantalla completa ("Tu cuenta está inactiva", "Tu suscripción está pausada" o "TRIAL EXPIRADO"). Qué dice cada una, qué botones ofrece y cómo se recupera el acceso está en [Cuenta bloqueada o suspendida](/flujos/cuenta-bloqueada/).
-
-## Código de licencia
-
-El código de licencia activa tu plan sin cobro con tarjeta. Tiene 24 caracteres y se usa una sola vez. Si es inválido o ya fue usado, la app dice "Código inválido o ya utilizado." Si quien lo ingresa no es Administrador, ve "Solo el administrador puede activar licencias." Al activarlo, la cuenta queda **Activo** sin fecha de vencimiento, y la tarjeta que tuvieras guardada deja de usarse.
 
 ## Siguientes pasos
 

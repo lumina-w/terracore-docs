@@ -4,7 +4,7 @@ summary: 'Resumen del mes, histórico y patrimonio estimado, con cada cifra expl
 icon: 'wallet'
 ---
 
-Finanzas te da una idea rápida de cómo va tu finca en plata: cuánto vendiste este mes, cuánto gastaste en salud animal, cuánto te queda y cuánto vale lo que tienes. En el plan Semilla es una pantalla de consulta: no se llena ni se edita, porque todas las cifras salen de lo que ya registraste en Producción, Salud animal, Insumos y Animales.
+Finanzas te da una idea rápida de cómo va tu finca en plata: cuánto vendiste este mes, cuánto gastaste en salud animal, cuánto te queda y cuánto vale lo que tienes. En el plan Semilla es una pantalla de consulta: no se llena ni se edita, porque todas las cifras salen de lo que ya registraste en Producción, Salud Animal, Insumos y Animales.
 
 Los valores son estimados: se calculan con los precios y costos que registraste en cada módulo. Si falta un precio o un costo, esa parte suma cero. Por eso lo mejor que puedes hacer para que Finanzas sea útil es mantener esos datos al día. Esta página te explica, indicador por indicador, qué datos entran, de qué módulo salen y cómo se llega a cada valor.
 
@@ -37,7 +37,7 @@ Estas reglas valen para todas las tarjetas:
 | --------------------------------- | ------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------- | -------------------------------- |
 | **Ingresos del mes**              | [Producción](/finca/produccion/)     | **Cantidad** y **Precio de venta por unidad (COP)** del lote | Cantidad por precio de venta, de cada lote con precio, sumado | Lotes con fecha del mes en curso |
 | **Ingresos por tipo de producto** | [Producción](/finca/produccion/)     | Los mismos, agrupados por **Producto**                       | La misma suma separada por producto, de mayor a menor         | Mes en curso                     |
-| **Gastos salud animal**           | [Salud animal](/finca/salud-animal/) | **Costo** del registro de vacuna o tratamiento               | Suma de los costos de los registros aplicados en el mes       | Fecha de aplicación en el mes    |
+| **Gastos salud animal**           | [Salud Animal](/finca/salud-animal/) | **Costo** del registro de vacuna o tratamiento               | Suma de los costos de los registros aplicados en el mes       | Fecha de aplicación en el mes    |
 | **Utilidad estimada**             | Las dos anteriores                   | Ingresos del mes y Gastos salud animal                       | Ingresos menos gastos de salud animal                         | Mes en curso                     |
 | **Valor inventario insumos**      | [Insumos](/finca/insumos/)           | **Cantidad** actual y **Costo unitario (COP)**               | Cantidad por costo unitario de cada insumo, sumado            | Foto de hoy                      |
 | **Valor del hato**                | [Animales](/finca/animales/)         | **Precio de adquisición (COP)**                              | Suma del precio de adquisición de tus animales                | Foto de hoy                      |
@@ -48,7 +48,7 @@ Estas reglas valen para todas las tarjetas:
 Muestra el mes en curso. Cada tarjeta tiene el botón **¿Cómo se calcula?** que despliega, en lenguaje sencillo, una explicación con cuatro partes:
 
 - **Fórmula:** la operación que hace TerraCore.
-- **Viene de:** el módulo del que salen los datos (Producción, Salud animal, Insumos o Animales).
+- **Viene de:** el módulo del que salen los datos (Producción, Salud Animal, Insumos o Animales).
 - **En tu plan:** qué entra y qué no entra en el plan Semilla (aparece en la utilidad y en el patrimonio).
 - **Ejemplo:** una cuenta con cifras sencillas.
 
@@ -102,11 +102,11 @@ La suma de todas las filas de la tarjeta es igual a **Ingresos del mes**.
 
 **Qué es:** lo que gastaste este mes en vacunas y tratamientos.
 
-**Qué ítems entran:** los registros de [Salud animal](/finca/salud-animal/) cuya **fecha de aplicación** cae en el mes en curso (hora de Colombia) y que tienen un **Costo**.
+**Qué ítems entran:** los registros de [Salud Animal](/finca/salud-animal/) cuya **fecha de aplicación** cae en el mes en curso (hora de Colombia) y que tienen un **Costo**.
 
 **Qué costo se toma:** solo el costo del tratamiento o la vacuna que cargaste en el registro. No se suma el valor del insumo que se descontó del inventario, solo ese costo.
 
-**De dónde sale ese costo:** el formulario de Salud animal no tiene un campo de costo. El costo entra al **importar un archivo CSV** de registros de salud, con su columna **Costo**. Mira [Importar CSV](/datos/importar-csv/) y [Salud animal](/finca/salud-animal/).
+**De dónde sale ese costo:** el formulario de Salud Animal no tiene un campo de costo. El costo entra al **importar un archivo CSV** de registros de salud, con su columna **Costo**. Mira [Importar CSV](/datos/importar-csv/) y [Salud Animal](/finca/salud-animal/).
 
 **Qué no entra:**
 
@@ -220,7 +220,7 @@ Casi siempre un cero significa que falta un dato, no que algo falló.
 ### Cómo hacer que las cifras reflejen tu realidad
 
 - Escribe el **Precio de venta por unidad** en cada lote. Sin precio, el lote no suma a tus ingresos.
-- Carga el **Costo** de tus vacunas y tratamientos en la importación de Salud animal para que sume a los gastos.
+- Carga el **Costo** de tus vacunas y tratamientos en la importación de Salud Animal para que sume a los gastos.
 - Mantén el **Costo unitario** de tus insumos actualizado.
 - Registra el **Precio de adquisición** de tus animales.
 - Elimina el registro de los animales que ya no quieras contar en el hato.
@@ -231,7 +231,7 @@ El Histórico guarda una foto de cada mes para que puedas comparar con los meses
 
 <Shot
   title="Finanzas, pestaña Histórico"
-  hint="Pestaña Histórico con el selector de período, la fecha de generación y las tarjetas Resultado del período (Ingresos, Gastos, Utilidad neta), Ingresos por tipo de producto, Gastos del período con Salud animal y Total gastos, y Patrimonio al cierre del período."
+  hint="Pestaña Histórico con el selector de período, la fecha de generación y las tarjetas Resultado del período (Ingresos, Gastos, Utilidad neta), Ingresos por tipo de producto, Gastos del período con Salud Animal y Total gastos, y Patrimonio al cierre del período."
 />
 
 ### Qué es cada periodo
@@ -246,7 +246,7 @@ Para el período que elijas, el Histórico muestra:
 | ------------------------------------ | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
 | **Resultado del período**            | **Ingresos**, **Gastos** y **Utilidad neta** de ese mes.                                         | Igual que en el Resumen: ingresos de Producción menos gastos de salud. |
 | **Ingresos por tipo de producto**    | Los ingresos del mes separados por producto.                                                     | Igual que en el Resumen.                                               |
-| **Gastos del período**               | En Semilla, **Salud animal** y **Total gastos** (son la misma cifra).                            | Suma de los costos de salud animal aplicados en ese mes.               |
+| **Gastos del período**               | En Semilla, **Salud Animal** y **Total gastos** (son la misma cifra).                            | Suma de los costos de salud animal aplicados en ese mes.               |
 | **Patrimonio al cierre del período** | El valor del inventario, el valor del hato y el total, tal como estaban al generarse el período. | Igual que en el Resumen, con los datos de ese momento.                 |
 
 También ves la fecha en que se generó ("Generado el").
@@ -290,7 +290,7 @@ En Semilla, Finanzas es de solo lectura: no hay botones para crear ni editar. Ot
   <Card title="Insumos" icon="package" href="/finca/insumos/">
     Mantén el costo de tu inventario.
   </Card>
-  <Card title="Salud animal" icon="syringe" href="/finca/salud-animal/">
+  <Card title="Salud Animal" icon="syringe" href="/finca/salud-animal/">
     Registra costos de vacunas.
   </Card>
 </Cards>

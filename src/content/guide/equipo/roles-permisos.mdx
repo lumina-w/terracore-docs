@@ -52,29 +52,29 @@ Dos aclaraciones que evitan confusiones:
 
 La regla general es simple: ambos roles **leen, crean y editan**; solo el Administrador **borra e importa**.
 
-| Módulo                     | Acción                                            | Administrador                         | Operario                                                     |
-| -------------------------- | ------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------ |
-| Animales                   | Ver, crear, editar, agregar notas                 | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
-| Animales                   | Eliminar (uno o varios)                           | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
-| Animales                   | Importar desde CSV                                | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
-| Cultivos                   | Ver, crear, editar                                | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
-| Cultivos                   | Eliminar, importar desde CSV                      | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
-| Insumos                    | Ver, crear, editar, ajustar stock, agregar notas  | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
-| Insumos                    | Eliminar, importar desde CSV                      | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
-| Insumos                    | Corregir un movimiento de stock                   | <Badge tone="success">Siempre</Badge> | <Badge tone="warning">Solo el suyo, en 10 minutos</Badge>    |
-| Producción                 | Ver, registrar lotes, editar                      | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
-| Producción                 | Eliminar lotes, importar desde CSV                | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
-| Salud animal               | Ver, registrar vacunas, editar                    | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
-| Salud animal               | Eliminar registros, importar historiales          | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
-| Panel                      | Ver el resumen de la finca                        | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
-| Actividad y notificaciones | Recibir y leer las notificaciones del equipo      | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
-| Finanzas                   | Ver Resumen e Histórico                           | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No está en su menú</Badge> |
-| Usuarios                   | Invitar, editar, desactivar, eliminar             | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
-| Sedes                      | Crear, editar, eliminar, dar accesos              | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
-| Suscripción                | Tarjeta, cancelación, licencia, tipo de operación | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
-| Perfil                     | Editar sus propios datos y su contraseña          | <Badge tone="success">Sí</Badge>      | <Badge tone="warning">Parcial</Badge>                        |
+| Módulo                     | Acción                                           | Administrador                         | Operario                                                     |
+| -------------------------- | ------------------------------------------------ | ------------------------------------- | ------------------------------------------------------------ |
+| Animales                   | Ver, crear, editar, agregar notas                | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
+| Animales                   | Eliminar (uno o varios)                          | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Animales                   | Importar desde CSV                               | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Cultivos                   | Ver, crear, editar                               | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
+| Cultivos                   | Eliminar, importar desde CSV                     | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Insumos                    | Ver, crear, editar, ajustar stock, agregar notas | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
+| Insumos                    | Eliminar, importar desde CSV                     | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Insumos                    | Corregir un movimiento de stock                  | <Badge tone="success">Siempre</Badge> | <Badge tone="warning">Solo el suyo, en 10 minutos</Badge>    |
+| Producción                 | Ver, registrar lotes, editar                     | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
+| Producción                 | Eliminar lotes, importar desde CSV               | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Salud Animal               | Ver, registrar vacunas, editar                   | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
+| Salud Animal               | Eliminar registros, importar historiales         | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Panel Central              | Ver el resumen de la finca                       | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
+| Actividad y notificaciones | Recibir y leer las notificaciones del equipo     | <Badge tone="success">Sí</Badge>      | <Badge tone="success">Sí</Badge>                             |
+| Finanzas                   | Ver Resumen e Histórico                          | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No está en su menú</Badge> |
+| Usuarios                   | Invitar, editar, desactivar, eliminar            | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Sedes                      | Crear, editar, eliminar, dar accesos             | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Suscripción                | Tarjeta, cancelación, tipo de operación          | <Badge tone="success">Sí</Badge>      | <Badge tone="neutral" dot={false}>No</Badge>                 |
+| Perfil                     | Editar sus propios datos y su contraseña         | <Badge tone="success">Sí</Badge>      | <Badge tone="warning">Parcial</Badge>                        |
 
-Para el detalle de cada módulo, mira [Animales](/finca/animales/), [Cultivos](/finca/cultivos/), [Insumos](/finca/insumos/), [Producción](/finca/produccion/) y [Salud animal](/finca/salud-animal/).
+Para el detalle de cada módulo, mira [Animales](/finca/animales/), [Cultivos](/finca/cultivos/), [Insumos](/finca/insumos/), [Producción](/finca/produccion/) y [Salud Animal](/finca/salud-animal/).
 
 ### El Operario nunca borra ni importa
 
@@ -93,7 +93,7 @@ En **Insumos**, cada vez que alguien suma o resta existencias queda un movimient
 
 ### Responsable de lotes y de vacunas
 
-Cuando un Operario registra un lote de **Producción** o una vacuna en **Salud animal**, queda como responsable de ese registro automáticamente y **no puede cambiarlo**. Si lo intenta, la app indica "Solo Admin puede cambiar el responsable." El Administrador sí puede asignar a otra persona. Así queda claro quién hizo cada cosa.
+Cuando un Operario registra un lote de **Producción** o una vacuna en **Salud Animal**, queda como responsable de ese registro automáticamente y **no puede cambiarlo**. Si lo intenta, la app indica "Solo Admin puede cambiar el responsable." El Administrador sí puede asignar a otra persona. Así queda claro quién hizo cada cosa.
 
 ## Qué datos de tu perfil puede editar cada rol
 

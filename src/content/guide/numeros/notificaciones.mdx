@@ -6,7 +6,7 @@ icon: 'bell'
 
 Las notificaciones te cuentan qué pasa en tu finca sin que tengas que revisar cada módulo: un animal que se enfermó, un insumo que se está acabando, o qué registró cada persona de tu equipo. Las ves en la campana de la parte superior y en una página completa llamada Actividad, donde puedes buscar, filtrar y revisar el historial.
 
-Todos los avisos son dentro de TerraCore. No se envían por correo ni como notificación al celular.
+Por ahora los avisos los ves dentro de TerraCore. Si instalas la app, también puedes verlos como notificaciones del dispositivo, y en camino hay una integración para recibirlos por WhatsApp. Lo explicamos en [Recibir tus avisos](#recibir-tus-avisos).
 
 ## Qué eventos generan avisos
 
@@ -24,7 +24,7 @@ Además hay alertas especiales:
 
 Toda eliminación de un registro es un aviso de prioridad crítica, para que tu equipo se entere.
 
-Las vacunas por vencer no llegan como aviso en la campana. Las ves en la pestaña **Alertas** de [Salud animal](/finca/salud-animal/), en su calendario y en el [Panel](/numeros/panel/).
+Las vacunas por vencer no llegan como aviso en la campana. Las ves en la pestaña **Alertas** de [Salud Animal](/finca/salud-animal/), en su calendario y en el [Panel Central](/numeros/panel/).
 
 ### A quién le llegan
 
@@ -45,6 +45,7 @@ La campana está en la parte superior de la pantalla. El número rojo te dice cu
 - Los filtros **Todas**, **Críticas**, **Operacionales** e **Informativas** muestran solo esa prioridad.
 - Toca un aviso para abrirlo y marcarlo como leído.
 - **Limpiar todo** marca todos los avisos como leídos. No los borra.
+- **Marcar leída** (en cada aviso) lo marca como leído sin abrirlo.
 - **Ver todas las notificaciones** abre la página de Actividad.
 
 Las prioridades son tres:
@@ -62,7 +63,7 @@ Las prioridades son tres:
   hint="Página Notificaciones con el subtítulo Alertas, solicitudes y actividad de tu equipo, las tarjetas de prioridad, los chips por módulo, el buscador, los filtros Todas y No leídas, el rango de fechas, y la lista agrupada en Hoy, Esta semana y Anteriores."
 />
 
-Es la página completa, con el título **Notificaciones** y el subtítulo "Alertas, solicitudes y actividad de tu equipo." Se abre desde la campana o desde **Historial** en el Panel. Si eres Administrador, ves la actividad de todo tu equipo; si eres Operario, ves los avisos que te llegan a ti.
+Es la página completa, con el título **Notificaciones** y el subtítulo "Alertas, solicitudes y actividad de tu equipo." Se abre desde la campana (con **Ver todas las notificaciones**) o desde **Historial** en el Panel Central. Si eres Administrador, ves la actividad de todo tu equipo; si eres Operario, ves los avisos que te llegan a ti.
 
 Para encontrar lo que buscas:
 
@@ -86,6 +87,27 @@ Al tocar un aviso se abre una ventana con el detalle: quién lo hizo, cuándo, y
 - Para borrar un aviso, abre su detalle y toca la papelera. La app pregunta "¿Eliminar esta notificación? No podrás deshacerlo." y al confirmar muestra "Notificación eliminada".
 - Borrar elimina **solo tu copia**. Tus compañeros siguen viendo el aviso.
 
+## Recibir tus avisos
+
+Hoy los avisos llegan dentro de TerraCore: los ves en la campana y en la página de Actividad. Hay dos formas de recibirlos más cerca de ti.
+
+### Notificaciones del dispositivo
+
+TerraCore es una app instalable (PWA). Si la instalas en tu celular o en tu computador y tu navegador o dispositivo te ofrece activar las notificaciones de TerraCore, puedes permitirlas y verlas en el dispositivo aunque no tengas la app abierta. Si no te las ofrece, o prefieres no recibirlas, sigues viendo todo en la campana.
+
+Para instalarla, sigue los pasos de [Instalar TerraCore como app](/datos/instalar-app/) (Android, iPhone y computador).
+
+### WhatsApp (en camino)
+
+Estamos trabajando en una integración para que puedas recibir tus notificaciones por WhatsApp. Todavía no está disponible; cuando lo esté, la guía lo explicará aquí.
+
+### Cómo ver tus notificaciones
+
+1. Toca la campana de la parte superior. El número rojo indica cuántas tienes sin leer.
+2. Filtra con **Todas**, **Críticas**, **Operacionales** o **Informativas**.
+3. Marca una como leída con **Marcar leída**, o todas con **Limpiar todo**.
+4. Toca **Ver todas las notificaciones** para ir a la página de Actividad, con buscador, filtros y el historial completo.
+
 ## Cuánto tiempo se conservan
 
 TerraCore conserva tus notificaciones por **90 días**. Pasado ese tiempo se borran solas. Si necesitas recordar algo de hace más de 3 meses, anótalo en las notas del registro correspondiente.
@@ -95,7 +117,7 @@ TerraCore conserva tus notificaciones por **90 días**. Pasado ese tiempo se bor
 Puedes abrir la campana y la página de Actividad sin internet. Verás los avisos que se descargaron la última vez que tuviste conexión.
 
 - Marcar como leído y borrar funcionan sin conexión: se ven al instante y se aplican cuando vuelve la señal.
-- Los avisos nuevos de tu equipo llegan al reconectar. Lo que tú hiciste sin conexión aparece primero en **Actividad reciente** del Panel con la marca **Pendiente**, y luego se vuelve un aviso normal.
+- Los avisos nuevos de tu equipo llegan al reconectar. Lo que tú hiciste sin conexión aparece primero en **Actividad reciente** del Panel Central con la marca **Pendiente**, y luego se vuelve un aviso normal.
 - Si abres la página por primera vez sin conexión, verás "Sin conexión y todavía no hay datos guardados de esta pantalla. Ábrela una vez con internet."
 
 Si tu cuenta está en solo lectura (por ejemplo, con la prueba vencida), puedes ver los avisos, pero marcar como leído o borrar queda bloqueado. Revisa [Estado de la cuenta](/suscripcion/estado-cuenta/).
@@ -103,8 +125,8 @@ Si tu cuenta está en solo lectura (por ejemplo, con la prueba vencida), puedes 
 ## Lo que no hace
 
 - No envía correos de alerta: el único correo que recibes de TerraCore es el de tu cuenta (confirmación, recuperación de contraseña e invitaciones).
-- No envía notificaciones push al celular.
-- No te avisa de vacunas por vencer en la campana: consulta Salud animal y el Panel.
+- Por ahora no envía avisos por WhatsApp (está en camino, ver [Recibir tus avisos](#recibir-tus-avisos)).
+- No te avisa de vacunas por vencer en la campana: consulta Salud Animal y el Panel Central.
 - No avisa del mantenimiento de herramientas: Herramientas es parte del plan Profesional ([Qué no incluye Semilla](/referencia/no-incluye-semilla/)).
 
 ## Consejos
@@ -117,13 +139,13 @@ Si tu cuenta está en solo lectura (por ejemplo, con la prueba vencida), puedes 
 ## Siguientes pasos
 
 <Cards cols={3}>
-  <Card title="Panel" icon="layout-dashboard" href="/numeros/panel/">
+  <Card title="Panel Central" icon="layout-dashboard" href="/numeros/panel/">
     Tu resumen diario y actividad reciente.
   </Card>
   <Card title="Insumos" icon="package" href="/finca/insumos/">
     Atiende las alertas de stock.
   </Card>
-  <Card title="Salud animal" icon="syringe" href="/finca/salud-animal/">
+  <Card title="Salud Animal" icon="syringe" href="/finca/salud-animal/">
     Vacunas próximas y vencidas.
   </Card>
 </Cards>
