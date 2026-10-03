@@ -1,15 +1,16 @@
 # TerraCore - Marca
 
-> Última actualización: 2026-09-29
+> Última actualización: 2026-10-03
 > Documento vivo, sin fecha en el nombre. La fecha de modificación va en esta cabecera.
-> Fuentes: `product-2026-09-29.md` (manda sobre funcionalidades disponibles), `business-model-jul-16.md` (solo oferta comercial), `design-2026-09-23.md`, `context-2026-09-29.md`, `data-model-2026-09-26.md`, `README.md`, y las decisiones editoriales del 2026-09-29.
+> Contrastado con el audit de producto del plan Semilla (2026-10-02), hecho sobre la rama `stg` (back `64c2956`, front `14f4a59`, page `90e810f`). Donde este documento contradecía al audit, manda el audit. La landing se corrige en paralelo en `terracore-page` y no se toca desde aquí.
+> Fuentes: `product-2026-10-03.md` (manda sobre funcionalidades disponibles), `business-model-jul-16.md` (solo oferta comercial), `design-2026-09-23.md`, `context-2026-10-03.md`, `data-model-2026-10-03.md`, `README.md`, y las decisiones editoriales del 2026-09-29.
 > Regla: solo se documenta lo respaldado por el proyecto o por una decisión editorial fechada. Lo que no puede determinarse queda como [PENDIENTE].
 
 ## Reglas editoriales vigentes (decisión 2026-09-29)
 
 1. `product` manda sobre las funcionalidades realmente disponibles. `business-model` define oferta comercial, pero no se usa para afirmar que una funcionalidad existe si `product` no la documenta como disponible.
 2. Ante un conflicto entre documentos no se publica el claim hasta resolverlo. No se elige la versión más conveniente comercialmente.
-3. Solo el plan Semilla está disponible para trial. Profesional y Enterprise siguen en desarrollo y no se presentan como disponibles.
+3. Solo el plan Semilla está disponible para trial. Decisión de la dueña (2026-10-03): a clientes solo se ofrecen Semilla y Profesional; Enterprise se oculta al cliente y no se presenta como disponible. Esto reemplaza la nota del 2026-09-29 según la cual Profesional estaba en desarrollo.
 4. Una funcionalidad no desarrollada nunca se comunica como disponible. Puede mencionarse como futura solo si está explícitamente autorizada para comunicación pública. Hoy no hay ninguna autorizada.
 5. La cifra "-42%" es un claim no autorizado para cualquier contenido, comercial o de marca, mientras no exista metodología, fuente y evidencia verificable.
 6. Información interna, privada por defecto: CAC, LTV, churn, MRR, metas comerciales internas, rentabilidad interna, proyecciones financieras y métricas internas equivalentes. No se usa en contenido público sin autorización explícita posterior.
@@ -22,7 +23,7 @@ Documentado:
 - Empresas y fincas medianas del sector agropecuario colombiano (`product`).
 - Operación mixta ganadera + agrícola, equipo administrativo de 2 a 10 personas con cuenta (`product`, fechado 2026-07-16, "pendiente de revisión").
 - Segmento disponible hoy: el del plan Semilla, una operación pequeña de 2 a 3 personas que quiere probar antes de invertir y "escapar de Excel/WhatsApp" (`business-model`). Semilla admite hasta 5 usuarios y 1 sede activa (`product`).
-- Segmentos de Profesional (operación mixta compleja, equipo de 5 a 10) y Enterprise (empresa multiubicación): planes en desarrollo. El contenido no se dirige a ellos como si estuvieran disponibles.
+- Segmento de Profesional (operación mixta compleja, equipo de 5 a 10): plan que se ofrece al cliente desde la decisión del 2026-10-03, sin trial y sin flujo de compra en la app (licencia o consola); se comunica solo lo que `product` documenta. Enterprise (empresa multiubicación): no se ofrece al cliente; el contenido no se dirige a ese segmento.
 - La operación se clasifica por tipo: ganadera, agrícola o mixta (`Tenant.operation_type`).
 - Foco geográfico: Urabá (`product`). La expansión a Antioquia y Cundinamarca es plan interno y no se comunica como hecho.
 
@@ -104,7 +105,10 @@ Permitidos:
 
 Restringidos:
 
-- No comunicar Profesional ni Enterprise como planes disponibles, con trial o contratables.
+- No comunicar Enterprise como plan disponible o contratable (se oculta al cliente) ni Profesional con trial. Profesional se comunica solo con lo que `product` documenta.
+- No prometer lo que el audit del 2026-10-02 desmiente: importar "desde Excel", copia de seguridad automática cada noche, exportación completa y borrado a los 90 días, soporte con tiempos por plan, facturación anual o electrónica, "siempre accesible 24/7", "agenda el refuerzo" de vacunas. La lista completa está en `commercial.md`, "No autorizados".
+- No decir que Cultivos, Finanzas, Sedes o el Panel requieren conexión: funcionan sin conexión (audit). Tampoco que "lo único que necesita internet es pagar con tarjeta": ingreso, registro, cambio de contraseña y licencia también la necesitan.
+- No decir que Semilla exporta datos: Semilla no exporta (decisión 2026-10-03).
 - No comunicar como disponible nada que `product` no documente como disponible (`business-model` no basta).
 - No usar "-42%".
 - No presentar un caso de uso como caso de cliente real ni inventar testimonios.
@@ -126,7 +130,7 @@ Términos oficiales, tal como aparecen en la UI y en `product`:
 | Concepto | Término |
 |---|---|
 | Producto | TerraCore |
-| Planes | Semilla, Profesional, Enterprise (solo Semilla disponible) |
+| Planes | Semilla y Profesional (se ofrecen al cliente); Enterprise existe en el código pero no se ofrece ni se nombra al cliente. Solo Semilla tiene trial |
 | Tipos de operación | Ganadera, Agrícola, Mixta |
 | Rol `admin` | Administrador |
 | Rol `operator` | Operario |
