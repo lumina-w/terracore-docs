@@ -17,10 +17,11 @@ pnpm run typecheck    # astro check
 pnpm run lint         # ESLint
 pnpm run format:check # Prettier check (docs/ and root md files are ignored)
 pnpm run test         # Vitest
+pnpm run test:coverage # Vitest with the coverage gate CI runs
 pnpm run test:e2e     # Playwright (builds and serves the site first)
 ```
 
-Done criteria for site changes: `format:check`, `lint`, `typecheck`, `test` and `build` pass. Run `test:e2e` if you touch markup, navigation or search.
+Done criteria for site changes: `format:check`, `lint`, `typecheck`, `test` and `build` pass. CI (`.github/workflows/ci.yml`) delegates to the shared `shared-ci-astro.yml`, `shared-security-audit-node.yml` and `shared-gitleaks.yml` workflows of `lumina-w/agents`, like `terracore-page`. Run `test:e2e` if you touch markup, navigation or search.
 
 ## Architecture
 
@@ -43,11 +44,19 @@ The look follows the TerraCore Design System (claude.ai/design project "@terraco
 
 ## Writing the guide
 
-Product level only, for non-technical customers, plan Semilla only (never Enterprise; Profesional only where a limit needs explaining, linking to `/referencia/no-incluye-semilla/`). Document the expected behavior, not audit bugs. Screenshots are empty `<Shot>` markers until they are added. Full rules and component usage: `docs/site-authoring.md`.
+Product level only, for non-technical customers, plan Semilla only (never Enterprise; Profesional, which is in presale with a waiting list, only where a limit needs explaining, linking to `/referencia/no-incluye-semilla/`). No prices in the guide. Use the module names exactly as the app shows them ("Panel Central", "Salud Animal"). Document the expected behavior, not audit bugs. Screenshots are empty `<Shot>` markers until they are added. Full rules and component usage: `docs/site-authoring.md`.
 
 ## Markdown docs (`docs/`)
 
 One current file per type, named `<type>-YYYY-MM-DD.md`. Each fact lives in one document only; the others link to it. `docs/brand.md` and `docs/commercial.md` have no date in the name. The daily sync (`.github/workflows/docs-daily-sync.yml` calling `lumina-w/agents` `docs-sync.yml`) expects the dated markdown in the repo root, not in `docs/`: until `docs-sync.yml` supports a docs folder, its runs will not find or validate these files.
+
+## Git
+
+### Shared git flow
+
+@.claude/shared-git-flow.md
+
+This repo follows the same flow as the product repos: `dev -> stg -> main`, work on `<type>/<short-kebab-case-description>` branches cut from `dev`, Conventional Commits with a mandatory scope, PR into `dev`. Workflows copied from `terracore-page` (`automerge-dev`, `commit-lint`, `pr-title`, `validate-pr-base`, `delete-merged-branches`, `promote-dev-to-stg`) are byte-identical in every repo. Branch protection, `PROMOTE_TOKEN` and the other secrets are configured in GitHub settings, not here. `docs-daily-sync.yml` is specific to this repo.
 
 ## Never do
 
