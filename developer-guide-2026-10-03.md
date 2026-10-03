@@ -1,7 +1,8 @@
 # TerraCore - Developer Guide
 
-> Last updated: 2026-09-30
-> Source: `origin/dev` of terracore-back, terracore-front and terracore-page, and the round 5 and 6 remediation work (2026-09-29 and 2026-09-30).
+> Last updated: 2026-10-03
+> Replaces `developer-guide-2026-09-30.md`.
+> Source: `origin/dev` of terracore-back, terracore-front and terracore-page, and the round 5 and 6 remediation work (2026-09-29 and 2026-09-30), checked against the product audit of the Semilla plan of 2026-10-02, which read the `stg` branch (back `64c2956`, front `14f4a59`, page `90e810f`). Where this guide disagreed with the audit, the audit won.
 > Hand-written: `docs-sync.config.yml` does not list this type under `managed`, so the daily sync does not touch it. If it contradicts the code or a repo `CLAUDE.md`, the code and the `CLAUDE.md` win.
 
 What to know to work in `terracore-back`, `terracore-front` and `terracore-page` without repeating the mistakes of rounds 5 and 6.
@@ -10,8 +11,8 @@ What to know to work in `terracore-back`, `terracore-front` and `terracore-page`
 
 - Working rules of each repo: `CLAUDE.md` at the root of `terracore-back`, `terracore-front` and `terracore-page`. Read it before touching code.
 - API contract and error format: `terracore-back/docs/API.md`.
-- VPS operation, deploy, backups, Celery queues: `terracore-back/docs/DEPLOYMENT.md` and, in this repo, `operations-2026-09-30.md`.
-- Open technical debt and risks: `open-findings-2026-09-30.md`.
+- VPS operation, deploy, backups, Celery queues: `terracore-back/docs/DEPLOYMENT.md` and, in this repo, `operations-2026-10-03.md`.
+- Open technical debt and risks: `open-findings-2026-10-03.md`.
 - History of the remediation rounds: `COORDINACION-REMEDIACION-*.md` (closed, not edited).
 - Manual rollback of `main`: `rollback-main-2026-09-26.md`.
 - Organization-wide docs (`git-flow`, `secrets-organizacion`, `dev-agent`): repo `lumina-w/luminaw-docs`.
@@ -44,6 +45,12 @@ What to know to work in `terracore-back`, `terracore-front` and `terracore-page`
   - To register tasks in an isolated Celery app in a test, use `shared=False`; with the default they leak into the project app.
 - Front: `npm run format:check`, `lint`, `test`, `build` and `type-check`. Guards and sync are tested with the real router (`<App />`) and a fake Dexie; see `src/test/routeGuardsSession.test.tsx` and `src/test/saludOffline.test.tsx` as models.
 - Page: `pnpm run format:check`, `lint`, `typecheck`, `test` and `build`; `test:e2e` if you touch markup, navigation or the lead form. In the Claude sandbox `pnpm run test:e2e` does not launch the browser (the installed Chromium is not the build Playwright expects): use a temporary config that points to the installed Chromium.
+- Testing against stg (from the 2026-10-02 audit; details in annexes 01 and 08):
+  - stg database is empty and there are no demo users: `seed_demo_users` requires `DEBUG=True` and stg runs `DEBUG=False`. Create everything by signing up in the UI; to confirm without email read the code from the database or activate the user from a shell. `createsuperuser` is needed for `/lw-console/` (reachable only through an SSH tunnel to port 2053, with `CSRF_EXTRA_TRUSTED_ORIGINS` set for the tunnel origin).
+  - Rate limits get in the way: nginx lets 1 login through every 12 seconds per IP (a second one answers 503, not 429), password recovery is 5 per hour (forgot and reset share the counter), the confirmation code resend is 3 per hour per email, and DRF counters reset on every redeploy. Several people testing at once share the same nginx quota behind Cloudflare.
+  - `FRONTEND_URL` must be `https://stg.terracoreapp.co` with no trailing slash and `VITE_API_URL` of the bundle `https://stg.terracoreapp.co/api/v1`; `EMAIL_HOST` must be `smtp-relay.brevo.com` (`.env.stg.example` still shows Gmail).
+  - To test Professional flows edit `Tenant.plan` in `/lw-console/` or from a shell; for license codes use the "Generar 5 códigos Semilla" action of LicenseCode. To see the effect of time (end of trial, charges, cancellations, notices) run the Celery tasks from a shell and move the `Tenant` dates; for trial notices also change `User.trial_end_date` and `User.trial_status`.
+  - Check the front is the new one before testing (3-step signup asking CC/CE and a phone with country selector): the front deploy to stg failed on 2026-10-01.
 - Practice from rounds 5 and 6: a fix PR must bring tests that **fail without the change**. Each PR states how many fail against `dev` and how many are only regression guards.
 
 ## Domain conventions that came out of the rounds
@@ -51,9 +58,9 @@ What to know to work in `terracore-back`, `terracore-front` and `terracore-page`
 ### Facilities
 - New listing over a model with `facility`: pass it through `facilities.services.scope_to_permitted_facilities(qs, user)` in addition to the tenant filter (security rule 11 of the back `CLAUDE.md`).
 - Writable FK to a facility: use `PermittedFacilityField` (`core/fields.py`), not `PrimaryKeyRelatedField`. It rejects facilities the user cannot use (`facility_not_permitted`) and soft-deleted ones (`facility_deleted`); keeping the facility the record already had is accepted.
-- A "restricted user" is anyone with at least one `UserFacilityPermission` row. An admin without rows writes to every facility. Creating without a facility is allowed.
+- A "restricted user" is anyone with at least one `UserFacilityPermission` row. An admin without rows writes to every facility. Creating without a facility is allowed. Caveat from the audit: removing a user's last row makes them unrestricted again (`facilities/services.py:50`, `return ids or None`), which widens their access; and the plan cap counts every non-deleted facility, inactive ones included (`is_active` is presentation only).
 - Purchases and losses (finance) already go through `PermittedFacilityField`.
-- Known gap: see `open-findings-2026-09-30.md`, `supply_used` in health.
+- Known gap: see `open-findings-2026-10-03.md`, `supply_used` in health.
 
 ### Stock and inventory
 - "Low stock" has a single criterion: strict `<` (`Supply.low_stock_q()`, `is_low_stock`). A supply exactly at its minimum counts as "ok".
@@ -66,7 +73,9 @@ What to know to work in `terracore-back`, `terracore-front` and `terracore-page`
 - `POST /sync/`: `rejected[]` carries `record=None` for tools outside the plan; an absolute `quantity` from an old client (its `updated_at` is older than the server's) is not applied and the record comes back in `conflicts`.
 - Discounting stock bumps `updated_at` but not `version`.
 - Front: rejections are stored in the Dexie table `sync_rejections` (version 2) and only offer "Descartar". Dexie version 3 removed `attempts` and `last_error` from the outbox. A full pull (without `last_sync`) deletes the local rows the server no longer returns; it runs once a day and when the user's own facility permissions change.
-- Crops are not offline-first (`sync/` does not include them).
+- Crops are offline-first: `crops` is a Dexie table and one of the 10 models of `sync/` (facilities, animals, crops, supplies, tools, suppliers, production_batches, vaccine_records, purchases, losses). The earlier note that `sync/` did not include them was wrong; the local checkout `CLAUDE.md` of terracore-front ("Cultivos is not offline-first") is stale too. Cultivos, Sedes, Finanzas (computed on the device) and the Panel work without a connection.
+- The server applies a push per model in that order, not chronologically, so cross-model stock effects (a supply adjustment against the batch that consumes it) can land out of the order the user acted. When the server wins a version conflict the offline edit is dropped without a notice in the rejections tray (see `open-findings-2026-10-03.md`).
+- Always online: login, signup, email confirmation, password recovery and change, Google, session refresh, license activation and card changes. Sync runs every 60 seconds with the app open and does a full pull every 24 hours per device; there is no Background Sync.
 
 ### Trial, billing and licenses
 - `Tenant.trial_ends_at` is the signup date plus 14 days, both for registration without a license and for Google signup. Gating reads `Tenant.plan`; there is no `trial` plan.
@@ -74,7 +83,9 @@ What to know to work in `terracore-back`, `terracore-front` and `terracore-page`
 - `check_trial_notifications` runs at 04:00 America/Bogota from `CELERY_BEAT_SCHEDULE`.
 - With an active license (`has_active_license`), deleting the card does not change the state and a late Wompi payment does not touch the tenant; it is flagged `[BILLING_DOUBLE_PAYMENT]` in the log.
 - Use `timezone.localdate()`, not `date.today()`.
-- Front: the read-only and "card missing" rules live in `src/lib/trial.ts` (`isTrialReadOnly`, `trialNeedsCard`); an admin with an expired trial sees `TrialBanner`, not an overlay.
+- Front: the read-only and "card missing" rules live in `src/lib/trial.ts` (`isTrialReadOnly`, `trialNeedsCard`); an admin with an expired trial and no card sees `TrialBanner`, but with `past_due` (a rejected end-of-trial charge) the full-screen "TRIAL EXPIRADO" overlay covers every page including `/suscripcion`, and a `cancelled` or inactive tenant gets a full-screen state too (audit; see `open-findings-2026-10-03.md`, [CONFIRM IN BROWSER]). A `past_due` user who tries to write sees the generic "Plan requerido" modal, not "Acceso de solo lectura".
+- Sessions: access token 24 hours, refresh 180 days with rotation and blacklist (`config/settings/base.py:163-173`); the earlier "15 minutes and 7 days" was wrong. The JWT carries `tenant_id` and `role`; the back checks the role in the database on every request, the front paints menus and buttons with the JWT role until the next login.
+- Email: the back sends only three emails (confirmation code, password recovery, user invitation), synchronously and without retry. Trial, payment, cancellation and export notices are in-app notifications, not emails. Emails are matched in lowercase on confirm and resend but registration does not lowercase the local part: do not register test accounts with uppercase letters.
 
 ### Front guards and copy
 - `ProtectedRoute` is its own file (`components/layout/ProtectedRoute.tsx`) and wraps `PlanRoute` and `OperationRoute`. `/usuarios` uses `AdminRoute`.
@@ -85,7 +96,7 @@ What to know to work in `terracore-back`, `terracore-front` and `terracore-page`
 ### Celery
 - A single queue, `celery` (`CELERY_TASK_DEFAULT_QUEUE`). If you add another, add it to `-Q` in the three compose files in the same change; `tests/test_celery_queues.py` fails if something goes to a queue no worker consumes.
 - With `DatabaseScheduler` only `expire_seconds` works in beat entries (43200 = 12 h); `expires` in the options is silently dropped.
-- Operational details: `operations-2026-09-30.md`.
+- Operational details: `operations-2026-10-03.md`.
 
 ## Before opening a PR
 
