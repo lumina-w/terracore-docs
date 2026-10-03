@@ -16,13 +16,13 @@
 
 | App | Entidad | Propósito | Relaciones y reglas clave |
 |---|---|---|---|
-| core | `Tenant` | Empresa cliente | `plan` (semilla/profesional/enterprise, default semilla), `operation_type` (ganadera/agricola/mixta, default mixta), `billing_status` (trial/active/past_due/cancelled), `trial_ends_at`, `next_billing_date`, `referral_code`, `cancellation_requested_at`, `cancellation_effective_at` |
+| core | `Tenant` | Empresa cliente | `plan` (valores en `context-2026-10-03.md`, Arquitectura; default semilla), `operation_type` (ganadera/agricola/mixta, default mixta), `billing_status` (trial/active/past_due/cancelled), `trial_ends_at`, `next_billing_date`, `referral_code`, `cancellation_requested_at`, `cancellation_effective_at` |
 | core | `ReferralCode` | Código de referido | Independiente, PK autoincremental (no UUID); `Tenant.referral_code` (texto) lo referencia |
 | core | `Company` | Datos legales (razón social, NIT) | FK a Tenant; único `(nit, tenant)` |
 | accounts | `User` | Persona con login | FK a Tenant; `role` admin/operator/readonly (el valor por defecto del modelo es readonly; el JWT copia `role` y `tenant_id`); `trial_*`, `subscription_status` (segunda copia del estado de prueba que solo usan el comando de avisos y `/auth/users/me/`), `must_change_password`. **Sin campo `plan`** (eliminado, migración `0020_remove_user_plan`) |
 | accounts | `PasswordResetToken`, `EmailConfirmationToken` | Tokens de reset y confirmación | FK a User |
 | facilities | `Facility` | Sede física | `type` farm/room/pen/other; único `(tenant, name)` entre sedes vigentes (distingue mayúsculas); tope por plan y su conteo: ver `product-2026-10-03.md`, Notas de Sedes |
-| facilities | `UserFacilityPermission` | Acceso de un usuario a una sede | único `(user, facility)`; campo `role` reservado sin uso (`business-model-jul-16.md`, protegido, todavía describe "Readonly asignables por sede", redacción desactualizada frente a la decisión del 2026-07-26: acceso por sede, no rol por sede) |
+| facilities | `UserFacilityPermission` | Acceso de un usuario a una sede | único `(user, facility)`; campo `role` reservado sin uso (decisión del 2026-07-26: acceso por sede, no rol por sede) |
 | animals | `Animal` | Ganado individual | único `(tenant, code)`; FK opcional `facility`; `location` texto libre convive; índice `(tenant, -created_at)` |
 | crops | `Crop` | Cultivo | `type` platano/cacao/maiz/cafe/otro; `status` activo/cosechado/perdido/otro; `area_hectares`, `planting_date`; FK opcional `facility`; único `(tenant, code)`; índice `(tenant, -created_at)` |
 | inventory | `Supply` | Insumo con stock | FK a Tenant; `quantity` es de solo escritura al crear (vía `create_supply()`, deja un movimiento "Inventario inicial"); después el stock solo cambia por `StockMovement` (también para el insumo que consume un lote o una vacuna; ver `context-2026-10-03.md`, Arquitectura) |
@@ -33,7 +33,7 @@
 | health | `Vacuna`, `RegistroVacunacion`, `DosisVacunacion` | Subsistema viejo | Modelos y ViewSets presentes, **sin ruta en `api_router.py`**; eliminación pendiente (TODO #55, ver `roadmap-2026-10-03.md`). Los trabajos programados `vacuna_hoy` y `vacuna_vencida` leen `DosisVacunacion` (sin forma de crear filas): ver `context-2026-10-03.md`, Tareas programadas |
 | finance | `FinancialStatement` | P&L por período (snapshot) | único `(tenant, period_start, period_end, period_type)`; `plan_level`. Cuándo se escribe: ver `product-2026-10-03.md`, Finanzas en Semilla (un GET escribe); `is_closed` nunca se pone en verdadero (audit) |
 | finance | `LoteCost` | Costo y margen por lote | 1:1 con ProductionBatch; `labor_cost`, `health_cost` en 0 (`finance/services.py` devuelve `_ZERO` para ambos; el plan para resolverlos está en `roadmap-2026-10-03.md`, Later) |
-| finance | `LossRecord` | Pérdidas (Enterprise) | FK a Tenant, opcional Animal/ProductionBatch/Supply |
+| finance | `LossRecord` | Pérdidas | FK a Tenant, opcional Animal/ProductionBatch/Supply |
 | finance | `Supplier` | Proveedor | único `(tenant, name)` |
 | finance | `Purchase`, `PurchaseItem` | Compra y líneas | FK a Supplier |
 | billing | `LicenseCode` | Código de activación de plan | `code` único, `plan`, `used_by` |
@@ -61,7 +61,7 @@ Cambios de comportamiento en `api/lead.ts` (Vercel Function, sin dependencias np
 
 - Datos de trial/suscripción viven en dos niveles: `Tenant` (`billing_status`, `trial_ends_at`) y `User` (`trial_*`, `subscription_status`). El plan ya se consolidó en `Tenant`; el resto no.
 - `FinancialStatement` y `LoteCost` no usan soft-delete (snapshots regenerables). Qué filas excluye el P&L: ver `context-2026-10-03.md`, Arquitectura.
-- `FinancialStatement.plan_level`: los campos que expone `statements/` dependen ahora del menor entre el `plan_level` guardado en la fila y el plan actual del tenant (antes solo del plan actual), así una fila generada en Semilla no muestra columnas Profesional/Enterprise en $0 tras un upgrade (#198).
+- `FinancialStatement.plan_level`: los campos que expone `statements/` dependen ahora del menor entre el `plan_level` guardado en la fila y el plan actual del tenant (antes solo del plan actual), así una fila generada en Semilla no muestra columnas de un plan superior en $0 tras un upgrade (#198).
 - Cancelación programada: `POST/DELETE /api/v1/billing/cancel/` con `IsAdminRole` (admin del tenant); la tarea `apply_scheduled_cancellations` (ver `context-2026-10-03.md`) aplica el corte.
 
 ---

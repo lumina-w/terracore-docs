@@ -33,7 +33,7 @@
 - Front, `features/salud-animal/`, `hooks/useSaludAnimal.ts`, `hooks/useInsumos.ts`: solo **F1**.
 - Front, `App.tsx`, `services/auth.ts`, `components/layout/`, `login-page.tsx`: solo **F2**.
 - Front, `features/notifications/`, `lib/db.ts`, `features/produccion/`, `features/animales/`: solo **F3**.
-- terracore-docs: `business-model-jul-16.md` es protegido (solo lectura). Los `COORDINACION-*` de rondas previas no se tocan.
+- terracore-docs: `business-model-2026-10-03.md` es protegido (solo lectura). Los `COORDINACION-*` de rondas previas no se tocan.
 
 ## Decisiones ya tomadas (ronda 6, ver `r6-decisiones.md`)
 

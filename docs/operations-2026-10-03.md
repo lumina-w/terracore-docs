@@ -10,7 +10,7 @@ Operational summary for whoever deploys or maintains TerraCore. The full referen
 
 ## Declared state at 2026-09-30
 
-- Production: `https://terracoreapp.co` (which host the app answers at is open: see "Before the first customer"), Hostinger KVM VPS (IP `77.37.49.224`), Docker Compose (`db`, `web`, `nginx`, `scheduler`, `redis`, `celery`, `celery-beat`, `front`).
+- Production: the app answers at `https://app.terracoreapp.co` (domains and what the apex and `www` are: `context-2026-10-03.md`, Ambientes), Hostinger KVM VPS (IP `77.37.49.224`), Docker Compose (`db`, `web`, `nginx`, `scheduler`, `redis`, `celery`, `celery-beat`, `front`).
 - According to the founder there are **no real users in production** and the plan is to start from scratch. That lowers the risk of several items below (stale Celery queue, tenants damaged by earlier behavior, expired-trial notices to old users), but it does not remove the need to test the whole deploy, rollback and restore path before the first customer.
 - Decided by the founder on 2026-10-01: production starts with an empty database. The move does not copy the data. The old volumes `backend_postgres_data` and `backend_media_data` (the only copy of the one tenant and one user of 2026-09-30) are removed too, also decided on 2026-10-01: at the end of the window, after the checks pass and with a separate written confirmation; until then they are the rollback. The procedure is the variant "Starting empty" in `terracore-back/docs/DEPLOYMENT.md`.
 - The VPS is shared with other projects of the organization. Any TerraCore deploy change must stay within its own containers, volumes, networks, ports, nginx sites, certificates and cron entries. Do not touch the global Docker daemon configuration, the firewall or another project's resources.
@@ -109,7 +109,7 @@ Items 1 to 4 were done for stg and the runner. For production the inventory of 2
 5. Migrations applied in the production database (expected after a good deploy: `finance` 0005 and `facilities` 0004).
 6. `LLEN celery`, `LLEN default`, the queues the worker consumes, and the `PeriodicTask` rows.
 7. Backup cron installed, last backup, offsite on or off.
-8. `/api/v1/health/` of production and the certificate expiry of `terracoreapp.co`.
+8. `/api/v1/health/` of production and the certificate expiry of `app.terracoreapp.co`.
 9. Disk, memory and size of the TerraCore Docker logs.
 
 ## Before the first customer (open decisions)
@@ -122,7 +122,7 @@ Items 1 to 4 were done for stg and the runner. For production the inventory of 2
 - Wompi in production: credentials still pending from the founder; check with the sandbox the open questions of the charge payload (`open-findings-2026-10-03.md`, "Wompi charge payload and webhook") and that Cloudflare lets the Wompi webhook POST through [NOT VERIFIED].
 - Cloudflare and nginx: which IP nginx and DRF see behind Cloudflare (login quota shared between people), how many gunicorn processes run in stg (DRF counters live per process) and whether port 2053 answers directly by IP outside Cloudflare [NOT VERIFIED].
 - Google sign-in: the origin `https://stg.terracoreapp.co` must be authorized in the OAuth client, and in "Testing" mode only listed test users get in [NOT VERIFIED] (the sensitive scope is in `open-findings-2026-10-03.md`).
-- Production host: the documents disagree on whether the app answers at `terracoreapp.co` (back `CLAUDE.md`) or `app.terracoreapp.co` (`DEPLOYMENT.md`, `nginx.prod.conf`), and the production `VITE_API_URL` points to the apex with unconfirmed routing [NOT VERIFIED]; this decides the production webhook URL.
+- Production host: the production app is `app.terracoreapp.co`. Confirm that the production `VITE_API_URL` and the Wompi webhook URL point to that host: an earlier note said `VITE_API_URL` pointed to the apex with unconfirmed routing [NOT VERIFIED].
 - Monitoring and alerts: none today (see "Logs").
 - Access to `/lw-console/` and `/console/`: only through an SSH tunnel; the first superuser must be created if the database is recreated.
 - The VPS is a single point of failure and shares the machine with other projects.

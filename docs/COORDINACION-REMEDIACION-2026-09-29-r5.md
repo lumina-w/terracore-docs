@@ -38,7 +38,7 @@
 - Front, `hooks/useSaludAnimal.ts` y `features/salud-animal/`: solo **F3**.
 - Front, `App.tsx`, `services/auth.ts`, `components/layout/SidebarNav.tsx` y el cliente HTTP compartido (`fetchWithAuth`): solo **F1**.
 - Front, `features/animales/`, `components/animals/`: solo **F4**. `features/notifications/`, `components/shared/NotificationBell.tsx`, `features/finance/SummaryTab.tsx`: solo **F5**.
-- terracore-docs: `business-model-jul-16.md` es protegido (solo lectura). Los `COORDINACION-*` de rondas previas no se tocan.
+- terracore-docs: `business-model-2026-10-03.md` es protegido (solo lectura). Los `COORDINACION-*` de rondas previas no se tocan.
 
 ## Bitácora
 

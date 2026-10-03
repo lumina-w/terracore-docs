@@ -71,7 +71,7 @@ What to know to work in `terracore-back`, `terracore-front` and `terracore-page`
 
 ### Offline sync
 - `POST /sync/`: `rejected[]` carries `record=None` for tools outside the plan; an absolute `quantity` from an old client (its `updated_at` is older than the server's) is not applied and the record comes back in `conflicts`.
-- Discounting stock bumps `updated_at` but not `version`.
+- When `version` goes up, including on `adjust-stock` and `decrease-stock` and on any REST edit: `context-2026-10-03.md`, Arquitectura (#217).
 - Front: rejections are stored in the Dexie table `sync_rejections` (version 2) and only offer "Descartar". Dexie version 3 removed `attempts` and `last_error` from the outbox. A full pull (without `last_sync`) deletes the local rows the server no longer returns; it runs once a day and when the user's own facility permissions change.
 - Crops are offline-first: `crops` is a Dexie table and one of the 10 models of `sync/` (list in `data-model-2026-10-03.md`). The earlier note that `sync/` did not include them was wrong; the local checkout `CLAUDE.md` of terracore-front ("Cultivos is not offline-first") is stale too.
 - Push ordering across models and silent version conflicts: see `open-findings-2026-10-03.md`, "Offline edits are discarded silently". What works without a connection and the sync cadence: `product-2026-10-03.md`, Offline-first.
@@ -102,4 +102,4 @@ What to know to work in `terracore-back`, `terracore-front` and `terracore-page`
 2. Body in English with `## What`, `## Why`, `## Test plan` and `## Not verified`; tick `[x]` only what you ran, with the command and its result.
 3. If you touch dependencies, migrations, models, endpoints, routes, environment variables, commands or CI: update the repo `CLAUDE.md` and `docs/API.md` or `docs/DEPLOYMENT.md`.
 4. Never touch `.env`, secrets or `secrets.*` values; never run `deploy.sh` or destructive `ops/` commands against a database that is not local.
-5. Documents in this repo are written in English, named `<type>-YYYY-MM-DD.md`, and start with a `Last updated` line.
+5. Documents in this repo are written in English, named `<type>-YYYY-MM-DD.md`, and start with a `Last updated` line. The commercial documents (`commercial.md`, `brand.md` and `business-model-YYYY-MM-DD.md`) are in Spanish; `commercial.md` and `brand.md` carry no date in the name.

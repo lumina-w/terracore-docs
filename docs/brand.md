@@ -3,13 +3,13 @@
 > Última actualización: 2026-10-03
 > Documento vivo, sin fecha en el nombre. La fecha de modificación va en esta cabecera.
 > Contrastado con el audit de producto del plan Semilla (2026-10-02), hecho sobre la rama `stg` (back `64c2956`, front `14f4a59`, page `90e810f`). Donde este documento contradecía al audit, manda el audit. La landing se corrige en paralelo en `terracore-page` y no se toca desde aquí.
-> Fuentes: `product-2026-10-03.md` (manda sobre funcionalidades disponibles), `business-model-jul-16.md` (solo oferta comercial), `design-2026-09-23.md`, `context-2026-10-03.md`, `data-model-2026-10-03.md`, `README.md`, y las decisiones editoriales del 2026-09-29.
+> Fuentes: `product-2026-10-03.md` (manda sobre funcionalidades disponibles), `business-model-2026-10-03.md` (oferta comercial y precios), `design-2026-09-23.md`, `context-2026-10-03.md`, `data-model-2026-10-03.md`, `README.md`, y las decisiones editoriales del 2026-09-29.
 > Regla: solo se documenta lo respaldado por el proyecto o por una decisión editorial fechada. Lo que no puede determinarse queda como [PENDIENTE].
 > Este documento cubre lo propio de la marca (audiencias de marca, posicionamiento, voz, pilares de contenido, vocabulario y relación entre marcas). Las reglas editoriales y los claims comerciales están en `commercial.md`; la identidad visual en `design-2026-09-23.md`; las funcionalidades en `product-2026-10-03.md`.
 
 ## Reglas editoriales vigentes
 
-Rigen las de `commercial.md` (Reglas editoriales vigentes, 1 a 7) también para el contenido de marca: `product` manda sobre las funcionalidades, la oferta al cliente es Semilla y Profesional, una funcionalidad no desarrollada no se comunica como disponible, el claim "-42%" no está autorizado en ningún contenido, y la información interna privada (lista en `commercial.md`, "Información interna") no se usa en TerraCore, wavival ni build in public.
+Rigen las de `commercial.md` (Reglas editoriales vigentes, 1 a 7) también para el contenido de marca: `product` manda sobre las funcionalidades, la oferta al cliente es Semilla (disponible) y Profesional (preventa con lista de espera, formulación canónica en `commercial.md`, "Oferta"), una funcionalidad no desarrollada no se comunica como disponible, el claim "-42%" no está autorizado en ningún contenido, y la información interna privada (lista en `commercial.md`, "Información interna") no se usa en TerraCore, wavival ni build in public.
 
 ## Audiencia
 
@@ -46,8 +46,8 @@ Documentado:
 
 - TerraCore: voz comercial propia, orientada al problema del cliente y al producto. No es la voz personal del fundador (decisión 2026-09-29).
 - Voz de TerraCore (decisión 2026-09-29): profesional, experta, clara y cercana.
-- Tratamiento: "usted" en toda la comunicación comercial de TerraCore (decisión 2026-09-29).
-- Afirmaciones de impacto: "honesto, defendible, genera confianza sin fanfarronería" (criterio de `business-model`, decisión del 16 de julio de 2026). Hoy además rige la regla del "-42%" (ver `commercial.md`).
+- Tratamiento: de tú a tú en toda la comunicación comercial de TerraCore, nunca "usted" (decisión de la dueña, 2026-10-03; reemplaza el "usted" del 2026-09-29). Ejemplo: "Registra tus animales", no "Registre sus animales".
+- Afirmaciones de impacto: "honesto, defendible, genera confianza sin fanfarronería" (criterio de la decisión comercial del 16 de julio de 2026). Hoy además rige la regla del "-42%" (ver `commercial.md`).
 - Reglas de copy visible y de URLs de la UI: ver `design-2026-09-23.md` (Reglas de contenido). Idioma de la landing: español (la app, en `product-2026-10-03.md`, Qué es TerraCore; la API, en `context-2026-10-03.md`, Arquitectura).
 
 [PENDIENTE] Descripción de la voz de wavival y su tratamiento al lector.
@@ -66,7 +66,7 @@ TerraCore, en este orden de recorrido:
 3. Demostraciones del producto.
 4. Funcionalidades verificadas (solo las que `product` documenta como disponibles).
 5. Casos de uso.
-6. Contenido comercial hacia trial o demo.
+6. Contenido comercial hacia el trial de Semilla o la lista de espera de Profesional.
 
 Regla: no hay casos de cliente ni testimonios documentados (ver `commercial.md`, Claims no autorizados), por lo que un caso de uso no se presenta como caso de cliente real. Nada de roadmap salvo autorización pública explícita.
 
@@ -86,7 +86,7 @@ Permitidos:
 Restringidos: lo no autorizado está en `commercial.md` (Claims no autorizados y Contradicciones abiertas) y aplica igual a wavival y al build in public. Restricciones propias de marca:
 
 - No usar información interna (CAC, LTV, churn, MRR, metas comerciales, rentabilidad, proyecciones y métricas equivalentes) en wavival ni en build in public.
-- `business-model` es un documento protegido; el sync nunca lo edita (`README`).
+- `business-model-2026-10-03.md` es un documento protegido; el sync nunca lo edita (`README`).
 
 [PENDIENTE] Qué información técnica, de infraestructura y de seguridad se puede publicar en build in public (por ejemplo host del servidor, estado de secrets, hallazgos de seguridad). Los docs del proyecto contienen ese tipo de datos y no están clasificados.
 [PENDIENTE] Lista de temas prohibidos generales (política, competidores nombrados, etc.).
@@ -99,7 +99,7 @@ Términos oficiales, tal como aparecen en la UI y en `product`:
 | Concepto | Término |
 |---|---|
 | Producto | TerraCore |
-| Planes | Semilla y Profesional (qué se comunica de cada uno: `commercial.md`, regla 3); Enterprise no se nombra al cliente |
+| Planes | Semilla (disponible) y Profesional (preventa con lista de espera). Qué se comunica de cada uno: `commercial.md`, "Oferta" |
 | Tipos de operación | Ganadera, Agrícola, Mixta |
 | Rol `admin` | Administrador |
 | Rol `operator` | Operario |
@@ -107,13 +107,13 @@ Términos oficiales, tal como aparecen en la UI y en `product`:
 | Módulos | Los nombres de la UI; la lista por plan está en `product-2026-10-03.md` (Módulos por plan) |
 | Sede | Sede en UI, `Facility` en código |
 | Acceso por sede | "acceso de un usuario a una sede", no "rol distinto por sede" (decisión del 26 de julio de 2026) |
-| Prueba gratuita | Trial de 14 días sin tarjeta |
+| Prueba gratuita | Trial de 14 días sin tarjeta (beneficio temporal; ver `commercial.md`) |
 | Cancelación | 30 días de aviso |
 
 Notas:
 
 - Se usa "Colaborador", no "Readonly" (UI y `product`).
-- Se usa "Finanzas" con sus pestañas; no "Finanzas Básica" ni "Finanzas Avanzada" (`business-model`).
+- Se usa "Finanzas" con sus pestañas; no "Finanzas Básica" ni "Finanzas Avanzada" (nombres que usaba el modelo de negocio de julio de 2026).
 
 [PENDIENTE] Palabras que la marca usa siempre y palabras que evita.
 [PENDIENTE] Términos agrícolas o ganaderos que el público objetivo usa y que la marca debe adoptar.
