@@ -21,14 +21,14 @@ Este repo tiene dos partes:
 - Espejo de solo lectura en Google Drive (`terracore/terracore-docs`), actualizado tras cada merge del sync. Drive nunca se edita a mano.
 - Qué corre solo y qué hace una persona (sync, dev agent, auto-merge, limpieza, promociones): `git-flow-*.md` en `lumina-w/luminaw-docs`, sección "Automatizaciones".
 
-## Hand-written guides
+## Guías escritas a mano
 
-These types are not in the `managed` list of `docs-sync.config.yml`: the sync does not update them, they are maintained through PRs. They are written in English, like every document in this repo, and start with a `Last updated` line. When code or operations change, update them in the same change.
+Estos documentos no están en la lista `managed` de `docs-sync.config.yml`: el sync no los actualiza, se mantienen en PR. Si cambian el código o la operación, actualízalos en el mismo cambio.
 
-- `developer-guide-*.md`: branch flow and promotions, CI pitfalls, how to test, and the domain conventions from rounds 5 and 6.
-- `operations-*.md`: deploy state for stg and production, Celery, logs, backups, what to verify on the VPS, and what to decide before the first customer.
-- `open-findings-*.md`: open technical debt and risks by priority.
-- `COORDINACION-REMEDIACION-*.md`: history of the remediation rounds (closed, not edited).
+- `guia-desarrollo-*.md`: flujo de ramas y promociones, trampas del CI, cómo probar y convenciones de dominio de las rondas 5 y 6.
+- `operaciones-*.md`: estado del deploy a stg y producción, Celery, logs, backups, qué verificar en el VPS y qué decidir antes del primer cliente.
+- `hallazgos-abiertos-*.md`: deuda técnica y riesgos abiertos por prioridad.
+- `COORDINACION-REMEDIACION-*.md`: historial de las rondas de remediación (cerradas, no se editan).
 
 ## Cómo funciona el sync
 
