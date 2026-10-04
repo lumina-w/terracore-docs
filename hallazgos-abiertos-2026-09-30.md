@@ -35,6 +35,7 @@ Rutas relativas a `backend/` en `terracore-back` y a `src/` en `terracore-front`
 ## Prioridad baja
 
 Back:
+
 - `_notificar_stock_critico` (`notifications/`, lo importa `runscheduler`) no filtra `deleted_at__isnull=True`: la alerta diaria incluye insumos borrados.
 - `_enrich_metadata` (`notifications/views.py`) tiene `except Exception: pass` sin `logger.exception`.
 - En `ensure_notification_plan_access` (`notifications/services.py`) el `raise PermissionDenied` es código muerto: `IsProfessionalOrEnterprise().has_permission` ya lanza `ModuleNotAvailableError`.
@@ -48,6 +49,7 @@ Back:
 - Sin verificar: dos borrados simultáneos del mismo registro en PostgreSQL con hilos (depende del `select_for_update` existente).
 
 Front:
+
 - `BillingTrialBanner` (`components/billing/TrialBanner.tsx`) dice "Agrega tu método de pago" aunque el tenant ya tenga tarjeta.
 - El botón "Registrar" de `VacunaForm` no se deshabilita mientras guarda: un doble clic puede crear dos registros con red.
 - `supply_decreased.remaining` de la respuesta del create de vacuna no se escribe en Dexie (stock viejo hasta el siguiente sync, hasta 60 s). `useInsumos().refetch` no hace nada.
@@ -56,10 +58,12 @@ Front:
 - Primer login: el seed y el primer `syncAll` corren en paralelo (dos descargas completas), preexistente.
 
 Landing (`terracore-page`):
+
 - `constants.ts:192` dice "Cundinamarca (papa y hortalizas)": es expansión regional, no lista de cultivos del producto. "hortalizas" en `Impacto.astro` tampoco es una categoría del producto (sería "otro"). Decisión de copy.
 - `.hero__stat-v` conserva `tabular-nums` de cuando había contadores (inofensivo).
 
 Infraestructura y CI:
+
 - `db`, `nginx`, `redis` y `front` sin rotación de logs.
 - Los logs de contenedores no persisten entre deploys.
 - `commitlint` de push falla en el squash de front #200 por `footer-max-line-length`; no es check requerido.
