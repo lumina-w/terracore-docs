@@ -1,7 +1,8 @@
 # TerraCore - Developer Guide
 
-> Last updated: 2026-10-03
-> Replaces `developer-guide-2026-09-30.md`.
+> Last updated: 2026-10-04
+> Replaces `developer-guide-2026-10-03.md`.
+> Manual update of 2026-10-04: the facility, stock overlay, Excel import, administrator and WhatsApp rules below describe `dev` of back and front (not yet in `stg` or `main`).
 > Source: `origin/dev` of terracore-back, terracore-front and terracore-page, and the round 5 and 6 remediation work (2026-09-29 and 2026-09-30), checked against the product audit of the Semilla plan of 2026-10-02, which read the `stg` branch (back `64c2956`, front `14f4a59`, page `90e810f`). Where this guide disagreed with the audit, the audit won.
 > Hand-written: `docs-sync.config.yml` does not list this type under `managed`, so the daily sync does not touch it. If it contradicts the code or a repo `CLAUDE.md`, the code and the `CLAUDE.md` win.
 
@@ -11,8 +12,8 @@ What to know to work in `terracore-back`, `terracore-front` and `terracore-page`
 
 - Working rules of each repo: `CLAUDE.md` at the root of `terracore-back`, `terracore-front` and `terracore-page`. Read it before touching code.
 - API contract and error format: `terracore-back/docs/API.md`.
-- VPS operation, deploy, backups, Celery queues: `terracore-back/docs/DEPLOYMENT.md` and, in this repo, `operations-2026-10-03.md`.
-- Open technical debt and risks: `open-findings-2026-10-03.md`.
+- VPS operation, deploy, backups, Celery queues: `terracore-back/docs/DEPLOYMENT.md` and, in this repo, `operations-2026-10-04.md`.
+- Open technical debt and risks: `open-findings-2026-10-04.md`.
 - History of the remediation rounds: `COORDINACION-REMEDIACION-*.md` (closed, not edited).
 - Manual rollback of `main`: `rollback-main-2026-09-26.md`.
 - Organization-wide docs (`git-flow`, `secrets-organizacion`, `dev-agent`): repo `lumina-w/luminaw-docs`.
@@ -36,7 +37,7 @@ What to know to work in `terracore-back`, `terracore-front` and `terracore-page`
 - **`dev` requires "up to date".** After each merge, updating the branch of the next PR restarts its checks. Do it only when that PR is otherwise green. A red `ci / gate` on a replaced head is a cancelled run, not a failure.
 - **Other sessions move `dev`** (Dependabot, agents, people) while you promote. Before opening the `stg -> main` PR, repeat `git fetch origin dev stg` and `git diff --name-only origin/stg origin/dev` in every repo. If `dev` moved, repeat the promotion cycle.
 - **Push `commitlint`** checks every commit that lands on `dev`. A footer line longer than 100 characters in a squash message fails `footer-max-line-length` (it happened with front #200). It is not a required check, but it leaves the commit red: keep PR and commit body lines at 100 characters or less.
-- **PR title** in Conventional Commits (types and scopes: `context-2026-10-03.md`, CI/CD), in English, with a mandatory scope and no em dash. It is what remains in `dev` after the squash.
+- **PR title** in Conventional Commits (types and scopes: `context-2026-10-04.md`, CI/CD), in English, with a mandatory scope and no em dash. It is what remains in `dev` after the squash.
 
 ## How to test
 
@@ -46,11 +47,11 @@ What to know to work in `terracore-back`, `terracore-front` and `terracore-page`
 - Front: `npm run format:check`, `lint`, `test`, `build` and `type-check`. Guards and sync are tested with the real router (`<App />`) and a fake Dexie; see `src/test/routeGuardsSession.test.tsx` and `src/test/saludOffline.test.tsx` as models.
 - Page: `pnpm run format:check`, `lint`, `typecheck`, `test` and `build`; `test:e2e` if you touch markup, navigation or the lead form. In the Claude sandbox `pnpm run test:e2e` does not launch the browser (the installed Chromium is not the build Playwright expects): use a temporary config that points to the installed Chromium.
 - Testing against stg (from the 2026-10-02 audit; details in annexes 01 and 08):
-  - stg database is empty and there are no demo users: `seed_demo_users` requires `DEBUG=True` and stg runs `DEBUG=False`. Create everything by signing up in the UI; to confirm without email read the code from the database or activate the user from a shell. `createsuperuser` is needed for `/lw-console/` (reachable only through an SSH tunnel, see `operations-2026-10-03.md`; set `CSRF_EXTRA_TRUSTED_ORIGINS` for the tunnel origin).
-  - Rate limits get in the way (behavior in `product-2026-10-03.md`, Cuenta, sesión y acceso, and causes in `open-findings-2026-10-03.md`): nginx lets 1 login through every 12 seconds per IP, and password recovery is 5 per hour (forgot and reset share the counter).
-  - `FRONTEND_URL` must be `https://stg.terracoreapp.co` with no trailing slash and `VITE_API_URL` of the bundle `https://stg.terracoreapp.co/api/v1`; `EMAIL_HOST` must be `smtp-relay.brevo.com` (`open-findings-2026-10-03.md`, "Email documentation drift").
+  - stg database is empty and there are no demo users: `seed_demo_users` requires `DEBUG=True` and stg runs `DEBUG=False`. Create everything by signing up in the UI; to confirm without email read the code from the database or activate the user from a shell. `createsuperuser` is needed for `/lw-console/` (reachable only through an SSH tunnel, see `operations-2026-10-04.md`; set `CSRF_EXTRA_TRUSTED_ORIGINS` for the tunnel origin).
+  - Rate limits get in the way (behavior in `product-2026-10-04.md`, Cuenta, sesión y acceso, and causes in `open-findings-2026-10-04.md`): nginx lets 1 login through every 12 seconds per IP, and password recovery is 5 per hour (forgot and reset share the counter).
+  - `FRONTEND_URL` must be `https://stg.terracoreapp.co` with no trailing slash and `VITE_API_URL` of the bundle `https://stg.terracoreapp.co/api/v1`; `EMAIL_HOST` must be `smtp-relay.brevo.com` (`open-findings-2026-10-04.md`, "Email documentation drift").
   - To test Professional flows edit `Tenant.plan` in `/lw-console/` or from a shell; for license codes use the "Generar 5 códigos Semilla" action of LicenseCode. To see the effect of time (end of trial, charges, cancellations, notices) run the Celery tasks from a shell and move the `Tenant` dates; for trial notices also change `User.trial_end_date` and `User.trial_status`.
-  - Check the front is the new one before testing (3-step signup asking CC/CE and a phone with country selector): see `operations-2026-10-03.md` for the failed front deploy to stg.
+  - Check the front is the new one before testing (3-step signup asking CC/CE and a phone with country selector): see `operations-2026-10-04.md` for the failed front deploy to stg.
 - Practice from rounds 5 and 6: a fix PR must bring tests that **fail without the change**. Each PR states how many fail against `dev` and how many are only regression guards.
 
 ## Domain conventions that came out of the rounds
@@ -58,43 +59,50 @@ What to know to work in `terracore-back`, `terracore-front` and `terracore-page`
 ### Facilities
 - New listing over a model with `facility`: pass it through `facilities.services.scope_to_permitted_facilities(qs, user)` in addition to the tenant filter (security rule 11 of the back `CLAUDE.md`).
 - Writable FK to a facility: use `PermittedFacilityField` (`core/fields.py`), not `PrimaryKeyRelatedField`. It rejects facilities the user cannot use (`facility_not_permitted`) and soft-deleted ones (`facility_deleted`); keeping the facility the record already had is accepted.
-- A "restricted user" is anyone with at least one `UserFacilityPermission` row. An admin without rows writes to every facility. Creating without a facility is allowed. Caveats: removing a user's last row (`open-findings-2026-10-03.md`) and how the plan cap counts facilities (`product-2026-10-03.md`, Notas de Sedes).
+- A "restricted user" is anyone with at least one `UserFacilityPermission` row. An admin without rows writes to every facility. Creating without a facility is **not** allowed in `dev`: `facility` is mandatory on create for animals, crops, batches, supplies, tools, purchases and losses through REST, import and `/sync/` (400 `facility_required`); older records without one stay readable and editable, and vaccines and suppliers are out. A new operational model with `facility` uses `PermittedFacilityField` and inherits the rule; a new creation hook in the front must call `useWriteFacility().resolve`. Details in `context-2026-10-04.md`, Arquitectura. Caveats: removing a user's last row (`open-findings-2026-10-04.md`) and how the plan cap counts facilities (`product-2026-10-04.md`, Notas de Sedes).
 - Purchases and losses (finance) already go through `PermittedFacilityField`.
-- Known gap: see `open-findings-2026-10-03.md`, `supply_used` in health.
+- Known gap: see `open-findings-2026-10-04.md`, `supply_used` in health.
 
 ### Stock and inventory
+- Front, offline: shown supply stock is `row.quantity` plus the `local_effects` overlay. A new write that creates or deletes a record with a server-side stock effect must call `setEffect`, and displaying supplies goes through `readLiveSupplies`/`withProvisionalStock`, never `db.supplies` directly (`context-2026-10-04.md`, Arquitectura). Do not adjust the stock by hand next to it, or it is discounted twice. Known gap: `open-findings-2026-10-04.md`, "Batch stock is not reverted on the server".
 - "Low stock" has a single criterion: strict `<` (`Supply.low_stock_q()`, `is_low_stock`). A supply exactly at its minimum counts as "ok".
-- Deleting a vaccine, through REST or through a `/sync/` push, returns the stock of the `supply_used` supply. The per-dose discount for the Vacuna category: see `open-findings-2026-10-03.md`.
+- Deleting a vaccine, through REST or through a `/sync/` push, returns the stock of the `supply_used` supply. The per-dose discount for the Vacuna category: see `open-findings-2026-10-04.md`.
 - Bulk delete of supplies, batches and animals: Admin only, with one `log_action` per record.
 - Imports do not return `str(e)`: use the `IMPORT_ROW_ERROR` constant (`inventory/services.py`) and `logger.exception`.
 - `PATCH /inventory/movements/{id}/` validates `reason` and `nota` together (`validate_movement_update`).
 
 ### Offline sync
 - `POST /sync/`: `rejected[]` carries `record=None` for tools outside the plan; an absolute `quantity` from an old client (its `updated_at` is older than the server's) is not applied and the record comes back in `conflicts`.
-- When `version` goes up, including on `adjust-stock` and `decrease-stock` and on any REST edit: `context-2026-10-03.md`, Arquitectura (#217).
+- When `version` goes up, including on `adjust-stock` and `decrease-stock` and on any REST edit: `context-2026-10-04.md`, Arquitectura (#217).
 - Front: rejections are stored in the Dexie table `sync_rejections` (version 2) and only offer "Descartar". Dexie version 3 removed `attempts` and `last_error` from the outbox. A full pull (without `last_sync`) deletes the local rows the server no longer returns; it runs once a day and when the user's own facility permissions change.
-- Crops are offline-first: `crops` is a Dexie table and one of the 10 models of `sync/` (list in `data-model-2026-10-03.md`). The earlier note that `sync/` did not include them was wrong; the local checkout `CLAUDE.md` of terracore-front ("Cultivos is not offline-first") is stale too.
-- Push ordering across models and silent version conflicts: see `open-findings-2026-10-03.md`, "Offline edits are discarded silently". What works without a connection and the sync cadence: `product-2026-10-03.md`, Offline-first.
+- Crops are offline-first: `crops` is a Dexie table and one of the 10 models of `sync/` (list in `data-model-2026-10-04.md`). The earlier note that `sync/` did not include them was wrong; the local checkout `CLAUDE.md` of terracore-front ("Cultivos is not offline-first") is stale too.
+- Push ordering across models and silent version conflicts: see `open-findings-2026-10-04.md`, "Offline edits are discarded silently". What works without a connection and the sync cadence: `product-2026-10-04.md`, Offline-first.
+
+### Users, imports and notifications
+- Administrators: the server refuses that an admin changes the role or state of, or deletes, another admin (`accounts/services.py`). Do not rely on the front hiding the actions.
+- Imports: every import modal calls `readImportFile()` (`lib/importFile.ts`), which returns CSV text from a CSV or from the first sheet of an `.xlsx`; do not use `FileReader` in a modal. Use `read-excel-file`, never `xlsx`/SheetJS from npm. A new import endpoint in the back calls `core.spreadsheet.import_records(request, serializer)` instead of reading `request.data` by hand, and its rows are stamped with a facility (`facilities.services.apply_import_facility`). Rules and limits: `product-2026-10-04.md`, Importación y exportación.
+- Notifications: a new alert goes through `notify_admins` or calls `dispatch_whatsapp` so it can also leave by WhatsApp when the user opted in (`context-2026-10-04.md`, Arquitectura). Device (push) notifications do not exist yet.
+- Export: pages render "Exportar CSV" only when `csvExport` of `useModuleAccess` is true (Semilla does not export); `useRole().canExport` is the role only.
 
 ### Trial, billing and licenses
-- `Tenant.trial_ends_at` is set at signup (rules in `product-2026-10-03.md`, Trial). Gating reads `Tenant.plan`; there is no `trial` plan.
-- Day 14 without a card: the tenant stays `active=True`, `billing_status="trial"`, read-only through `TrialExpiredMiddleware`. `check_expired_trials` only processes tenants with a card (schedule in `context-2026-10-03.md`, Tareas programadas).
-- With an active license (`has_active_license`), deleting the card does not change the state and a late Wompi payment does not touch the tenant; the double-payment flag is in `context-2026-10-03.md`, Arquitectura.
+- `Tenant.trial_ends_at` is set at signup (rules in `product-2026-10-04.md`, Trial). Gating reads `Tenant.plan`; there is no `trial` plan.
+- Day 14 without a card: the tenant stays `active=True`, `billing_status="trial"`, read-only through `TrialExpiredMiddleware`. `check_expired_trials` only processes tenants with a card (schedule in `context-2026-10-04.md`, Tareas programadas).
+- With an active license (`has_active_license`), deleting the card does not change the state and a late Wompi payment does not touch the tenant; the double-payment flag is in `context-2026-10-04.md`, Arquitectura.
 - Use `timezone.localdate()`, not `date.today()`.
-- Front: the read-only and "card missing" rules live in `src/lib/trial.ts` (`isTrialReadOnly`, `trialNeedsCard`); an admin with an expired trial and no card sees `TrialBanner`. The full-screen states and their defects are in `product-2026-10-03.md`, Estados de la cuenta, and `open-findings-2026-10-03.md`.
-- Sessions and roles: token lifetimes (`config/settings/base.py:163-173`) and role evaluation are in `product-2026-10-03.md`, Cuenta y Roles; the JWT claims are in `context-2026-10-03.md`.
-- Email: what the back sends is in `product-2026-10-03.md`, Correos. Do not register test accounts with uppercase letters (`open-findings-2026-10-03.md`, "Email case is half-normalized").
+- Front: the read-only and "card missing" rules live in `src/lib/trial.ts` (`isTrialReadOnly`, `trialNeedsCard`); an admin with an expired trial and no card sees `TrialBanner`. The full-screen states and their defects are in `product-2026-10-04.md`, Estados de la cuenta, and `open-findings-2026-10-04.md`.
+- Sessions and roles: token lifetimes (`config/settings/base.py:163-173`) and role evaluation are in `product-2026-10-04.md`, Cuenta y Roles; the JWT claims are in `context-2026-10-04.md`.
+- Email: what the back sends is in `product-2026-10-04.md`, Correos. Do not register test accounts with uppercase letters (`open-findings-2026-10-04.md`, "Email case is half-normalized").
 
 ### Front guards and copy
 - `ProtectedRoute` is its own file (`components/layout/ProtectedRoute.tsx`) and wraps `PlanRoute` and `OperationRoute`. `/usuarios` uses `AdminRoute`.
 - `/sedes`, `/suscripcion` and `/finanzas` deliberately have no admin guard: the back allows reads for every role and those screens already render read-only for non-admins.
 - The detail of a tool notification answers 403 on the Semilla plan; the front tells it apart by the 403 status (`module_not_available` does not travel in the body).
-- All UI copy uses tuteo (tú), never voseo. The em-dash rule for the landing is in `design-2026-09-23.md`.
+- All UI copy uses tuteo (tú), never voseo. The em-dash rule for the landing is in `design-2026-10-04.md`.
 
 ### Celery
-- A single queue, `celery` (`CELERY_TASK_DEFAULT_QUEUE`; workers and transition in `operations-2026-10-03.md`, Celery). If you add another, add it to `-Q` in the three compose files in the same change; `tests/test_celery_queues.py` fails if something goes to a queue no worker consumes.
+- A single queue, `celery` (`CELERY_TASK_DEFAULT_QUEUE`; workers and transition in `operations-2026-10-04.md`, Celery). If you add another, add it to `-Q` in the three compose files in the same change; `tests/test_celery_queues.py` fails if something goes to a queue no worker consumes.
 - With `DatabaseScheduler` only `expire_seconds` works in beat entries; `expires` in the options is silently dropped.
-- Operational details: `operations-2026-10-03.md`.
+- Operational details: `operations-2026-10-04.md`.
 
 ## Before opening a PR
 

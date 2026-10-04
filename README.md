@@ -7,10 +7,11 @@ Este repo tiene dos partes:
 - `docs/`: la documentación interna en markdown (todos los `.md`, salvo este `README.md` y `CLAUDE.md`).
 - La raíz: el sitio https://docs.terracoreapp.co, la guía para clientes del plan Semilla (Astro, `src/content/guide/`). Cómo trabajarlo: `CLAUDE.md`; cómo escribir las páginas: `docs/site-authoring.md`.
 
-> Última actualización: 2026-10-03
+> Última actualización: 2026-10-04
 
 - Un archivo vigente por tipo en `docs/`, nombrado `<tipo>-YYYY-MM-DD.md` (fecha de la última actualización real). Cada hecho vive en un solo documento; los demás lo enlazan.
 - Alineación manual del 2026-10-03: los documentos vigentes se contrastaron con el audit de producto del plan Semilla (2026-10-02), hecho sobre la rama `stg` (back `64c2956`, front `14f4a59`, page `90e810f`). Donde un documento contradecía al audit, manda el audit. El sync diario sigue leyendo la rama `dev`; su estado (`.docs-sync/state.json`) no se modificó.
+- Actualización manual del 2026-10-04: se pusieron al día los documentos con lo integrado en `dev` de back y front el 2026-10-03 y 2026-10-04 (administrador sin poder modificar a otro, sede obligatoria, importación Excel, Hortalizas, Semilla sin exportar, stock provisional de lotes sin conexión, WhatsApp), marcado como "en `dev`, pendiente de promoción". Los documentos tocados se renombraron a `<tipo>-2026-10-04.md`. `terracore-docs` solo tiene la rama `main`: sus cambios entran por PR contra `main`.
 - `docs/brand.md` y `docs/commercial.md` son documentos vivos, sin fecha en el nombre (la fecha va en su cabecera). No están en la lista `managed` de `docs-sync.config.yml`: el sync no los edita.
 - El workflow compartido `docs-sync.yml` (`lumina-w/agents`) busca y valida los md fechados en la raíz del repo. Mientras no soporte una carpeta de docs, el sync diario no encontrará los archivos de `docs/`.
 - Se actualiza cada día a las 06:00 (America/Bogota) con `.github/workflows/docs-daily-sync.yml`, que llama al workflow reutilizable `lumina-w/agents/.github/workflows/docs-sync.yml@v4`.
