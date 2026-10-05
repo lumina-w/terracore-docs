@@ -1,8 +1,28 @@
 # TerraCore - Changelog
 
-> Última actualización: 2026-09-29
+> Última actualización: 2026-10-04
+> Reemplaza a `changelog-2026-09-29.md`.
 > Fuente: `git log origin/dev` de cada repo. El job diario agrega arriba una entrada por día con cambios.
-> Esta primera versión cubre desde 2026-08-04 (último doc previo) hasta hoy. Fecha = fecha del commit en `dev`.
+> Esta primera versión cubre desde 2026-08-04 (último doc previo) hasta 2026-09-29; la entrada del 2026-10-04 se agregó a mano. Fecha = fecha del commit en `dev`.
+
+## 2026-10-04
+
+Entrada manual. Integrado en `dev` entre el 2026-10-03 y el 2026-10-04 y todavía no promovido a `stg` ni a `main`. Los números de PR y los asuntos exactos de los commits no estaban disponibles al escribirla (columna PR con `-`): la columna Cambio resume lo implementado, no copia el asunto del commit. El job diario puede reemplazarla con el `git log` real.
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-back | - | admin accounts: refuse changing the role, the state or deleting another admin (`accounts/services.py`) |
+| terracore-front | - | admin accounts: hide the role, state and delete actions on another admin |
+| terracore-back | - | facility required on create for animals, crops, batches, supplies, tools, purchases and losses (REST, import and `/sync/`, 400 `facility_required`); imports accept `facility` at body root |
+| terracore-front | - | facility required on create (`useWriteFacility`, `FacilityRequiredModal`) and first-login `OnboardingGuide` for admins on the Panel |
+| terracore-front | - | import Excel `.xlsx` beside CSV in every import (`readImportFile`, `read-excel-file`) |
+| terracore-back | - | import Excel `.xlsx` in multipart `file` (`core/spreadsheet.py`, `openpyxl`) |
+| terracore-back | - | add the Hortalizas crop type (prefix `HOR`, migration) |
+| terracore-front | - | add the Hortalizas crop type |
+| terracore-front | - | hide the CSV export button on the Semilla plan in every module |
+| terracore-front | - | offline production batch: discount supplies on the device with a local provisional overlay (`local_effects`), replacing the manual-adjust notice |
+| terracore-back | - | WhatsApp notifications through the Meta Cloud API: opt-in preferences (`GET`/`PATCH /api/v1/notifications/preferences/`), Celery task with retries, fails closed |
+| terracore-front | - | WhatsApp notification preferences page (`/actividad/preferencias`) |
 
 ## 2026-09-29
 
@@ -182,4 +202,4 @@
 Entre 2026-08-05 y 2026-09-13 no hubo cambios funcionales en `dev` más allá de bumps de Dependabot. Bumps de Dependabot no listados individualmente.
 
 ---
-*Sincronizado: 2026-09-23 | Commits revisados: back `fd5a8a5`, front `2fd0aad`, page `abbfd15`*
+*Sincronizado: 2026-10-04 (actualización manual con lo integrado en `dev` el 2026-10-03 y 2026-10-04, sin nuevo snapshot de commits) | Commits revisados: back `fd5a8a5`, front `2fd0aad`, page `abbfd15`*

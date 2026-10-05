@@ -1,7 +1,8 @@
 # TerraCore - Operations
 
-> Last updated: 2026-10-03
-> Replaces `operations-2026-09-30.md`.
+> Last updated: 2026-10-04
+> Replaces `operations-2026-10-03.md`.
+> Manual update of 2026-10-04: added "WhatsApp (Meta Cloud API)" (in `dev`, not yet in `stg` or `main`). The state of the VPS, deploys and backups below was not re-verified and is the one of 2026-10-03.
 > Product audit of 2026-10-02 (read-only, `stg` branch: back `64c2956`, front `14f4a59`, page `90e810f`) contrasted with this document; where they disagreed the audit won and the change is noted below. Nothing in the audit was run against the real stg.
 > Source: `terracore-back/docs/DEPLOYMENT.md` on `origin/dev`, the GitHub Actions results of 2026-09-29 to 2026-10-01, the round 5 and 6 notes, and the read-only reports of the VPS session of 2026-09-30 and 2026-10-01.
 > Hand-written: the daily sync does not touch this type. Only the section "Verified on the VPS" was checked against the machine, and only for stg and the runner; production was not.
@@ -10,7 +11,7 @@ Operational summary for whoever deploys or maintains TerraCore. The full referen
 
 ## Declared state at 2026-09-30
 
-- Production: the app answers at `https://app.terracoreapp.co` (domains and what the apex and `www` are: `context-2026-10-03.md`, Ambientes), Hostinger KVM VPS (IP `77.37.49.224`), Docker Compose (`db`, `web`, `nginx`, `scheduler`, `redis`, `celery`, `celery-beat`, `front`).
+- Production: the app answers at `https://app.terracoreapp.co` (domains and what the apex and `www` are: `context-2026-10-04.md`, Ambientes), Hostinger KVM VPS (IP `77.37.49.224`), Docker Compose (`db`, `web`, `nginx`, `scheduler`, `redis`, `celery`, `celery-beat`, `front`).
 - According to the founder there are **no real users in production** and the plan is to start from scratch. That lowers the risk of several items below (stale Celery queue, tenants damaged by earlier behavior, expired-trial notices to old users), but it does not remove the need to test the whole deploy, rollback and restore path before the first customer.
 - Decided by the founder on 2026-10-01: production starts with an empty database. The move does not copy the data. The old volumes `backend_postgres_data` and `backend_media_data` (the only copy of the one tenant and one user of 2026-09-30) are removed too, also decided on 2026-10-01: at the end of the window, after the checks pass and with a separate written confirmation; until then they are the rollback. The procedure is the variant "Starting empty" in `terracore-back/docs/DEPLOYMENT.md`.
 - The VPS is shared with other projects of the organization. Any TerraCore deploy change must stay within its own containers, volumes, networks, ports, nginx sites, certificates and cron entries. Do not touch the global Docker daemon configuration, the firewall or another project's resources.
@@ -77,19 +78,34 @@ Production is being prepared, not opened. The checklist, with who decides each i
 - **Stg from outside (reported 2026-10-01, by the founder).** The Cloudflare side was set up by hand: the DNS record of `stg.terracoreapp.co` is proxied, the zone SSL mode is Full (no Configuration Rule was needed) and there is one Origin Rule, `stg a puerto 2053`, with the filter `(http.host eq "stg.terracoreapp.co")` and the action Rewrite port to 2053, leaving the Host header and SNI alone. The first version of the rule had the expression pasted as text into the `URI Full wildcard` field; it was corrected and did no harm. `https://stg.terracoreapp.co/api/v1/health/` answers 200 and the front bundle differs from the production one (`assets/index-DOpEY_pU.js` against `assets/index-CLTO_Vhv.js` at that moment), so the hostname now reaches the stg nginx and not the production one. No change was made to the Hostinger firewall, to DNS or to `app.terracoreapp.co`. This was not observed from the Claude environment, whose outbound proxy rejects the `CONNECT` to `stg.terracoreapp.co`.
 - **Front deploy to stg failed on 2026-10-01 (reported by the audit).** "Deploy on Front Image Update" (run 36933854479, 22:14 UTC, runner `terracore-vps`) ended with `error from registry: denied` pulling `ghcr.io/lumina-w/terracore-front@sha256:d147f3bf...`. The new back (migrations `accounts` 0021 and 0022, `billing` 0003, `notifications` 0006) did reach stg and health was OK. Unless it was resolved later, stg serves the new back with the previous front. [NOT VERIFIED] whether it was fixed; this differs from the "Staging deploy (fixed 2026-09-30)" entry above, which covers the earlier failures only.
 
+## WhatsApp (Meta Cloud API)
+
+In `dev` of the back and front since 2026-10-04, not yet in `stg` or `main`. Product behavior: `product-2026-10-04.md`, "Notificaciones por WhatsApp"; code: `context-2026-10-04.md`, Arquitectura. The client lives in `terracore-back/backend/notifications/whatsapp.py` and everything is configured by `WHATSAPP_*` environment variables (names and meaning in `terracore-back/docs/DEPLOYMENT.md`, "WhatsApp notifications"). It fails closed: with the variables missing or the user not opted in, nothing is sent and nothing errors.
+
+It sends nothing until the owner completes this, in order of dependency:
+
+1. Meta Business account with a verified WhatsApp number.
+2. A permanent access token (system user), never a temporary one.
+3. The message template `terracore_alerta`, approved by Meta.
+4. The `WHATSAPP_*` variables set on the VPS (staging and production `.env`; never in the repo or in the logs) and the stack redeployed so `web`, `celery` and `celery-beat` read them.
+5. A payment method registered in Meta Business.
+6. The Habeas Data text updated on the landing to cover WhatsApp notifications (legal text, owner decision).
+
+Watch after enabling: the Celery `celery` queue runs `notifications.tasks.send_whatsapp_notification` (retries with backoff only on transient failures); there is no Meta delivery-status webhook yet, so delivery cannot be confirmed from the system (`open-findings-2026-10-04.md`).
+
 ## Celery
 
 - A single queue, `celery` (`CELERY_TASK_DEFAULT_QUEUE`). Before, the worker consumed `-Q default` and nothing published there, so monthly charges, trial expiry and scheduled cancellations were enqueued and never ran.
 - Workers: local `-Q celery`; prod and stg `-Q celery,default` during the transition. Remove `default` only when `LLEN default` is 0 and no `PeriodicTask` row names `default`.
 - Beat entries carry `expire_seconds` of 43200 (12 h): at most one live copy of each daily task. It only covers what beat publishes after the restart with that change; anything accumulated before does not expire.
-- With real users, flushing the `celery` list once before starting the new worker is the founder's decision, because extra copies of `charge_single_tenant` charge the card again (see `open-findings-2026-10-03.md`, "Duplicate charges"). With no users or cards today it does not apply, but it does from the first customer. The 60 stale messages of production are in "Production inventory"; the move drops them with Redis.
+- With real users, flushing the `celery` list once before starting the new worker is the founder's decision, because extra copies of `charge_single_tenant` charge the card again (see `open-findings-2026-10-04.md`, "Duplicate charges"). With no users or cards today it does not apply, but it does from the first customer. The 60 stale messages of production are in "Production inventory"; the move drops them with Redis.
 - Read-only queries to inspect a running stack: the "Celery queues" section of `DEPLOYMENT.md`.
 
 ## Logs
 
 - Web, scheduler, celery and celery-beat rotate with `json-file` (10 MB by 5 files) in prod and stg. `db`, `nginx`, `redis` and `front` do not rotate; the nginx access log is the one that grows most.
 - Container logs are lost when containers are recreated on each deploy. The options to persist them are documented in `DEPLOYMENT.md` and none is implemented.
-- Format: stdout with date, level and logger; `django.request` at ERROR level. The double-payment tag is in `context-2026-10-03.md`, Arquitectura.
+- Format: stdout with date, level and logger; `django.request` at ERROR level. The double-payment tag is in `context-2026-10-04.md`, Arquitectura.
 - There is no error-tracking or external uptime service among the back dependencies (no Sentry in `requirements`) or documented in `DEPLOYMENT.md`.
 
 ## Backups
@@ -116,12 +132,12 @@ Items 1 to 4 were done for stg and the runner. For production the inventory of 2
 
 - A full test on production or stg: signup, email confirmation, trial start, offline sync, plan change and a low-value payment with real Wompi.
 - Production Wompi credentials and the webhook: the front keeps only `pub_test_*` locally; production keys never go in the repo and reach the front build as environment secrets of the CD.
-- Transactional email: both stacks and the landing send through Brevo's SMTP relay (see "Production inventory"). Configure SPF, DKIM and DMARC for the domain (without them the emails may land in spam) and decide whether staging and production keep sharing one Brevo account. What the back sends is in `product-2026-10-03.md`, Correos; the stale `docs/PRODUCTION_READINESS.md` is in `open-findings-2026-10-03.md`.
+- Transactional email: both stacks and the landing send through Brevo's SMTP relay (see "Production inventory"). Configure SPF, DKIM and DMARC for the domain (without them the emails may land in spam) and decide whether staging and production keep sharing one Brevo account. What the back sends is in `product-2026-10-04.md`, Correos; the stale `docs/PRODUCTION_READINESS.md` is in `open-findings-2026-10-04.md`.
 - Offsite backups and a proven restore (state in "Backups"; the landing promise "copia de seguridad automática cada noche" has no verified backing).
-- The nginx CSP and the Wompi card tokenization (`open-findings-2026-10-03.md`, High priority): confirm in a browser that saving a card works in stg and, before the first charge, in production.
-- Wompi in production: credentials still pending from the founder; check with the sandbox the open questions of the charge payload (`open-findings-2026-10-03.md`, "Wompi charge payload and webhook") and that Cloudflare lets the Wompi webhook POST through [NOT VERIFIED].
+- The nginx CSP and the Wompi card tokenization (`open-findings-2026-10-04.md`, High priority): confirm in a browser that saving a card works in stg and, before the first charge, in production.
+- Wompi in production: credentials still pending from the founder; check with the sandbox the open questions of the charge payload (`open-findings-2026-10-04.md`, "Wompi charge payload and webhook") and that Cloudflare lets the Wompi webhook POST through [NOT VERIFIED].
 - Cloudflare and nginx: which IP nginx and DRF see behind Cloudflare (login quota shared between people), how many gunicorn processes run in stg (DRF counters live per process) and whether port 2053 answers directly by IP outside Cloudflare [NOT VERIFIED].
-- Google sign-in: the origin `https://stg.terracoreapp.co` must be authorized in the OAuth client, and in "Testing" mode only listed test users get in [NOT VERIFIED] (the sensitive scope is in `open-findings-2026-10-03.md`).
+- Google sign-in: the origin `https://stg.terracoreapp.co` must be authorized in the OAuth client, and in "Testing" mode only listed test users get in [NOT VERIFIED] (the sensitive scope is in `open-findings-2026-10-04.md`).
 - Production host: the production app is `app.terracoreapp.co`. Confirm that the production `VITE_API_URL` and the Wompi webhook URL point to that host: an earlier note said `VITE_API_URL` pointed to the apex with unconfirmed routing [NOT VERIFIED].
 - Monitoring and alerts: none today (see "Logs").
 - Access to `/lw-console/` and `/console/`: only through an SSH tunnel; the first superuser must be created if the database is recreated.

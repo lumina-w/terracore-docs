@@ -1,5 +1,8 @@
 # Guía de redacción de la guía para clientes (plan Semilla)
 
+> Última actualización: 2026-10-04
+> Varias reglas de abajo (sede obligatoria, Producción sin conexión, Excel) describen comportamiento ya integrado en `dev` y pendiente de promoción a `stg` y `main` (`product-2026-10-04.md`). La guía se publica para clientes en producción: publica cada una cuando la función llegue a producción.
+
 Reglas para escribir y mantener las páginas de `src/content/guide/` del sitio docs.terracoreapp.co.
 
 Cada página es un archivo `src/content/guide/<grupo>/<slug>.mdx` con frontmatter (`title`, `summary`, `icon`).
@@ -30,7 +33,7 @@ tocar también `GROUPS` en `src/utils/constants.ts` (la navegación y el orden d
   - Salud Animal SÍ genera recordatorios automáticos: cuando el usuario registra la fecha de la próxima dosis, la
     vacuna aparece en Alertas y en el calendario (alertas de vencidas y próximas a 30 días). La app NO programa el
     refuerzo por ti ni cambia el estado de salud del animal.
-  - Importar: hoy solo CSV (se está trabajando Excel; no prometas Excel).
+  - Importar: en producción hoy solo CSV. La importación de Excel (`.xlsx`) ya está hecha en `dev` y pendiente de promoción: no prometas Excel hasta que esté en producción; entonces se documenta en las páginas de importación (solo `.xlsx`, hasta 5 MB y 5.000 filas, las fórmulas no se calculan).
   - Implementación en 24 horas es una promesa comercial vigente de Semilla; no la contradigas.
   - Todo funciona sin conexión en los módulos de Semilla (Animales, Cultivos, Insumos, Producción, Salud Animal,
     Sedes, Panel Central y Finanzas). Registrarse, ingresar, ingresar con Google, cambiar contraseña, recuperar contraseña
