@@ -47,6 +47,7 @@ Lo que hay que saber para trabajar en `terracore-back`, `terracore-front` y `ter
 ## Convenciones de dominio que salieron de las rondas
 
 ### Sedes (facilities)
+
 - Listado nuevo sobre un modelo con `facility`: pásalo por `facilities.services.scope_to_permitted_facilities(qs, user)` además del filtro de tenant (regla 11 de seguridad del `CLAUDE.md` del back).
 - FK escribible hacia una sede: usa `PermittedFacilityField` (`core/fields.py`), no `PrimaryKeyRelatedField`. Rechaza sedes no permitidas (`facility_not_permitted`) y con borrado suave (`facility_deleted`); conservar la sede que el registro ya tenía se acepta.
 - "Usuario acotado" es cualquiera con al menos una fila `UserFacilityPermission`. Un admin sin filas escribe en todas las sedes. Crear sin sede está permitido.
@@ -54,6 +55,7 @@ Lo que hay que saber para trabajar en `terracore-back`, `terracore-front` y `ter
 - Pendiente conocido: ver `hallazgos-abiertos-2026-09-30.md`, `supply_used` en health.
 
 ### Stock e inventario
+
 - "Stock bajo" tiene un solo criterio: `<` estricto (`Supply.low_stock_q()`, `is_low_stock`). Un insumo justo en el mínimo cuenta como "ok".
 - Borrar una vacuna, por REST o por push de `/sync/`, devuelve el stock del insumo de `supply_used`. El descuento por dosis de la categoría Vacuna lo hace el front (`useInsumos().adjust`) y el back no lo devuelve al borrar.
 - Bulk-delete de insumos, lotes y animales: solo Admin, con un `log_action` por registro.
@@ -61,12 +63,14 @@ Lo que hay que saber para trabajar en `terracore-back`, `terracore-front` y `ter
 - `PATCH /inventory/movements/{id}/` valida `reason` y `nota` juntos (`validate_movement_update`).
 
 ### Sync offline
+
 - `POST /sync/`: `rejected[]` trae `record=None` para herramientas fuera del plan; un `quantity` absoluto de un cliente viejo (su `updated_at` es anterior al del servidor) no se aplica y el registro vuelve en `conflicts`.
 - El descuento de stock sube `updated_at` pero no `version`.
 - Front: los rechazos se guardan en la tabla Dexie `sync_rejections` (versión 2) y solo ofrecen "Descartar". Dexie versión 3 quitó `attempts` y `last_error` del outbox. Un pull completo (sin `last_sync`) borra las filas locales que el servidor ya no devuelve; corre una vez al día y al cambiar los permisos de sede del propio usuario.
 - Cultivos no es offline-first (`sync/` no lo incluye).
 
 ### Trial, billing y licencias
+
 - `Tenant.trial_ends_at` = fecha de alta + 14 días, tanto en registro sin licencia como en Google. El plan gatea por `Tenant.plan`; no existe un plan `trial`.
 - Día 14 sin tarjeta: el tenant queda `active=True`, `billing_status="trial"`, en solo lectura por `TrialExpiredMiddleware`. `check_expired_trials` solo procesa tenants con tarjeta.
 - `check_trial_notifications` corre a las 04:00 America/Bogota desde `CELERY_BEAT_SCHEDULE`.
@@ -75,12 +79,14 @@ Lo que hay que saber para trabajar en `terracore-back`, `terracore-front` y `ter
 - Front: las reglas de solo lectura y de "falta tarjeta" viven en `src/lib/trial.ts` (`isTrialReadOnly`, `trialNeedsCard`); el admin con prueba vencida ve `TrialBanner`, no un overlay.
 
 ### Guards y textos del front
+
 - `ProtectedRoute` es un archivo propio (`components/layout/ProtectedRoute.tsx`) y envuelve a `PlanRoute` y `OperationRoute`. `/usuarios` usa `AdminRoute`.
 - `/sedes`, `/suscripcion` y `/finanzas` no llevan guard de admin a propósito: el back permite lectura a todos los roles y las pantallas ya se ven en solo lectura para quien no es admin.
 - El detalle de una notificación de herramienta responde 403 en plan Semilla; el front lo distingue por el estado 403 (`module_not_available` no viaja en el cuerpo).
 - Toda la copia de la UI va en tuteo (tú), nunca voseo. En la landing no se usa em dash en texto de interfaz.
 
 ### Celery
+
 - Una sola cola, `celery` (`CELERY_TASK_DEFAULT_QUEUE`). Si agregas otra, súmala al `-Q` de los tres compose en el mismo cambio; `tests/test_celery_queues.py` falla si algo va a una cola que ningún worker consume.
 - Con `DatabaseScheduler` solo vale `expire_seconds` en las opciones de las entradas de beat (43200 = 12 h); `expires` se descarta en silencio.
 - Detalles operativos: `operaciones-2026-09-30.md`.
