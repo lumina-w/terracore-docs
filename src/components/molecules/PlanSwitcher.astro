@@ -7,7 +7,7 @@ interface Props {
 const { active = 'semilla' } = Astro.props;
 ---
 
-<details class="switcher">
+<details class="switcher" data-plan-switcher>
   <summary>
     <span class="icon"
       ><Icon name={active === 'semilla' ? 'sprout' : 'briefcase-business'} size={16} /></span
@@ -18,15 +18,17 @@ const { active = 'semilla' } = Astro.props;
     </span>
     <span class="chevron"><Icon name="chevron-down" size={14} /></span>
   </summary>
-  <div class="menu">
-    <a href="/" class:list={['option', { active: active === 'semilla' }]}>
-      <Icon name="sprout" size={16} />
-      <span><strong>Plan Semilla</strong><small>Guía completa</small></span>
-    </a>
-    <a href="/profesional/" class:list={['option', { active: active === 'profesional' }]}>
-      <Icon name="briefcase-business" size={16} />
-      <span><strong>Plan Profesional</strong><small>Acceso limitado</small></span>
-    </a>
+  <div class="panel">
+    <div class="menu">
+      <a href="/" class:list={['option', { active: active === 'semilla' }]}>
+        <Icon name="sprout" size={16} />
+        <span><strong>Plan Semilla</strong><small>Guía completa</small></span>
+      </a>
+      <a href="/profesional/" class:list={['option', { active: active === 'profesional' }]}>
+        <Icon name="briefcase-business" size={16} />
+        <span><strong>Plan Profesional</strong><small>Acceso limitado</small></span>
+      </a>
+    </div>
   </div>
 </details>
 
@@ -80,12 +82,26 @@ const { active = 'semilla' } = Astro.props;
     display: flex;
     transition: transform var(--duration-base) var(--ease-standard);
   }
-  .switcher[open] .chevron {
+  .switcher[data-open] .chevron {
     transform: rotate(180deg);
+  }
+  .panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--duration-base) var(--ease-standard),
+      opacity var(--duration-fast) var(--ease-standard);
+  }
+  .switcher[data-open] .panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
   }
   .menu {
     display: flex;
     flex-direction: column;
+    min-height: 0;
     gap: 2px;
     margin-top: 4px;
     padding: 4px;
@@ -129,3 +145,24 @@ const { active = 'semilla' } = Astro.props;
     padding: 10px 0;
   }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('[data-plan-switcher]').forEach((switcher) => {
+    const summary = switcher.querySelector('summary');
+    summary?.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (switcher.open) {
+        switcher.removeAttribute('data-open');
+        window.setTimeout(() => {
+          switcher.open = false;
+        }, 220);
+        return;
+      }
+
+      switcher.open = true;
+      requestAnimationFrame(() => {
+        switcher.setAttribute('data-open', '');
+      });
+    });
+  });
+</script>

@@ -12,16 +12,22 @@ test('home presents both plans and starts the guide from Semilla', async ({ page
     'target',
     '_blank',
   );
-  await page.getByRole('link', { name: 'Empezar', exact: true }).first().click();
+  await page.locator('.sidebar').getByRole('button', { name: 'Empezar', exact: true }).click();
+  await page.locator('.sidebar').getByRole('link', { name: 'Qué es TerraCore' }).click();
   await expect(page).toHaveURL(/\/empezar\/que-es-terracore\/$/);
 });
 
-test('Profesional only exposes its root page', async ({ page }) => {
+test('Profesional shows its root page with the guide navigation', async ({ page }) => {
   await page.goto('/profesional/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('TerraCore');
-  await expect(page.getByText('Acceso limitado', { exact: true }).first()).toBeVisible();
-  await expect(page.getByText('Empezar', { exact: true })).not.toBeVisible();
-  await expect(page.getByText('Tu equipo', { exact: true })).not.toBeVisible();
+  await expect(page.locator('main').getByText('Acceso limitado', { exact: true })).toBeVisible();
+  await expect(page.locator('.sidebar').getByText('Empezar', { exact: true })).toBeVisible();
+  await expect(page.locator('.sidebar').getByText('Tu equipo', { exact: true })).toBeVisible();
+
+  const switcher = page.locator('.sidebar [data-plan-switcher]');
+  await switcher.locator('summary').click();
+  await expect(switcher).toHaveAttribute('data-open', '');
+  await expect(switcher.getByRole('link', { name: 'Plan Semilla Guía completa' })).toBeVisible();
 });
 
 test('a guide page shows its title, table of contents and pager', async ({ page }) => {

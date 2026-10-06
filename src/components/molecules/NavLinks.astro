@@ -149,9 +149,8 @@ const { groups, current, theme = 'dark' } = Astro.props;
     font-weight: var(--weight-medium);
   }
   .text {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
   }
 
   .dark {

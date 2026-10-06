@@ -81,26 +81,39 @@ const groups = await getNav();
     max-width: var(--layout-content-max);
     margin: 0 auto;
     padding: var(--layout-page-pad-mobile);
+    padding-bottom: calc(var(--layout-page-pad-mobile) + 80px);
   }
   @media (min-width: 1000px) {
     .main {
       padding: var(--layout-page-pad);
+      padding-bottom: calc(var(--layout-page-pad) + 68px);
     }
   }
   .foot {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px 24px;
-    padding: 20px var(--layout-page-pad-mobile) 28px;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px var(--layout-page-pad-mobile);
     border-top: 1px solid var(--color-border);
     background: #fff;
     font-size: var(--text-xs);
     color: var(--color-muted-foreground);
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
   }
   @media (min-width: 1000px) {
     .foot {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 24px;
+      left: var(--layout-sidebar);
       padding: 20px var(--layout-page-pad) 28px;
+    }
+    :global(.shell[data-collapsed]) .foot {
+      left: var(--layout-sidebar-collapsed);
     }
   }
   .links {

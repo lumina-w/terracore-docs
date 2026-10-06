@@ -32,7 +32,6 @@ const rest = groups.slice(1);
     <SectionCard title="Plan Semilla" subtitle="Guía para clientes" bodyPadding={true}>
       <div class="plan-copy">
         <p>Empieza con la guía completa para configurar tu cuenta y registrar tu operación.</p>
-        <Button href="/" variant="primary" icon="sprout" size="toolbar">Abrir guía Semilla</Button>
       </div>
     </SectionCard>
     <SectionCard title="Plan Profesional" subtitle="Acceso limitado" bodyPadding={true}>
@@ -96,11 +95,13 @@ const rest = groups.slice(1);
   }
   .tiles {
     display: grid;
+    align-items: start;
     gap: 16px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .plans {
     display: grid;
+    align-items: start;
     gap: 16px;
     grid-template-columns: minmax(0, 1fr);
   }
@@ -138,6 +139,7 @@ const rest = groups.slice(1);
   }
   .grid {
     display: grid;
+    align-items: start;
     gap: 16px;
     grid-template-columns: minmax(0, 1fr);
   }

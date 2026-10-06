@@ -13,11 +13,12 @@ interface Props {
   current?: string;
 }
 const { groups, current } = Astro.props;
+const activePlan = Astro.url.pathname.startsWith('/profesional') ? 'profesional' : 'semilla';
 ---
 
 <aside class="sidebar" aria-label="Navegación de la guía">
   <div class="brand"><Brand /></div>
-  <div class="scope"><PlanSwitcher /></div>
+  <div class="scope"><PlanSwitcher active={activePlan} /></div>
   <div class="scroll"><NavLinks groups={groups} current={current} theme="dark" /></div>
   <div class="foot">
     <a
