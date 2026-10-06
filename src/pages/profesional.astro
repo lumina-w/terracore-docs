@@ -1,0 +1,59 @@
+---
+import Button from '@atoms/Button.astro';
+import Badge from '@atoms/Badge.astro';
+import Notice from '@molecules/Notice.astro';
+import PageHeader from '@molecules/PageHeader.astro';
+import SectionCard from '@molecules/SectionCard.astro';
+import DocsLayout from '@layouts/DocsLayout.astro';
+import { APP_URL, LAST_REVIEWED, longDate } from '@utils/constants';
+---
+
+<DocsLayout
+  title="Plan Profesional"
+  description="Información disponible del plan Profesional de TerraCore."
+  showNavigation={false}
+>
+  <div class="professional">
+    <PageHeader
+      title="TerraCore"
+      subtitle="Plan Profesional"
+      date={`Actualizada el ${longDate(LAST_REVIEWED)}`}
+    >
+      <Button href={APP_URL} icon="log-in" size="toolbar" target="_blank" rel="noopener noreferrer"
+        >Abrir TerraCore</Button
+      >
+    </PageHeader>
+    <SectionCard title="Acceso limitado" bodyPadding={true}>
+      <div class="content">
+        <Badge tone="warning" dot={false}>Plan Profesional</Badge>
+        <p>La guía detallada de este plan aún tiene acceso limitado.</p>
+        <Button href="/" variant="secondary" icon="sprout" size="toolbar"
+          >Ir a la guía del plan Semilla</Button
+        >
+      </div>
+    </SectionCard>
+    <Notice tone="info" icon="info">
+      <p>La guía del plan Semilla está disponible desde el inicio de TerraCore.</p>
+    </Notice>
+  </div>
+</DocsLayout>
+
+<style>
+  .professional {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .content {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .content p {
+    margin: 0;
+    color: var(--color-muted-foreground);
+  }
+</style>

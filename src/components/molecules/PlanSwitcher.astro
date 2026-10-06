@@ -1,0 +1,131 @@
+---
+import Icon from '@atoms/Icon.astro';
+
+interface Props {
+  active?: 'semilla' | 'profesional';
+}
+const { active = 'semilla' } = Astro.props;
+---
+
+<details class="switcher">
+  <summary>
+    <span class="icon"
+      ><Icon name={active === 'semilla' ? 'sprout' : 'briefcase-business'} size={16} /></span
+    >
+    <span class="copy">
+      <span class="name">Plan {active === 'semilla' ? 'Semilla' : 'Profesional'}</span>
+      <span class="sub">Guía para clientes</span>
+    </span>
+    <span class="chevron"><Icon name="chevron-down" size={14} /></span>
+  </summary>
+  <div class="menu">
+    <a href="/" class:list={['option', { active: active === 'semilla' }]}>
+      <Icon name="sprout" size={16} />
+      <span><strong>Plan Semilla</strong><small>Guía completa</small></span>
+    </a>
+    <a href="/profesional/" class:list={['option', { active: active === 'profesional' }]}>
+      <Icon name="briefcase-business" size={16} />
+      <span><strong>Plan Profesional</strong><small>Acceso limitado</small></span>
+    </a>
+  </div>
+</details>
+
+<style>
+  .switcher {
+    position: relative;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-chip-lg);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .icon {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-md);
+    background: var(--color-sidebar-active);
+    color: var(--color-accent-500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .name {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+  }
+  .sub {
+    font-size: var(--text-2xs);
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .chevron {
+    display: flex;
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+  .switcher[open] .chevron {
+    transform: rotate(180deg);
+  }
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 4px;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    background: var(--color-sidebar);
+    box-shadow: var(--shadow-lg);
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: var(--radius-md);
+    color: var(--color-sidebar-item);
+    font-size: var(--text-sm);
+  }
+  .option:hover,
+  .option.active {
+    background: var(--color-sidebar-active);
+    color: #fff;
+  }
+  .option span {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .option strong {
+    font-weight: var(--weight-semibold);
+  }
+  .option small {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: var(--text-2xs);
+  }
+  :global(.shell[data-collapsed]) .copy,
+  :global(.shell[data-collapsed]) .chevron {
+    display: none;
+  }
+  :global(.shell[data-collapsed]) summary {
+    justify-content: center;
+    padding: 10px 0;
+  }
+</style>

@@ -5,8 +5,9 @@ import Icon from '@atoms/Icon.astro';
 interface Props {
   title: string;
   scope?: string;
+  showMenu?: boolean;
 }
-const { title, scope = 'Guía de TerraCore' } = Astro.props;
+const { title, scope = 'Guía de TerraCore', showMenu = true } = Astro.props;
 ---
 
 <div class="appbar">
@@ -17,9 +18,13 @@ const { title, scope = 'Guía de TerraCore' } = Astro.props;
     <span class="title">{title}</span>
     <span class="scope"><Icon name="book-open" size={14} />{scope}</span>
   </div>
-  <button type="button" class="menu" aria-label="Abrir menú" data-sheet-open>
-    <Icon name="menu" size={20} />
-  </button>
+  {
+    showMenu && (
+      <button type="button" class="menu" aria-label="Abrir menú" data-sheet-open>
+        <Icon name="menu" size={20} />
+      </button>
+    )
+  }
 </div>
 
 <style>

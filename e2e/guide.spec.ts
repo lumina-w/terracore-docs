@@ -1,10 +1,27 @@
 import { expect, test } from '@playwright/test';
 
-test('home lists the guide groups and links to the first page', async ({ page }) => {
+test('home presents both plans and starts the guide from Semilla', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Aprende a usar TerraCore');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('TerraCore');
+  await expect(
+    page
+      .getByRole('region', { name: 'Guías por plan' })
+      .getByText('Plan Profesional', { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Abrir TerraCore' }).first()).toHaveAttribute(
+    'target',
+    '_blank',
+  );
   await page.getByRole('link', { name: 'Empezar', exact: true }).first().click();
   await expect(page).toHaveURL(/\/empezar\/que-es-terracore\/$/);
+});
+
+test('Profesional only exposes its root page', async ({ page }) => {
+  await page.goto('/profesional/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('TerraCore');
+  await expect(page.getByText('Acceso limitado', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('Empezar', { exact: true })).not.toBeVisible();
+  await expect(page.getByText('Tu equipo', { exact: true })).not.toBeVisible();
 });
 
 test('a guide page shows its title, table of contents and pager', async ({ page }) => {

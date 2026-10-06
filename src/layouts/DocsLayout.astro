@@ -14,21 +14,23 @@ interface Props {
   current?: string;
   /** Group label shown in the breadcrumb and the mobile app bar. */
   group?: string;
+  /** Professional content is intentionally limited to its root page. */
+  showNavigation?: boolean;
 }
-const { title, description, current, group } = Astro.props;
+const { title, description, current, group, showNavigation = true } = Astro.props;
 const groups = await getNav();
 ---
 
 <BaseLayout title={title} description={description}>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <div class="shell">
-    <Sidebar groups={groups} current={current} />
+    {showNavigation && <Sidebar groups={groups} current={current} />}
     <div class="col">
-      <Topbar group={group} title={title} />
-      <MobileAppBar title={title} scope={group ?? 'Guía de TerraCore'} />
+      {showNavigation && <Topbar group={group} title={title} />}
+      <MobileAppBar title={title} scope={group ?? 'Guía de TerraCore'} showMenu={showNavigation} />
       <main id="contenido" class="main"><slot /></main>
       <footer class="foot">
-        <span>Guía del plan Semilla. Revisada el {longDate(LAST_REVIEWED)}.</span>
+        <span>Guía del plan Semilla. Actualizada el {longDate(LAST_REVIEWED)}.</span>
         <span class="links">
           <a href="https://terracoreapp.co/terminos/">Términos</a>
           <a href="https://terracoreapp.co/privacidad/">Privacidad</a>
@@ -37,7 +39,7 @@ const groups = await getNav();
       </footer>
     </div>
   </div>
-  <NavSheet groups={groups} current={current} />
+  {showNavigation && <NavSheet groups={groups} current={current} />}
 </BaseLayout>
 
 <script>

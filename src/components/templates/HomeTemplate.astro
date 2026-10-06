@@ -1,5 +1,6 @@
 ---
 import Button from '@atoms/Button.astro';
+import Badge from '@atoms/Badge.astro';
 import Notice from '@molecules/Notice.astro';
 import PageHeader from '@molecules/PageHeader.astro';
 import SectionCard from '@molecules/SectionCard.astro';
@@ -18,15 +19,32 @@ const rest = groups.slice(1);
 
 <div class="home">
   <PageHeader
-    title="Aprende a usar TerraCore"
-    subtitle="Guía paso a paso del plan Semilla: desde crear tu cuenta hasta llevar tu finca al día."
-    date={`Revisada el ${longDate(LAST_REVIEWED)}`}
+    title="TerraCore"
+    subtitle="Elige cómo empezar. La guía del plan Semilla está disponible; el acceso al plan Profesional es limitado."
+    date={`Actualizada el ${longDate(LAST_REVIEWED)}`}
   >
-    <Button href={APP_URL} icon="log-in" size="toolbar">Abrir TerraCore</Button>
-    <Button href="/empezar/que-es-terracore/" variant="secondary" icon="rocket" size="toolbar">
-      Empezar
-    </Button>
+    <Button href={APP_URL} icon="log-in" size="toolbar" target="_blank" rel="noopener noreferrer"
+      >Abrir TerraCore</Button
+    >
   </PageHeader>
+
+  <section class="plans" aria-label="Guías por plan">
+    <SectionCard title="Plan Semilla" subtitle="Guía para clientes" bodyPadding={true}>
+      <div class="plan-copy">
+        <p>Empieza con la guía completa para configurar tu cuenta y registrar tu operación.</p>
+        <Button href="/" variant="primary" icon="sprout" size="toolbar">Abrir guía Semilla</Button>
+      </div>
+    </SectionCard>
+    <SectionCard title="Plan Profesional" subtitle="Acceso limitado" bodyPadding={true}>
+      <div class="plan-copy">
+        <Badge tone="warning" dot={false}>Acceso limitado</Badge>
+        <p>Consulta la información disponible del plan Profesional desde su página principal.</p>
+        <Button href="/profesional/" variant="secondary" icon="briefcase-business" size="toolbar"
+          >Ver plan Profesional</Button
+        >
+      </div>
+    </SectionCard>
+  </section>
 
   <section class="tiles" aria-label="Semilla en cifras">
     <SummaryCard label="Prueba gratuita" value="14 días" icon="calendar-days" />
@@ -80,6 +98,28 @@ const rest = groups.slice(1);
     display: grid;
     gap: 16px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .plans {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan-copy {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .plan-copy p {
+    margin: 0;
+    color: var(--color-muted-foreground);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+  @media (min-width: 760px) {
+    .plans {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   @media (min-width: 1000px) {
     .tiles {

@@ -23,7 +23,7 @@ const { title, summary, groupLabel, headings, prev, next } = Astro.props;
 <div class="page">
   <article class="article">
     <div class="eyebrow-row"><Eyebrow>{groupLabel}</Eyebrow></div>
-    <PageHeader title={title} subtitle={summary} date={`Revisada el ${longDate(LAST_REVIEWED)}`}>
+    <PageHeader title={title} subtitle={summary} date={`Actualizada el ${longDate(LAST_REVIEWED)}`}>
       <Badge tone="brand" dot={false}>Plan Semilla</Badge>
     </PageHeader>
     <div class="toc-inline"><TocPanel headings={headings} /></div>

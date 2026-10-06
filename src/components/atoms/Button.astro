@@ -7,6 +7,8 @@ interface Props {
   icon?: string;
   iconRight?: string;
   href?: string;
+  target?: '_blank';
+  rel?: string;
   fullWidth?: boolean;
   class?: string;
 }
@@ -16,6 +18,8 @@ const {
   icon,
   iconRight,
   href,
+  target,
+  rel,
   fullWidth = false,
   class: className,
   ...rest
@@ -26,6 +30,8 @@ const ICON = { sm: 14, toolbar: 16, md: 16, lg: 16 }[size];
 
 <Tag
   href={href}
+  target={target}
+  rel={rel}
   type={href ? undefined : 'button'}
   class:list={['btn', `v-${variant}`, `s-${size}`, { full: fullWidth }, className]}
   {...rest}
