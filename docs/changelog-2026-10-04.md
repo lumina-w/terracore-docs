@@ -1,9 +1,35 @@
 # TerraCore - Changelog
 
-> Última actualización: 2026-10-04
+> Última actualización: 2026-10-09
 > Reemplaza a `changelog-2026-09-29.md`.
 > Fuente: `git log origin/dev` de cada repo. El job diario agrega arriba una entrada por día con cambios.
-> Esta primera versión cubre desde 2026-08-04 (último doc previo) hasta 2026-09-29; la entrada del 2026-10-04 se agregó a mano. Fecha = fecha del commit en `dev`.
+> Esta primera versión cubre desde 2026-08-04 (último doc previo) hasta 2026-09-29; las entradas del 2026-10-04, 2026-10-06 y 2026-10-09 se agregaron a mano. Fecha = fecha del commit en `dev`.
+
+## 2026-10-09
+
+Entrada manual. Integrado en `dev` y todavía no promovido a `stg` ni a `main` (la promoción `dev -> stg` de back, #273, estaba abierta y sin mergear al escribirla). PR y asuntos tomados de `git log origin/dev` de cada repo.
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-back | #272 | feat(api): admin-only phone and position, own email editable |
+| terracore-front | #237 | feat(ui): let any role edit own email in the profile modal |
+
+## 2026-10-06
+
+Entrada manual. Integrado en `dev` y todavía no promovido a `stg` ni a `main`. Solo lleva los PR que aún no estaban registrados: back #263 a #266 y front #226 a #229 están en `roadmap-2026-10-04.md` ("Hecho en `dev` el 2026-10-06"). Asuntos tomados de `git log origin/dev`.
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-back | #267 | fix(auth): make user invite atomic and hide Google placeholder farm name |
+| terracore-back | #270 | fix(auth): let accounts without a password set the first one |
+| terracore-back | #269 | feat(api): add basic finance for the semilla plan |
+| terracore-front | #231 | fix(ui): show profile document type and number in two columns |
+| terracore-front | #232 | fix(auth): let google accounts create their first password |
+| terracore-front | #233 | fix(ui): keep invite form open with the server error on failure |
+| terracore-front | #234 | fix(ui): drop sample placeholder from company name field |
+| terracore-front | #235 | feat(ui): semilla basic finance, required fields and decimal quantities |
+
+El comportamiento de estos PR está en `status-2026-10-04.md`, sección "Resuelto en `dev` (2026-10-06 a 2026-10-09)".
 
 ## 2026-10-04
 
@@ -202,4 +228,4 @@ Entrada manual. Integrado en `dev` entre el 2026-10-03 y el 2026-10-04 y todaví
 Entre 2026-08-05 y 2026-09-13 no hubo cambios funcionales en `dev` más allá de bumps de Dependabot. Bumps de Dependabot no listados individualmente.
 
 ---
-*Sincronizado: 2026-10-04 (actualización manual con lo integrado en `dev` el 2026-10-03 y 2026-10-04, sin nuevo snapshot de commits) | Commits revisados: back `fd5a8a5`, front `2fd0aad`, page `abbfd15`*
+*Sincronizado: 2026-10-09 (actualización manual con lo integrado en `dev` hasta el 2026-10-09, sin nuevo snapshot de commits) | Commits revisados: back `fd5a8a5`, front `2fd0aad`, page `abbfd15`*
