@@ -106,8 +106,8 @@ Cada insumo pertenece a una categoría: Alimento, Medicamento, Vacuna, Fertiliza
   </Field>
   <Field name="Cantidad" tag="Obligatorio">
     Lo que tienes hoy. Solo se escribe al crear el insumo. Después, la cantidad cambia únicamente
-    con movimientos (ajustar stock, producción, salud animal). Ejemplos: 100 kg de concentrado, 12 L
-    de desparasitante, 40 sacos de abono. Máximo 99.999.999,99.
+    con movimientos (ajustar stock, producción, salud animal). Admite hasta tres decimales.
+    Ejemplos: 100 kg de concentrado, 0,5 L de desparasitante, 1,25 kg de sal. Máximo 99.999.999,999.
   </Field>
   <Field name="Unidad" tag="Obligatorio">
     L, kg, unidad, saco, caja, g o ml. Ejemplo: kg para el concentrado, L para el combustible. Se
@@ -115,16 +115,17 @@ Cada insumo pertenece a una categoría: Alimento, Medicamento, Vacuna, Fertiliza
   </Field>
   <Field name="Mínimo (alerta)" tag="Obligatorio">
     La cantidad por debajo de la cual quieres que el insumo se considere Crítico y que TerraCore te
-    avise. No puede ser negativo. Ejemplo: si tienes 100 kg y quieres enterarte cuando queden menos
-    de 20 kg, escribe 20.
+    avise. No puede ser negativo y admite hasta tres decimales. Ejemplo: si tienes 100 kg y quieres
+    enterarte cuando queden menos de 20 kg, escribe 20.
   </Field>
   <Field name="Proveedor" tag="Obligatorio">
     Texto libre con el nombre de a quién le compras. No está conectado a ninguna lista de
     proveedores: lo escribes tal cual. Ejemplo: "Agropecuaria Solla".
   </Field>
   <Field name="Costo unitario (COP)" tag="Obligatorio">
-    Lo que te cuesta una unidad, en pesos. No puede ser negativo. Ejemplo: $ 18.500 por saco. Con
-    este dato se calcula el valor del inventario.
+    Lo que te cuesta una unidad, en pesos. No puede ser negativo; escribe 0 si no tuvo costo.
+    Ejemplo: $ 18.500 por saco. Con este dato se calcula el valor del inventario y lo que gastas en
+    insumos cada vez que entra stock (ver [Finanzas](/numeros/finanzas/)).
   </Field>
   <Field name="Última compra" tag="Obligatorio">
     La fecha de tu última compra, por ejemplo 3 de octubre de 2026. No puede ser una fecha futura:
@@ -136,7 +137,7 @@ Cada insumo pertenece a una categoría: Alimento, Medicamento, Vacuna, Fertiliza
   </Field>
 </Fields>
 
-Si algún campo obligatorio está vacío o tiene un error, el botón **Guardar** queda deshabilitado hasta que lo corrijas.
+Al crear un insumo se piden todos los campos menos **Notas**. Si algún campo obligatorio está vacío o tiene un error, el botón **Guardar** queda deshabilitado hasta que lo corrijas. Al editar un insumo antiguo, la app solo te exige lo que ya tenía lleno.
 
 ## Paso a paso
 
@@ -244,8 +245,8 @@ Usa **Ajustar stock** cuando compras algo (entrada) o cuando gastas o pierdes al
   <Step title="Abre Ajustar stock">En la fila del insumo, toca **Ajustar stock**.</Step>
   <Step title="Elige el tipo">Selecciona **Entrada** si suma o **Salida** si resta.</Step>
   <Step title="Escribe la cantidad y una nota">
-    La cantidad debe ser mayor que 0. La nota es opcional pero ayuda, por ejemplo "Compra a Solla,
-    factura 1234".
+    La cantidad debe ser mayor que 0 y admite hasta tres decimales (por ejemplo 0,5 o 1,25). La nota
+    es opcional pero ayuda, por ejemplo "Compra a Solla, factura 1234".
   </Step>
   <Step title="Revisa el Resultado">
     La ventana te muestra cómo quedará el stock antes de confirmar.
@@ -256,7 +257,7 @@ Usa **Ajustar stock** cuando compras algo (entrada) o cuando gastas o pierdes al
   </Step>
 </Steps>
 
-Una entrada también actualiza la **Última compra** del insumo a la fecha de hoy.
+Una entrada también actualiza la **Última compra** del insumo a la fecha de hoy. Además, el valor de la entrada (cantidad por el **Costo unitario** del insumo) cuenta como gasto de insumos del mes en [Finanzas](/numeros/finanzas/). Una salida no es un gasto nuevo.
 
 ### El stock nunca queda en negativo
 
@@ -326,9 +327,9 @@ Si ya llevas tu inventario en una hoja de cálculo, puedes cargarlo de una vez. 
   </Step>
   <Step title="Llena tu archivo">Una fila por insumo, con las columnas de la plantilla.</Step>
   <Step title="Súbelo y revisa">
-    TerraCore valida cada fila y te muestra una vista previa de 25 en 25. Arriba verás un resumen
-    como "12 filas listas · 2 con error". Marca **Solo errores** para ver únicamente las filas con
-    problema.
+    La ventana marca con un asterisco rojo las columnas obligatorias. TerraCore valida cada fila y
+    te muestra una vista previa de 25 en 25. Arriba verás un resumen como "12 filas listas · 2 con
+    error". Marca **Solo errores** para ver únicamente las filas con problema.
   </Step>
   <Step title="Importa">
     Toca **Importar N filas**. Solo se importan las filas válidas; las que tienen error se dejan
@@ -350,10 +351,11 @@ Al terminar verás un aviso como "12 insumos importados" o "12 importados · 2 c
     Combustible, Forraje, Semillas, Limpieza, Suplementos u Otro.
   </Field>
   <Field name="Cantidad" tag="Obligatorio">
-    Número con punto para decimales. Ejemplo: 100 o 12.5.
+    Hasta tres decimales. Ejemplos: 100, 12,5 o 0.125. Un punto con tres cifras, como 1.500, se
+    rechaza porque no se sabe si es mil quinientos o uno con cinco: escribe 1500 o 1,5.
   </Field>
   <Field name="Minimo" tag="Obligatorio">
-    Número con punto para decimales. Ejemplo: 20.
+    Igual que Cantidad. Ejemplo: 20.
   </Field>
   <Field name="Unidad" tag="Obligatorio">
     Por ejemplo kg, L o saco. Usa la misma unidad que en tu inventario.
@@ -368,15 +370,15 @@ Al terminar verás un aviso como "12 insumos importados" o "12 importados · 2 c
     Número con punto para decimales, en pesos y sin el signo $. Ejemplo: 18500.
   </Field>
   <Field name="Campos opcionales" tag="Opcional">
-    ID (la columna debe existir, la celda puede ir vacía), Nota, Sede (si la dejas vacía, se usa tu
-    sede).
+    ID (la columna debe existir, pero la celda puede ir vacía: TerraCore asigna el código), Nota,
+    Sede (si la dejas vacía, se usa tu sede).
   </Field>
 </Fields>
 
 Cosas que debes cuidar al preparar el archivo:
 
 - **Separador:** TerraCore solo lee archivos separados por comas. Si tu hoja de cálculo guarda con punto y coma (frecuente con Excel configurado en español de Colombia), el archivo no se reconoce y verás "Falta columna 'ID'." Guárdalo como CSV separado por comas.
-- **Decimales:** escribe el punto como decimal y no uses separador de miles. Por ejemplo 15000.5, no 15.000,5.
+- **Decimales:** en las cantidades puedes usar coma o punto, con hasta tres decimales (0,5 o 1.25). En el costo unitario usa solo números, sin separador de miles. Por ejemplo 15000.5, no 15.000,5.
 - **Excel:** por ahora solo se importa CSV, no archivos de Excel (.xlsx).
 
 Mensajes que puedes ver en la vista previa:
