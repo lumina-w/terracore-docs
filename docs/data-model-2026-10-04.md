@@ -1,9 +1,10 @@
 # TerraCore - Data Model
 
-> Última actualización: 2026-10-04
+> Última actualización: 2026-10-09
 > Fuente: `backend/*/models.py` en `origin/dev` de terracore-back (`a51ef5e`), contrastada con el audit de producto del plan Semilla (2026-10-02, rama `stg`: back `64c2956`, front `14f4a59`, page `90e810f`). Donde este documento contradecía al audit, manda el audit. Los modelos de Django son la fuente de verdad del schema; este doc es la vista liviana.
 > Reemplaza a `data-model-2026-10-03.md`.
 > Actualización manual del 2026-10-04 con lo integrado en `dev` de back y front el 2026-10-03 y 2026-10-04 (pendiente de promoción a `stg` y `main`): tipo de cultivo Hortalizas, sede obligatoria al crear y preferencias de WhatsApp. El snapshot de la fuente (`a51ef5e`) es el del último sync y no se recalculó.
+> Actualización manual del 2026-10-09 con lo integrado en `dev` del back del 2026-10-06 al 2026-10-09 (#267, #269, #270, #272; pendiente de promoción a `stg` y `main`): `Tenant.name_is_provisional`, salida de animales, costos de cultivo, `StockMovement.unit_cost`, `VaccineRecord.next_dose_applied`, columnas del P&L y cantidades con 3 decimales. Verificado contra los modelos y las migraciones del back. Las migraciones nuevas están en "Migraciones nuevas por app".
 
 ## Convenciones
 
@@ -17,32 +18,52 @@
 
 | App | Entidad | Propósito | Relaciones y reglas clave |
 |---|---|---|---|
-| core | `Tenant` | Empresa cliente | `plan` (valores en `context-2026-10-04.md`, Arquitectura; default semilla), `operation_type` (ganadera/agricola/mixta, default mixta), `billing_status` (trial/active/past_due/cancelled), `trial_ends_at`, `next_billing_date`, `referral_code`, `cancellation_requested_at`, `cancellation_effective_at` |
+| core | `Tenant` | Empresa cliente | `plan` (valores en `context-2026-10-04.md`, Arquitectura; default semilla), `operation_type` (ganadera/agricola/mixta, default mixta), `billing_status` (trial/active/past_due/cancelled), `trial_ends_at`, `next_billing_date`, `referral_code`, `cancellation_requested_at`, `cancellation_effective_at`, `name_is_provisional` (en `dev`: verdadero mientras `name` es el "Mi finca" provisional de una cuenta creada con Google; se apaga al guardar un nombre real) |
 | core | `ReferralCode` | Código de referido | Independiente, PK autoincremental (no UUID); `Tenant.referral_code` (texto) lo referencia |
 | core | `Company` | Datos legales (razón social, NIT) | FK a Tenant; único `(nit, tenant)` |
-| accounts | `User` | Persona con login | FK a Tenant; `role` admin/operator/readonly (el valor por defecto del modelo es readonly; el JWT copia `role` y `tenant_id`); `trial_*`, `subscription_status` (segunda copia del estado de prueba que solo usan el comando de avisos y `/auth/users/me/`), `must_change_password`. **Sin campo `plan`** (eliminado, migración `0020_remove_user_plan`) |
+| accounts | `User` | Persona con login | FK a Tenant; `role` admin/operator/readonly (el valor por defecto del modelo es readonly; el JWT copia `role` y `tenant_id`); `trial_*`, `subscription_status` (segunda copia del estado de prueba que solo usan el comando de avisos y `/auth/users/me/`), `must_change_password`. **Sin campo `plan`** (eliminado, migración `0020_remove_user_plan`). `last_login` (campo de Django) alimenta "Último acceso" y lo escribe `touch_last_login` con tope de 15 minutos (ver `context-2026-10-04.md`, Arquitectura). Que una cuenta tenga contraseña usable no es una columna: se deriva de `password` (`has_usable_password` en `/auth/users/me/`) |
 | accounts | `PasswordResetToken`, `EmailConfirmationToken` | Tokens de reset y confirmación | FK a User |
 | facilities | `Facility` | Sede física | `type` farm/room/pen/other; único `(tenant, name)` entre sedes vigentes (distingue mayúsculas); tope por plan y su conteo: ver `product-2026-10-04.md`, Notas de Sedes |
 | facilities | `UserFacilityPermission` | Acceso de un usuario a una sede | único `(user, facility)`; campo `role` reservado sin uso (decisión del 2026-07-26: acceso por sede, no rol por sede) |
-| animals | `Animal` | Ganado individual | único `(tenant, code)`; FK `facility` (nullable, obligatoria al crear en `dev`); `location` texto libre convive; índice `(tenant, -created_at)` |
-| crops | `Crop` | Cultivo | `type` platano/cacao/maiz/cafe/otro y, en `dev`, Hortalizas (prefijo de código `HOR`; el valor exacto está en la migración del back); `status` activo/cosechado/perdido/otro; `area_hectares`, `planting_date`; FK `facility` (nullable, obligatoria al crear en `dev`); único `(tenant, code)`; índice `(tenant, -created_at)` |
-| inventory | `Supply` | Insumo con stock | FK a Tenant; `quantity` es de solo escritura al crear (vía `create_supply()`, deja un movimiento "Inventario inicial"); después el stock solo cambia por `StockMovement` (también para el insumo que consume un lote o una vacuna; ver `context-2026-10-04.md`, Arquitectura) |
-| inventory | `StockMovement` | Entrada/salida de insumo | FK a Supply; índices `(tenant, -created_at)`, `(supply, -created_at)`; quién puede editar o revertir un movimiento y la ventana (`MOVEMENT_EDIT_WINDOW`): ver `product-2026-10-04.md`, Roles |
+| animals | `Animal` | Ganado individual | único `(tenant, code)`; FK `facility` (nullable, obligatoria al crear en `dev`); `location` texto libre convive; índice `(tenant, -created_at)`. En `dev`: `acquired_at` (fecha de adquisición; el mes en que `purchase_price` cuenta como gasto), `exit_reason` (venta/muerte/otro), `sale_value` (DecimalField 12,2) y `exited_at`; los tres de salida son nulos mientras el animal sigue en el hato. `acquired_at` y `purchase_price` son obligatorios al crear (columnas nullable) |
+| crops | `Crop` | Cultivo | `type` platano/cacao/maiz/cafe/otro y, en `dev`, Hortalizas (prefijo de código `HOR`; el valor exacto está en la migración del back); `status` activo/cosechado/perdido/otro; `area_hectares`, `planting_date`; FK `facility` (nullable, obligatoria al crear en `dev`); único `(tenant, code)`; índice `(tenant, -created_at)`. En `dev`: `planting_cost` y `maintenance_cost` (DecimalField 12,2, nullable, obligatorios al crear) |
+| inventory | `Supply` | Insumo con stock | FK a Tenant; `quantity` es de solo escritura al crear (vía `create_supply()`, deja un movimiento "Inventario inicial"); `quantity` y `min_quantity` son DecimalField(12,3) en `dev`; después el stock solo cambia por `StockMovement` (también para el insumo que consume un lote o una vacuna; ver `context-2026-10-04.md`, Arquitectura) |
+| inventory | `StockMovement` | Entrada/salida de insumo | FK a Supply; `cantidad`, `cantidad_anterior` y `cantidad_nueva` DecimalField(12,3); en `dev`, `unit_cost` (costo por unidad pagado en el movimiento, 12,2, nullable: solo lo llevan los movimientos que son un gasto, como una entrada; los consumos de lote y vacuna quedan en nulo); índices `(tenant, -created_at)`, `(supply, -created_at)`; quién puede editar o revertir un movimiento y la ventana (`MOVEMENT_EDIT_WINDOW`): ver `product-2026-10-04.md`, Roles |
 | inventory | `Tool` | Equipo | FK a Tenant |
-| production | `ProductionBatch` | Lote de producción | 11 `product_type`; FK `facility` (nullable, obligatoria al crear en `dev`); FK opcional `crop` (SET_NULL); único `(tenant, batch_code)`; índice `(tenant, -date)` |
-| health | `VaccineRecord` | Registro de vacunación (subsistema activo) | índices `(tenant, -applied_at)`, `(tenant, expires_at)`; `quantity_used` (decimal, nullable, migración `0010`) registra cuánto insumo se descontó al crear el registro, sin conexión con `LoteCost.health_cost` |
+| production | `ProductionBatch` | Lote de producción | 11 `product_type`; `quantity` DecimalField(12,3) en `dev`; FK `facility` (nullable, obligatoria al crear en `dev`); FK opcional `crop` (SET_NULL); único `(tenant, batch_code)`; índice `(tenant, -date)` |
+| health | `VaccineRecord` | Registro de vacunación (subsistema activo) | índices `(tenant, -applied_at)`, `(tenant, expires_at)`; `quantity_used` (decimal, nullable, migración `0010`) registra cuánto insumo se descontó al crear el registro, sin conexión con `LoteCost.health_cost`. En `dev`: `applied_at` es la dosis ya aplicada (nunca futura) y `expires_at` (nombre histórico) es la fecha de la próxima dosis, con su estado `next_dose_applied` (bool, default falso); `is_expired` = no aplicada y fecha anterior a hoy, `is_due_soon` = no aplicada y de hoy a 30 días, y `result` ya no decide. `quantity_used` es 12,3 y `dose` 7,3 |
 | health | `Vacuna`, `RegistroVacunacion`, `DosisVacunacion` | Subsistema viejo | Modelos y ViewSets presentes, **sin ruta en `api_router.py`**; eliminación pendiente (TODO #55, ver `roadmap-2026-10-04.md`). Los trabajos programados `vacuna_hoy` y `vacuna_vencida` leen `DosisVacunacion` (sin forma de crear filas): ver `context-2026-10-04.md`, Tareas programadas |
-| finance | `FinancialStatement` | P&L por período (snapshot) | único `(tenant, period_start, period_end, period_type)`; `plan_level`. Cuándo se escribe: ver `product-2026-10-04.md`, Finanzas en Semilla (un GET escribe); `is_closed` nunca se pone en verdadero (audit) |
+| finance | `FinancialStatement` | P&L por período (snapshot) | único `(tenant, period_start, period_end, period_type)`; `plan_level`; en `dev` suma `animal_expenses`, `crop_expenses` y `animal_sales` (migración `0006`). Cuándo se escribe: ver `product-2026-10-04.md`, Finanzas en Semilla (un GET escribe); `is_closed` nunca se pone en verdadero (audit) |
 | finance | `LoteCost` | Costo y margen por lote | 1:1 con ProductionBatch; `labor_cost`, `health_cost` en 0 (`finance/services.py` devuelve `_ZERO` para ambos; el plan para resolverlos está en `roadmap-2026-10-04.md`, Later) |
-| finance | `LossRecord` | Pérdidas | FK a Tenant, opcional Animal/ProductionBatch/Supply |
+| finance | `LossRecord` | Pérdidas | FK a Tenant, opcional Animal/ProductionBatch/Supply; `quantity` 12,3 en `dev` |
 | finance | `Supplier` | Proveedor | único `(tenant, name)` |
-| finance | `Purchase`, `PurchaseItem` | Compra y líneas | FK a Supplier |
+| finance | `Purchase`, `PurchaseItem` | Compra y líneas | FK a Supplier; `PurchaseItem.quantity` 12,3 en `dev` |
 | billing | `LicenseCode` | Código de activación de plan | `code` único, `plan`, `used_by` |
 | billing | `PaymentMethod` | Token Wompi | 1:1 con Tenant; `last_four`, `card_brand` |
 | billing | `Payment` | Cobro | `wompi_reference` único; `status`; `period_start`/`period_end` |
 | exports | `ExportRequest` | Solicitud de exportación CSV con aprobación | `module`, `row_count`, `status`, `approved_at` |
 | notifications | `NotificationPreference` (en `dev`) | Preferencias de WhatsApp de una persona | Activación explícita, apagada por defecto, por categoría y ligada al teléfono autorizado (formato `+<indicativo> <número>`; el servidor se niega a activarla sin un teléfono válido). Se lee y escribe en `/api/v1/notifications/preferences/`. Campos exactos: modelo en `backend/notifications/models.py` |
 | notifications | `Notification` | Notificación automática (cantidad de tipos: ver `product-2026-10-04.md`, Notas; algunos nunca se emiten: `csv_import_approved`, `csv_import_rejected`, `welcome`) | FK a Tenant y User. Retención: ver `context-2026-10-04.md`, Tareas programadas |
+
+## Migraciones nuevas por app (en `dev`, sin aplicar en `stg` ni `main`)
+
+Del 2026-10-06 al 2026-10-09, en `terracore-back/backend/<app>/migrations/`. Hay que aplicarlas en `stg` y en producción al promover (`deploy-stg.sh` y `deploy.sh` corren `migrate`); incluyen un ensanchado de decimales y dos rellenos de datos.
+
+| App | Migración | Qué hace |
+|---|---|---|
+| animals | `0012_animal_acquisition_and_exit_fields` | Añade `acquired_at`, `exit_reason`, `exited_at` y `sale_value` |
+| core | `0013_tenant_name_is_provisional` | Añade `Tenant.name_is_provisional`. **Relleno:** marca como provisionales los tenants cuyo nombre sigue siendo "Mi finca", con la misma razón social en `Company` y un admin con contraseña inutilizable; un usuario de Google que ya fijó una contraseña sin cambiar el nombre queda sin marcar. Reversa sin efecto |
+| crops | `0003_crop_planting_and_maintenance_cost` | Añade `planting_cost` y `maintenance_cost` |
+| finance | `0006_statement_animal_crop_expenses` | Añade `animal_expenses`, `animal_sales` y `crop_expenses` a `FinancialStatement` |
+| finance | `0007_quantities_three_decimals` | `LossRecord.quantity` y `PurchaseItem.quantity` a 12,3 |
+| health | `0011_quantities_three_decimals` | `quantity_used` a 12,3 |
+| health | `0012_vaccinerecord_next_dose_applied` | Añade `next_dose_applied`. **Relleno (confirmado por la dueña):** pone `true` en los registros con `result = exitoso` y `expires_at` anterior a hoy. Reversible: deshacerla elimina la columna con su dato |
+| health | `0013_vaccinerecord_dose_three_decimals` | `dose` a 7,3 |
+| inventory | `0013_stockmovement_unit_cost` | Añade `StockMovement.unit_cost` |
+| inventory | `0014_quantities_three_decimals` | `cantidad*` de movimientos y `quantity`/`min_quantity` de insumos a 12,3 |
+| production | `0010_quantities_three_decimals` | `ProductionBatch.quantity` a 12,3 |
+
+Ninguna migración exige datos nuevos en filas anteriores: las columnas añadidas son nullable o tienen default, y las reglas de obligatoriedad solo rigen al crear.
 
 ## Almacenamiento fuera del backend
 
@@ -67,4 +88,4 @@ Cambios de comportamiento en `api/lead.ts` (Vercel Function, sin dependencias np
 - Cancelación programada: `POST/DELETE /api/v1/billing/cancel/` con `IsAdminRole` (admin del tenant); la tarea `apply_scheduled_cancellations` (ver `context-2026-10-04.md`) aplica el corte.
 
 ---
-*Sincronizado: 2026-10-04 (actualización manual con lo integrado en `dev` el 2026-10-03 y 2026-10-04, sin nuevo snapshot de commits) | Contrastado con el audit de producto del 2026-10-02 (rama `stg`): terracore-back `64c2956`, terracore-front `14f4a59`, terracore-page `90e810f`. Última base `dev` del sync de modelos: back `a51ef5e`, page `a5e37fe`*
+*Sincronizado: 2026-10-09 (actualización manual con lo integrado en `dev` del 2026-10-03 al 2026-10-09, sin nuevo snapshot de commits) | Contrastado con el audit de producto del 2026-10-02 (rama `stg`): terracore-back `64c2956`, terracore-front `14f4a59`, terracore-page `90e810f`. Última base `dev` del sync de modelos: back `a51ef5e`, page `a5e37fe`*

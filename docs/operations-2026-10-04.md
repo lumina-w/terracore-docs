@@ -1,8 +1,9 @@
 # TerraCore - Operations
 
-> Last updated: 2026-10-04
+> Last updated: 2026-10-09
 > Replaces `operations-2026-10-03.md`.
 > Manual update of 2026-10-04: added "WhatsApp (Meta Cloud API)" (in `dev`, not yet in `stg` or `main`). The state of the VPS, deploys and backups below was not re-verified and is the one of 2026-10-03.
+> Manual update of 2026-10-09: added "Pending on `stg` and production: dev work of 2026-10-06 to 2026-10-09" (migrations to apply, promotion state) and "Brevo SMTP (525 Unauthorized IP)". The state of the VPS, deploys and backups was not re-verified.
 > Product audit of 2026-10-02 (read-only, `stg` branch: back `64c2956`, front `14f4a59`, page `90e810f`) contrasted with this document; where they disagreed the audit won and the change is noted below. Nothing in the audit was run against the real stg.
 > Source: `terracore-back/docs/DEPLOYMENT.md` on `origin/dev`, the GitHub Actions results of 2026-09-29 to 2026-10-01, the round 5 and 6 notes, and the read-only reports of the VPS session of 2026-09-30 and 2026-10-01.
 > Hand-written: the daily sync does not touch this type. Only the section "Verified on the VPS" was checked against the machine, and only for stg and the runner; production was not.
@@ -92,6 +93,21 @@ It sends nothing until the owner completes this, in order of dependency:
 6. The Habeas Data text updated on the landing to cover WhatsApp notifications (legal text, owner decision).
 
 Watch after enabling: the Celery `celery` queue runs `notifications.tasks.send_whatsapp_notification` (retries with backoff only on transient failures); there is no Meta delivery-status webhook yet, so delivery cannot be confirmed from the system (`open-findings-2026-10-04.md`).
+
+## Pending on `stg` and production: dev work of 2026-10-06 to 2026-10-09
+
+State at 2026-10-09 about 17:10 UTC: everything below is in `dev` only, pending promotion to `stg` and `main`. The back promotion PR #273 (`dev -> stg`) is open and not merged; the front promotion for that day had not been opened. Nothing here runs in `stg` or production yet. `stg -> main` stays a manual merge by the owner.
+
+- **Migrations to apply** (`deploy-stg.sh` and `deploy.sh` run `manage.py migrate --no-input`; the production script also dumps the database first). Names and effect: `data-model-2026-10-04.md`, "Migraciones nuevas por app". By app: `animals` 0012, `core` 0013 (`name_is_provisional`, with a data backfill), `crops` 0003, `finance` 0006 and 0007, `health` 0011, 0012 (backfill of past next doses of `exitoso` records as applied) and 0013, `inventory` 0013 and 0014, `production` 0010. The decimal migrations widen quantity columns to 3 places and keep the data. After the deploy, check that `migrate` reports them applied and that `makemigrations --check --dry-run` is clean.
+- **nginx.** back #265 (CSP with Wompi, JSON 429 and the real IP behind Cloudflare, already in `dev`) needs nginx restarted in `stg` and production and tested behind Cloudflare: see `roadmap-2026-10-04.md`.
+- **Test account for the `stg` session.** Use the one the owner provides; do not write personal emails in documents.
+
+## Brevo SMTP (525 Unauthorized IP)
+
+Reported by the owner during the VPS session, [NOT VERIFIED] in code or logs: Brevo's SMTP relay answers `525 Unauthorized IP` for the VPS IP (`77.37.49.224`) until that IP is authorized, or IP blocking is disabled, in the Brevo account. It is an external action by the owner, not a code change.
+
+- Effect: since back #267 an invitation, or a resend of access, is atomic. When the email does not leave (timeout `INVITATION_EMAIL_TIMEOUT`, 5 s, or a refusal such as this one) the API answers `400` `invitation_email_failed` and keeps no user and no token, so every invitation in `stg` fails with that message until Brevo accepts the IP. Signup confirmation and password recovery go through the same relay, so [NOT VERIFIED] they are likely affected as well.
+- Fix, in order: in Brevo, authorize the VPS IP (or disable IP blocking); then invite a test user from `stg` and confirm `201` with `invitation_sent: true`. Also check that the `EMAIL_HOST*` values of both `.env` files are the Brevo ones (see "Production inventory", Email).
 
 ## Celery
 
