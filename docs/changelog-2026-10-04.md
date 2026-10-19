@@ -16,7 +16,7 @@ Entrada manual. Integrado en `dev` y todavía no promovido a `stg` ni a `main` (
 
 ## 2026-10-06
 
-Entrada manual. Integrado en `dev` y todavía no promovido a `stg` ni a `main`. Solo lleva los PR que aún no estaban registrados: back #263 a #266 y front #226 a #229 están en `roadmap-2026-10-04.md` ("Hecho en `dev` el 2026-10-06"). Asuntos tomados de `git log origin/dev`.
+Entrada manual. Integrado en `dev` y todavía no promovido a `stg` ni a `main`. Solo lleva los PR que aún no estaban registrados: back #263 a #266 y front #226 a #229 están en `roadmap-2026-10-19.md` ("Hecho en `dev` el 2026-10-06"). Asuntos tomados de `git log origin/dev`.
 
 | Repo | PR | Cambio |
 |---|---|---|

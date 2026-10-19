@@ -99,7 +99,7 @@ Watch after enabling: the Celery `celery` queue runs `notifications.tasks.send_w
 State at 2026-10-09 about 17:10 UTC: everything below is in `dev` only, pending promotion to `stg` and `main`. The back promotion PR #273 (`dev -> stg`) is open and not merged; the front promotion for that day had not been opened. Nothing here runs in `stg` or production yet. `stg -> main` stays a manual merge by the owner.
 
 - **Migrations to apply** (`deploy-stg.sh` and `deploy.sh` run `manage.py migrate --no-input`; the production script also dumps the database first). Names and effect: `data-model-2026-10-04.md`, "Migraciones nuevas por app". By app: `animals` 0012, `core` 0013 (`name_is_provisional`, with a data backfill), `crops` 0003, `finance` 0006 and 0007, `health` 0011, 0012 (backfill of past next doses of `exitoso` records as applied) and 0013, `inventory` 0013 and 0014, `production` 0010. The decimal migrations widen quantity columns to 3 places and keep the data. After the deploy, check that `migrate` reports them applied and that `makemigrations --check --dry-run` is clean.
-- **nginx.** back #265 (CSP with Wompi, JSON 429 and the real IP behind Cloudflare, already in `dev`) needs nginx restarted in `stg` and production and tested behind Cloudflare: see `roadmap-2026-10-04.md`.
+- **nginx.** back #265 (CSP with Wompi, JSON 429 and the real IP behind Cloudflare, already in `dev`) needs nginx restarted in `stg` and production and tested behind Cloudflare: see `roadmap-2026-10-19.md`.
 - **Test account for the `stg` session.** Use the one the owner provides; do not write personal emails in documents.
 
 ## Brevo SMTP (525 Unauthorized IP)
