@@ -3,7 +3,7 @@
 > Última actualización: 2026-10-04
 > Documento vivo, sin fecha en el nombre. La fecha de modificación va en esta cabecera.
 > Contrastado con el audit de producto del plan Semilla (2026-10-02), hecho sobre la rama `stg` (back `64c2956`, front `14f4a59`, page `90e810f`). Donde este documento o `business-model-2026-10-04.md` contradecían al audit, manda el audit. La landing se corrige en paralelo en `terracore-page` y no se toca desde aquí.
-> Fuentes: `product-2026-10-04.md` (manda sobre funcionalidades disponibles), `business-model-2026-10-04.md` (oferta comercial y precios), `context-2026-10-04.md`, `status-2026-10-04.md`, `roadmap-2026-10-04.md`, `data-model-2026-10-04.md`, y las decisiones editoriales del 2026-09-29.
+> Fuentes: `product-2026-10-04.md` (manda sobre funcionalidades disponibles), `business-model-2026-10-04.md` (oferta comercial y precios), `context-2026-10-04.md`, `status-2026-10-04.md`, `roadmap-2026-10-19.md`, `data-model-2026-10-04.md`, y las decisiones editoriales del 2026-09-29.
 > Regla: solo se documenta lo respaldado por el proyecto o por una decisión editorial fechada. Lo que no puede determinarse queda como [PENDIENTE].
 > Este documento es el canónico de las reglas editoriales, de los claims comerciales y de la formulación de la oferta de Profesional; `brand.md` las referencia en vez de repetirlas. Las funcionalidades, los planes, los límites y el flujo de trial y cobro viven en `product-2026-10-04.md`, y los precios de lista en `business-model-2026-10-04.md`; aquí solo se referencian.
 > Trato al cliente: de tú a tú (decisión de la dueña, 2026-10-03).
@@ -39,7 +39,7 @@ Las metas numéricas (clientes, MRR, fechas de fases) son información interna y
 
 | Plan | Estado | Trial | Comunicación |
 |---|---|---|---|
-| Semilla | Disponible | Sí, 14 días sin tarjeta. Es un beneficio temporal, aún sin fecha de retiro (ver `roadmap-2026-10-04.md`) | Se comunica |
+| Semilla | Disponible | Sí, 14 días sin tarjeta. Es un beneficio temporal, aún sin fecha de retiro (ver `roadmap-2026-10-19.md`) | Se comunica |
 | Profesional | En desarrollo. Preventa con lista de espera (formulación canónica abajo) | No | Solo como preventa con lista de espera; qué incluye lo documenta `product` |
 
 **Formulación canónica de Profesional (decisión de la dueña, 2026-10-03):** Profesional está en desarrollo y se comunica como preventa con lista de espera. Para entrar a la lista, el cliente escribe por el formulario `#demo` de https://terracoreapp.co o por WhatsApp al +57 310 828 3088. No hay compra ni prueba gratuita de Profesional. Cualquier otro documento o pieza debe usar esta formulación o enlazarla, sin reescribirla.
@@ -175,7 +175,7 @@ Compromisos documentados que se pueden citar (no son objeciones registradas): lo
 | Soporte con tiempos de respuesta por plan (48 a 72 h, 24 a 48 h, 24 h, "WhatsApp en menos de 24 horas hábiles") | Sin canal, herramienta ni SLA en el producto (ver "Condiciones comerciales") |
 | "Copia de seguridad automática cada noche" | Sin respaldo verificado (ver `product`, Soporte y respaldos, y `operations`, Backups) |
 | Export completo en CSV y borrado de datos a los 90 días del cierre de la cuenta | No existen (ver `product`, Importación y exportación); Semilla no exporta |
-| "Importas tu inventario desde Excel" | En producción hoy solo CSV separado por coma. La importación de Excel (`.xlsx`) ya está hecha en `dev`, pero aún no se promueve a producción: se puede comunicar cuando esté en producción (ver `product`, Importación y exportación, y `roadmap-2026-10-04.md`) |
+| "Importas tu inventario desde Excel" | En producción hoy solo CSV separado por coma. La importación de Excel (`.xlsx`) ya está hecha en `dev`, pero aún no se promueve a producción: se puede comunicar cuando esté en producción (ver `product`, Importación y exportación, y `roadmap-2026-10-19.md`) |
 | Avisos por WhatsApp ("recibe tus alertas por WhatsApp") | Ya está programado en `dev`, pero no envía nada hasta que la dueña configure Meta Business y se promueva a producción; sin fecha. No lo comuniques como disponible (ver `product`, Notificaciones por WhatsApp, y `operations`, WhatsApp) |
 | Notificaciones en el dispositivo (push) de la app instalada | No existen: el service worker no tiene manejador `push` (ver `product`, Notas). Es una tarea aparte, pendiente |
 | "Cultivos, Finanzas, Sedes o el Panel requieren conexión"; "Lo único que necesita internet es pagar con tarjeta" | Falsos: ver `product`, Offline-first |
