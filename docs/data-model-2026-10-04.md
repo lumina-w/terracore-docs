@@ -5,6 +5,7 @@
 > Reemplaza a `data-model-2026-10-03.md`.
 > Actualización manual del 2026-10-04 con lo integrado en `dev` de back y front el 2026-10-03 y 2026-10-04 (pendiente de promoción a `stg` y `main`): tipo de cultivo Hortalizas, sede obligatoria al crear y preferencias de WhatsApp. El snapshot de la fuente (`a51ef5e`) es el del último sync y no se recalculó.
 > Actualización manual del 2026-10-09 con lo integrado en `dev` del back del 2026-10-06 al 2026-10-09 (#267, #269, #270, #272; pendiente de promoción a `stg` y `main`): `Tenant.name_is_provisional`, salida de animales, costos de cultivo, `StockMovement.unit_cost`, `VaccineRecord.next_dose_applied`, columnas del P&L y cantidades con 3 decimales. Verificado contra los modelos y las migraciones del back. Las migraciones nuevas están en "Migraciones nuevas por app".
+> Actualización manual del 2026-11-12 con lo integrado en `dev` del back el 2026-11-12 (#281, #282; pendiente de promoción a `stg` y `main`): `User.facility_access_restricted`, `PaymentMethod.wompi_payment_source_id` y sus tres migraciones. Sin nuevo snapshot de la fuente.
 
 ## Convenciones
 
@@ -21,7 +22,7 @@
 | core | `Tenant` | Empresa cliente | `plan` (valores en `context-2026-10-04.md`, Arquitectura; default semilla), `operation_type` (ganadera/agricola/mixta, default mixta), `billing_status` (trial/active/past_due/cancelled), `trial_ends_at`, `next_billing_date`, `referral_code`, `cancellation_requested_at`, `cancellation_effective_at`, `name_is_provisional` (en `dev`: verdadero mientras `name` es el "Mi finca" provisional de una cuenta creada con Google; se apaga al guardar un nombre real) |
 | core | `ReferralCode` | Código de referido | Independiente, PK autoincremental (no UUID); `Tenant.referral_code` (texto) lo referencia |
 | core | `Company` | Datos legales (razón social, NIT) | FK a Tenant; único `(nit, tenant)` |
-| accounts | `User` | Persona con login | FK a Tenant; `role` admin/operator/readonly (el valor por defecto del modelo es readonly; el JWT copia `role` y `tenant_id`); `trial_*`, `subscription_status` (segunda copia del estado de prueba que solo usan el comando de avisos y `/auth/users/me/`), `must_change_password`. **Sin campo `plan`** (eliminado, migración `0020_remove_user_plan`). `last_login` (campo de Django) alimenta "Último acceso" y lo escribe `touch_last_login` con tope de 15 minutos (ver `context-2026-10-04.md`, Arquitectura). Que una cuenta tenga contraseña usable no es una columna: se deriva de `password` (`has_usable_password` en `/auth/users/me/`) |
+| accounts | `User` | Persona con login | FK a Tenant; `role` admin/operator/readonly (el valor por defecto del modelo es readonly; el JWT copia `role` y `tenant_id`); `trial_*`, `subscription_status` (segunda copia del estado de prueba que solo usan el comando de avisos y `/auth/users/me/`), `must_change_password`; `facility_access_restricted` (en `dev`: se enciende con el primer acceso por sede y no se apaga al retirar accesos; regla en `product-2026-10-04.md`, Notas de Sedes). **Sin campo `plan`** (eliminado, migración `0020_remove_user_plan`). `last_login` (campo de Django) alimenta "Último acceso" y lo escribe `touch_last_login` con tope de 15 minutos (ver `context-2026-10-04.md`, Arquitectura). Que una cuenta tenga contraseña usable no es una columna: se deriva de `password` (`has_usable_password` en `/auth/users/me/`) |
 | accounts | `PasswordResetToken`, `EmailConfirmationToken` | Tokens de reset y confirmación | FK a User |
 | facilities | `Facility` | Sede física | `type` farm/room/pen/other; único `(tenant, name)` entre sedes vigentes (distingue mayúsculas); tope por plan y su conteo: ver `product-2026-10-04.md`, Notas de Sedes |
 | facilities | `UserFacilityPermission` | Acceso de un usuario a una sede | único `(user, facility)`; campo `role` reservado sin uso (decisión del 2026-07-26: acceso por sede, no rol por sede) |
@@ -39,15 +40,15 @@
 | finance | `Supplier` | Proveedor | único `(tenant, name)` |
 | finance | `Purchase`, `PurchaseItem` | Compra y líneas | FK a Supplier; `PurchaseItem.quantity` 12,3 en `dev` |
 | billing | `LicenseCode` | Código de activación de plan | `code` único, `plan`, `used_by` |
-| billing | `PaymentMethod` | Token Wompi | 1:1 con Tenant; `last_four`, `card_brand` |
+| billing | `PaymentMethod` | Tarjeta guardada | 1:1 con Tenant; `last_four`, `card_brand`; `wompi_payment_source_id` (en `dev`: la fuente de pago de Wompi con la que se cobra; una fila anterior sin ella no se cobra y la app pide ingresar la tarjeta de nuevo); `wompi_token` queda como registro del token usado al guardar y no se vuelve a enviar |
 | billing | `Payment` | Cobro | `wompi_reference` único; `status`; `period_start`/`period_end` |
 | exports | `ExportRequest` | Solicitud de exportación CSV con aprobación | `module`, `row_count`, `status`, `approved_at` |
 | notifications | `NotificationPreference` (en `dev`) | Preferencias de WhatsApp de una persona | Activación explícita, apagada por defecto, por categoría y ligada al teléfono autorizado (formato `+<indicativo> <número>`; el servidor se niega a activarla sin un teléfono válido). Se lee y escribe en `/api/v1/notifications/preferences/`. Campos exactos: modelo en `backend/notifications/models.py` |
 | notifications | `Notification` | Notificación automática (cantidad de tipos: ver `product-2026-10-04.md`, Notas; algunos nunca se emiten: `csv_import_approved`, `csv_import_rejected`, `welcome`) | FK a Tenant y User. Retención: ver `context-2026-10-04.md`, Tareas programadas |
 
-## Migraciones nuevas por app (en `dev`, sin aplicar en `stg` ni `main`)
+## Migraciones nuevas por app (sin aplicar en `main`)
 
-Del 2026-10-06 al 2026-10-09, en `terracore-back/backend/<app>/migrations/`. Hay que aplicarlas en `stg` y en producción al promover (`deploy-stg.sh` y `deploy.sh` corren `migrate`); incluyen un ensanchado de decimales y dos rellenos de datos.
+Las del 2026-10-06 al 2026-10-09 están en la rama `stg` del back desde el 2026-10-10 (#273) y no en `main`; las del 2026-11-12, al final de la tabla, solo están en `dev`. Todas en `terracore-back/backend/<app>/migrations/`. Hay que aplicarlas en `stg` y en producción al promover (`deploy-stg.sh` y `deploy.sh` corren `migrate`); incluyen un ensanchado de decimales y dos rellenos de datos.
 
 | App | Migración | Qué hace |
 |---|---|---|
@@ -62,6 +63,9 @@ Del 2026-10-06 al 2026-10-09, en `terracore-back/backend/<app>/migrations/`. Hay
 | inventory | `0013_stockmovement_unit_cost` | Añade `StockMovement.unit_cost` |
 | inventory | `0014_quantities_three_decimals` | `cantidad*` de movimientos y `quantity`/`min_quantity` de insumos a 12,3 |
 | production | `0010_quantities_three_decimals` | `ProductionBatch.quantity` a 12,3 |
+| accounts | `0023_user_facility_access_restricted` (2026-11-12) | Añade `User.facility_access_restricted` (default `false`) |
+| facilities | `0005_mark_restricted_users` (2026-11-12) | **Relleno:** marca `facility_access_restricted` en los usuarios que ya tienen algún acceso por sede. Deshacerla no cambia datos |
+| billing | `0004_add_payment_source_to_payment_method` (2026-11-12) | Añade `PaymentMethod.wompi_payment_source_id` (nullable) |
 
 Ninguna migración exige datos nuevos en filas anteriores: las columnas añadidas son nullable o tienen default, y las reglas de obligatoriedad solo rigen al crear.
 

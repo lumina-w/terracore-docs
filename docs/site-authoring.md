@@ -1,7 +1,7 @@
 # Guía de redacción de la guía para clientes (plan Semilla)
 
-> Última actualización: 2026-10-04
-> Varias reglas de abajo (sede obligatoria, Producción sin conexión, Excel) describen comportamiento ya integrado en `dev` y pendiente de promoción a `stg` y `main` (`product-2026-10-04.md`). La guía se publica para clientes en producción: publica cada una cuando la función llegue a producción.
+> Última actualización: 2026-11-12
+> Varias reglas de abajo (sede obligatoria, Producción sin conexión, Excel) describen comportamiento integrado en `dev` y en `stg`, pendiente de promoción a `main` (`product-2026-10-04.md`). Las del 2026-11-12 (stock de un lote, tarjeta, accesos por sede) están solo en `dev`. La guía se publica para clientes en producción: publica cada una cuando la función llegue a producción.
 
 Reglas para escribir y mantener las páginas de `src/content/guide/` del sitio docs.terracoreapp.co.
 
@@ -65,6 +65,17 @@ tocar también `GROUPS` en `src/utils/constants.ts` (la navegación y el orden d
   - Producción sin conexión: el stock de los insumos usados SÍ se descuenta en el dispositivo; el valor definitivo
     se refleja en Insumos al sincronizar. No se ajusta a mano (se descontaría dos veces). No cites el aviso viejo
     "ajústalo en Insumos".
+  - Stock de un lote (en `dev` desde el 2026-11-12): al editar un lote TerraCore ajusta el stock por la diferencia y al
+    borrarlo devuelve los insumos al inventario, con conexión y sin ella. Nunca escribas que borrar un lote no
+    devuelve insumos ni que hay que corregir el stock en Insumos. Una línea que solo tiene el nombre del insumo,
+    sin vínculo con el inventario, no mueve stock. La regla vive en `finca/produccion.mdx` ("Editar un lote" y
+    "Borrar un lote").
+  - Tarjeta (en `dev` desde el 2026-11-12): para guardarla hay que marcar las dos casillas de **Documentos de
+    Wompi** (términos y condiciones, y autorización de datos personales); una tarjeta guardada antes se ingresa
+    de nuevo cuando la app lo pide. Todo en `suscripcion/tarjeta-pagos.mdx`.
+  - Accesos por sede (en `dev` desde el 2026-11-12): quitarle a una persona su último acceso no le devuelve la vista
+    completa; no ve registros hasta que se le dé acceso a una sede. Sus notificaciones siguen la misma regla. La
+    regla vive en `equipo/sedes.mdx` ("Accesos por sede") y en `numeros/notificaciones.mdx` ("A quién le llegan").
   - Prueba gratuita de 14 días: es un beneficio temporal (sin fecha de retiro).
   - Profesional está en preventa, con lista de espera: formulario de https://terracoreapp.co/#demo o WhatsApp
     +57 310 828 3088 (https://wa.me/573108283088). Vive en `referencia/no-incluye-semilla.mdx`; no prometas que el

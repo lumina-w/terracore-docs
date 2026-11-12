@@ -223,14 +223,14 @@ La lista se pagina de 25 en 25. Para ver de una vez todos los movimientos de un 
 
 ### De dónde sale el stock y adónde va
 
-| Razón                     | Cuándo se genera                                                                        | Tipo             |
-| ------------------------- | --------------------------------------------------------------------------------------- | ---------------- |
-| **Inventario inicial**    | Al crear un insumo con cantidad mayor que 0 (o al importarlo con cantidad).             | Entrada          |
-| **Ajuste manual**         | Cuando usas **Ajustar stock**, invertes un movimiento o corriges un lote.               | Entrada o salida |
-| **Producción registrada** | Cuando registras un lote en [Producción](/finca/produccion/) que consume ese insumo.    | Salida           |
-| **Vacuna registrada**     | Cuando registras una vacuna en [Salud Animal](/finca/salud-animal/) que usa ese insumo. | Salida           |
+| Razón                     | Cuándo se genera                                                                                                                                                                                                                  | Tipo             |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| **Inventario inicial**    | Al crear un insumo con cantidad mayor que 0 (o al importarlo con cantidad).                                                                                                                                                       | Entrada          |
+| **Ajuste manual**         | Cuando usas **Ajustar stock** o inviertes un movimiento.                                                                                                                                                                          | Entrada o salida |
+| **Producción registrada** | Cuando registras un lote en [Producción](/finca/produccion/) que consume ese insumo (salida), cuando editas los insumos de ese lote (salida o entrada, por la diferencia) y cuando lo borras (entrada que devuelve lo consumido). | Entrada o salida |
+| **Vacuna registrada**     | Cuando registras una vacuna en [Salud Animal](/finca/salud-animal/) que usa ese insumo.                                                                                                                                           | Salida           |
 
-Es decir: el stock sube cuando tú lo registras (Inventario inicial o una entrada de Ajuste manual) y baja cuando lo consume Producción o Salud Animal, o cuando registras una salida. Nadie puede crear un movimiento "a mano" desde la lista: los movimientos nacen de estas acciones.
+Es decir: el stock sube cuando tú lo registras (Inventario inicial o una entrada de Ajuste manual) y baja cuando lo consume Producción o Salud Animal, o cuando registras una salida. También sube cuando editas un lote para que consuma menos o cuando lo borras: TerraCore devuelve esos insumos por ti. Nadie puede crear un movimiento "a mano" desde la lista: los movimientos nacen de estas acciones.
 
 ### Ajustar stock
 
@@ -279,6 +279,8 @@ Si registraste algo mal, puedes corregirlo desde la pestaña **Movimientos** o d
 Ejemplo: registraste por error una entrada de 50 kg de concentrado y el stock pasó de 56 a 106 kg. Con **Invertir**, TerraCore agrega una salida de 50 kg y el stock vuelve a 56 kg; en **Movimientos** verás las dos filas. Con **Eliminar**, el stock vuelve a 56 kg y la fila de los 50 kg deja de existir.
 
 Si necesitas conservar la historia de lo que pasó, prefiere **Invertir**. Al terminar verás "Movimiento invertido correctamente" o "Movimiento eliminado".
+
+Los movimientos con razón **Producción registrada** van con su lote. Si el consumo de un lote quedó mal, corrígelo en [Producción](/finca/produccion/): edita el lote o bórralo, y TerraCore ajusta o devuelve el stock. No lo corrijas aquí a mano, porque quedaría contado dos veces.
 
 ### Quién puede revertir y hasta cuándo
 
@@ -429,7 +431,7 @@ TerraCore te avisa del stock bajo de tres maneras, dentro de la app (no por corr
 - **Aviso diario:** cada mañana a las 8:00 (hora de Colombia), TerraCore revisa tus insumos y avisa de los que siguen por debajo del mínimo, una vez al día por insumo.
 - **En el Panel Central:** la tarjeta **Alertas stock crítico** cuenta los insumos por debajo del mínimo y la lista **Stock bajo** muestra los que se acercan.
 
-Las notificaciones las reciben los Administradores y Operarios activos. Más detalle en [Notificaciones y actividad](/numeros/notificaciones/) y [Panel Central](/numeros/panel/).
+Las notificaciones las reciben los Administradores y Operarios activos; a un Operario limitado con Accesos por sede solo le llegan las de sus sedes. Más detalle en [Notificaciones y actividad](/numeros/notificaciones/) y [Panel Central](/numeros/panel/).
 
 ## Sin conexión
 
@@ -438,7 +440,7 @@ Insumos funciona sin internet, siempre que ya hayas abierto TerraCore con conexi
 - Puedes consultar, buscar, crear, editar, eliminar, escribir notas e importar CSV. Lo que hagas queda guardado en el dispositivo y se envía al volver la señal. Arriba verás el indicador de sincronización: "Sin conexión · 3" mientras hay cambios pendientes y "Sincronizado" cuando todo llegó.
 - Al importar sin conexión verás "3 insumos guardados en este dispositivo. Se sincronizarán al volver la conexión."
 - Un ajuste de stock sin conexión cambia la cantidad al instante en tu dispositivo. Si dos dispositivos hacen ajustes distintos sin conexión, al sincronizar se suman las diferencias: ninguno pisa al otro. Si una salida ya no alcanza porque otro dispositivo sacó antes, se rechaza y la ves en **Cambios rechazados**, en el encabezado.
-- Si registras un lote de [Producción](/finca/produccion/) sin conexión, el stock de los insumos usados sí se descuenta en tu dispositivo. El valor real y definitivo se refleja aquí cuando vuelve el internet y se sincroniza, para que no se descuente dos veces. No lo ajustes a mano.
+- Si registras un lote de [Producción](/finca/produccion/) sin conexión, el stock de los insumos usados sí se descuenta en tu dispositivo. El valor real y definitivo se refleja aquí cuando vuelve el internet y se sincroniza, para que no se descuente dos veces. No lo ajustes a mano. Lo mismo pasa si editas o borras un lote sin conexión: el ajuste o la devolución del stock se ve de inmediato en tu dispositivo y se confirma al sincronizar.
 - Si necesitas dejar una nota junto con un ajuste de stock, hazlo con conexión.
 - El **Historial de stock** de un insumo se abre sin conexión solo si ya lo habías abierto antes con internet. Si no, verás "Sin conexión y todavía no hay datos guardados de esta pantalla. Ábrela una vez con internet." Los ajustes hechos sin conexión aparecen en el historial después de sincronizar.
 - Invertir o eliminar un movimiento sin conexión también se guarda y se aplica al volver la señal ("Reversión guardada. Se aplicará al volver la conexión.").
@@ -447,7 +449,7 @@ Más información en [Funcionamiento sin conexión](/datos/sin-conexion/).
 
 ## Cómo se conecta con otros módulos
 
-- **Producción:** cada lote que registras con insumos descuenta su stock automáticamente. Importar lotes por CSV no descuenta nada. Ver [Producción](/finca/produccion/).
+- **Producción:** cada lote que registras con insumos descuenta su stock automáticamente. Si editas el lote, el stock se ajusta por la diferencia, y si lo borras, los insumos vuelven al inventario. Importar lotes por CSV no descuenta nada. Ver [Producción](/finca/produccion/).
 - **Salud Animal:** una vacuna registrada con un insumo puede descontarlo. Ver [Salud Animal](/finca/salud-animal/).
 - **Finanzas:** el **Valor del inventario** y el patrimonio salen de tus insumos (cantidad por costo unitario). Un insumo sin costo unitario aporta 0. Ver [Finanzas](/numeros/finanzas/).
 - **Panel Central y notificaciones:** las alertas de stock se muestran en ambos.

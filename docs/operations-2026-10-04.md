@@ -1,9 +1,10 @@
 # TerraCore - Operations
 
-> Last updated: 2026-10-09
+> Last updated: 2026-11-12
 > Replaces `operations-2026-10-03.md`.
 > Manual update of 2026-10-04: added "WhatsApp (Meta Cloud API)" (in `dev`, not yet in `stg` or `main`). The state of the VPS, deploys and backups below was not re-verified and is the one of 2026-10-03.
 > Manual update of 2026-10-09: added "Pending on `stg` and production: dev work of 2026-10-06 to 2026-10-09" (migrations to apply, promotion state) and "Brevo SMTP (525 Unauthorized IP)". The state of the VPS, deploys and backups was not re-verified.
+> Manual update of 2026-11-12: the promotion state of the October work was corrected in "Pending on `stg` and production", what the `dev` work of 2026-11-12 needs on the VPS was added there, and the stale note on duplicate charges in "Celery" was corrected. The state of the VPS, deploys and backups was not re-verified.
 > Product audit of 2026-10-02 (read-only, `stg` branch: back `64c2956`, front `14f4a59`, page `90e810f`) contrasted with this document; where they disagreed the audit won and the change is noted below. Nothing in the audit was run against the real stg.
 > Source: `terracore-back/docs/DEPLOYMENT.md` on `origin/dev`, the GitHub Actions results of 2026-09-29 to 2026-10-01, the round 5 and 6 notes, and the read-only reports of the VPS session of 2026-09-30 and 2026-10-01.
 > Hand-written: the daily sync does not touch this type. Only the section "Verified on the VPS" was checked against the machine, and only for stg and the runner; production was not.
@@ -96,11 +97,12 @@ Watch after enabling: the Celery `celery` queue runs `notifications.tasks.send_w
 
 ## Pending on `stg` and production: dev work of 2026-10-06 to 2026-10-09
 
-State at 2026-10-09 about 17:10 UTC: everything below is in `dev` only, pending promotion to `stg` and `main`. The back promotion PR #273 (`dev -> stg`) is open and not merged; the front promotion for that day had not been opened. Nothing here runs in `stg` or production yet. `stg -> main` stays a manual merge by the owner.
+State at 2026-10-09 about 17:10 UTC: everything below is in `dev` only, pending promotion to `stg` and `main`. The back promotion PR #273 (`dev -> stg`) is open and not merged; the front promotion for that day had not been opened. Nothing here runs in `stg` or production yet. `stg -> main` stays a manual merge by the owner. Update of 2026-11-12: back #273 merged on 2026-10-10 and the front promotion (#238) the same day, so this work is on the `stg` branch of both repos and still not in `main` (checked on `origin/stg`); whether the `stg` deploy applied the migrations was not verified.
 
 - **Migrations to apply** (`deploy-stg.sh` and `deploy.sh` run `manage.py migrate --no-input`; the production script also dumps the database first). Names and effect: `data-model-2026-10-04.md`, "Migraciones nuevas por app". By app: `animals` 0012, `core` 0013 (`name_is_provisional`, with a data backfill), `crops` 0003, `finance` 0006 and 0007, `health` 0011, 0012 (backfill of past next doses of `exitoso` records as applied) and 0013, `inventory` 0013 and 0014, `production` 0010. The decimal migrations widen quantity columns to 3 places and keep the data. After the deploy, check that `migrate` reports them applied and that `makemigrations --check --dry-run` is clean.
 - **nginx.** back #265 (CSP with Wompi, JSON 429 and the real IP behind Cloudflare, already in `dev`) needs nginx restarted in `stg` and production and tested behind Cloudflare: see `roadmap-2026-10-19.md`.
 - **Test account for the `stg` session.** Use the one the owner provides; do not write personal emails in documents.
+- **`dev` work of 2026-11-12** (back #281 and #282, front #249; in `dev`, not in `stg` or `main`). Migrations: `accounts` 0023, `facilities` 0005 (a data backfill that marks the users who already had a facility access) and `billing` 0004. Back and front must reach each stack in the same promotion. What the owner must do on the VPS (`WOMPI_INTEGRITY_SECRET` in `.env` and `.env.stg`, the Redis check after the first `stg` deploy, the Wompi sandbox checklist and the count of legacy cards) is in `roadmap-2026-10-19.md`, Now; the variables and the queries are in `terracore-back/docs/DEPLOYMENT.md`, "Wompi payments" and "Shared cache (throttle counters)".
 
 ## Brevo SMTP (525 Unauthorized IP)
 
@@ -114,7 +116,7 @@ Reported by the owner during the VPS session, [NOT VERIFIED] in code or logs: Br
 - A single queue, `celery` (`CELERY_TASK_DEFAULT_QUEUE`). Before, the worker consumed `-Q default` and nothing published there, so monthly charges, trial expiry and scheduled cancellations were enqueued and never ran.
 - Workers: local `-Q celery`; prod and stg `-Q celery,default` during the transition. Remove `default` only when `LLEN default` is 0 and no `PeriodicTask` row names `default`.
 - Beat entries carry `expire_seconds` of 43200 (12 h): at most one live copy of each daily task. It only covers what beat publishes after the restart with that change; anything accumulated before does not expire.
-- With real users, flushing the `celery` list once before starting the new worker is the founder's decision, because extra copies of `charge_single_tenant` charge the card again (see `open-findings-2026-10-04.md`, "Duplicate charges"). With no users or cards today it does not apply, but it does from the first customer. The 60 stale messages of production are in "Production inventory"; the move drops them with Redis.
+- With real users, flushing the `celery` list once before starting the new worker is the founder's decision, because before back #263 extra copies of `charge_single_tenant` charged the card again. back #263 charges a tenant at most once a day (`roadmap-2026-10-19.md`, "Hecho en `dev` el 2026-10-06"); it is on the `stg` branch and not in `main`, so production still runs the code from before it. With no users or cards today it does not apply, but it does from the first customer. The 60 stale messages of production are in "Production inventory"; the move drops them with Redis.
 - Read-only queries to inspect a running stack: the "Celery queues" section of `DEPLOYMENT.md`.
 
 ## Logs
@@ -152,7 +154,7 @@ Items 1 to 4 were done for stg and the runner. For production the inventory of 2
 - Offsite backups and a proven restore (state in "Backups"; the landing promise "copia de seguridad automática cada noche" has no verified backing).
 - The nginx CSP and the Wompi card tokenization (`open-findings-2026-10-04.md`, High priority): confirm in a browser that saving a card works in stg and, before the first charge, in production.
 - Wompi in production: credentials still pending from the founder; check with the sandbox the open questions of the charge payload (`open-findings-2026-10-04.md`, "Wompi charge payload and webhook") and that Cloudflare lets the Wompi webhook POST through [NOT VERIFIED].
-- Cloudflare and nginx: which IP nginx and DRF see behind Cloudflare (login quota shared between people), how many gunicorn processes run in stg (DRF counters live per process) and whether port 2053 answers directly by IP outside Cloudflare [NOT VERIFIED].
+- Cloudflare and nginx: which IP nginx and DRF see behind Cloudflare (login quota shared between people), how many gunicorn processes run in stg (DRF counters live per process until back #282 reaches the stack, then they are shared in Redis) and whether port 2053 answers directly by IP outside Cloudflare [NOT VERIFIED].
 - Google sign-in: the origin `https://stg.terracoreapp.co` must be authorized in the OAuth client, and in "Testing" mode only listed test users get in [NOT VERIFIED] (the sensitive scope is in `open-findings-2026-10-04.md`).
 - Production host: the production app is `app.terracoreapp.co`. Confirm that the production `VITE_API_URL` and the Wompi webhook URL point to that host: an earlier note said `VITE_API_URL` pointed to the apex with unconfirmed routing [NOT VERIFIED].
 - Monitoring and alerts: none today (see "Logs").

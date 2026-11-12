@@ -1,13 +1,45 @@
 # TerraCore - Changelog
 
-> Última actualización: 2026-10-09
+> Última actualización: 2026-11-12
 > Reemplaza a `changelog-2026-09-29.md`.
 > Fuente: `git log origin/dev` de cada repo. El job diario agrega arriba una entrada por día con cambios.
-> Esta primera versión cubre desde 2026-08-04 (último doc previo) hasta 2026-09-29; las entradas del 2026-10-04, 2026-10-06 y 2026-10-09 se agregaron a mano. Fecha = fecha del commit en `dev`.
+> Esta primera versión cubre desde 2026-08-04 (último doc previo) hasta 2026-09-29; las entradas del 2026-10-04, 2026-10-06, 2026-10-09, 2026-10-19, 2026-11-09 y 2026-11-12 se agregaron a mano. Fecha = fecha del commit en `dev`.
+
+## 2026-11-12
+
+Entrada manual. Integrado en `dev` y todavía no promovido a `stg` ni a `main` (la promoción diaria `dev -> stg` no había corrido al escribirla). Asuntos tomados de `git log origin/dev` de cada repo.
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-back | #282 | fix(security): close the high priority findings of the code review |
+| terracore-back | #281 | fix(security): keep a restricted user scoped after last facility removal |
+| terracore-front | #249 | fix(security): close the high priority findings of the code review |
+
+Back #282 agrupa cinco correcciones (contadores de límite de intentos en Redis, notificaciones por sede, stock de un lote al editarlo o borrarlo, alta de insumo reenviada por `/sync/` y cobro con Wompi por fuente de pago) y front #249 tres (service worker sin caché del API, tokens de aceptación de Wompi al guardar la tarjeta y stock de un lote). El comportamiento de estos PR está en `status-2026-10-04.md`, sección "Resuelto en `dev` (2026-11-12)".
+
+## 2026-11-09
+
+Entrada manual. Integrado en `dev` y promovido a `stg` el 2026-11-10 (back #280, front #248, page #149); no está en `main`. Asuntos tomados de `git log origin/dev`.
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-back | #279 | fix(deps): bump djangorestframework and pillow for audit advisories |
+| terracore-back | #278 | docs(docs): sync shared git flow text from dev-standards 0.6.2 |
+| terracore-front | #246 | docs(docs): sync shared git flow text from dev-standards 0.6.2 |
+| terracore-page | #147 | fix(deps): patch high severity audit advisories |
+| terracore-page | #146 | docs(docs): sync shared git flow text from dev-standards 0.6.2 |
+
+## 2026-10-19
+
+Entrada manual. Asunto tomado de `git log origin/dev`.
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-front | #243 | docs(docs): date the roadmap file and add 3 Later items |
 
 ## 2026-10-09
 
-Entrada manual. Integrado en `dev` y todavía no promovido a `stg` ni a `main` (la promoción `dev -> stg` de back, #273, estaba abierta y sin mergear al escribirla). PR y asuntos tomados de `git log origin/dev` de cada repo.
+Entrada manual. Integrado en `dev`; al escribirla no estaba promovido a `stg` ni a `main` (la promoción `dev -> stg` de back, #273, se mergeó el 2026-10-10). PR y asuntos tomados de `git log origin/dev` de cada repo.
 
 | Repo | PR | Cambio |
 |---|---|---|
