@@ -191,9 +191,9 @@ Para qué sirve: dejar constancia de lo que produjiste (leche, huevos, café y m
 </Steps>
 
 <Notice tone="warning">
-  Si borras un lote, el stock que descontó no se devuelve. Si te equivocaste, corrige el stock en
-  **Insumos** con **Ajustar stock**. Los lotes que traes con **Importar CSV** nunca descuentan
-  insumos.
+  Si te equivocaste, corrige el lote y no el stock: al editar un lote, TerraCore ajusta el stock por
+  la diferencia, y al borrarlo devuelve los insumos que consumió. No hagas además un ajuste en
+  **Insumos**. Los lotes que traes con **Importar CSV** nunca descuentan insumos.
 </Notice>
 
 Más en [Producción](/finca/produccion/) y [Insumos](/finca/insumos/).
@@ -319,7 +319,7 @@ Para qué sirve: darle a una persona acceso a tu finca con permisos de trabajo (
 
 <Step title="Elige la sede y da el acceso">Toca el chip de la sede y, en la fila del operario, **Dar acceso**. Verás **Acceso otorgado a \{nombre\}**. Desde ese momento, esa persona queda limitada a esa sede.</Step>
 
-<Step title="Para devolverle la vista completa, quita el acceso">Toca **Quitar acceso**. Verás **Acceso retirado a \{nombre\}**.</Step>
+<Step title="Si le quitas el acceso, deja de ver registros">Al tocar **Quitar acceso** verás **Acceso retirado a \{nombre\}**. Si era su único acceso, la persona no vuelve a ver todo: deja de ver registros hasta que le des acceso a una sede.</Step>
 
 </Steps>
 
@@ -327,13 +327,13 @@ Para qué sirve: darle a una persona acceso a tu finca con permisos de trabajo (
 
 Entenderla evita sorpresas. La regla es esta:
 
-| Situación del usuario (no administrador) | Qué ve                                        |
-| ---------------------------------------- | --------------------------------------------- |
-| No tiene ninguna sede asignada           | Ve todo lo de la empresa, de todas las sedes. |
-| Tiene una o más sedes asignadas          | Ve solo lo de esas sedes.                     |
-| Le quitas su última sede asignada        | Vuelve a ver todo, como al principio.         |
+| Situación del usuario (no administrador) | Qué ve                                                               |
+| ---------------------------------------- | -------------------------------------------------------------------- |
+| Nunca se le asignó una sede              | Ve todo lo de la empresa, de todas las sedes.                        |
+| Tiene una o más sedes asignadas          | Ve solo lo de esas sedes.                                            |
+| Le quitas su última sede asignada        | No ve registros hasta que le asignes una sede. No vuelve a ver todo. |
 
-La limitación recorta animales, cultivos, lotes de producción, insumos (con sus movimientos), vacunas (según la sede del animal), Finanzas y el Panel Central. Su rol no cambia: sigue siendo Operario en todas partes. Tampoco se recortan la lista de sedes ni las notificaciones de actividad del equipo. Además, quien está limitado no puede abrir el **Histórico** de Finanzas, porque reúne a toda la empresa.
+La limitación recorta animales, cultivos, lotes de producción, insumos (con sus movimientos), vacunas (según la sede del animal), Finanzas y el Panel Central. Su rol no cambia: sigue siendo Operario en todas partes. Tampoco se recorta la lista de sedes. Las notificaciones sí siguen la misma regla: a esa persona solo le llegan los avisos de los registros de sus sedes (ver [Notificaciones y actividad](/numeros/notificaciones/#a-quién-le-llegan)). Además, quien está limitado no puede abrir el **Histórico** de Finanzas, porque reúne a toda la empresa.
 
 <Notice tone="info">
   Todos los registros quedan en tu sede. Una persona limitada ve solo los de las sedes que le diste.
@@ -362,7 +362,14 @@ Para qué sirve: decidir qué pasa cuando se acaben tus 14 días de prueba. Si a
 
 <Step title="Completa los datos">
   Número de tarjeta (16 dígitos), nombre del titular, vencimiento en formato MM/AA y CVV (3 o 4
-  dígitos). Toca **Guardar tarjeta**. Verás **Verificando tarjeta...** y luego **Guardando...**.
+  dígitos).
+</Step>
+
+<Step title="Acepta los documentos de Wompi y guarda">
+  En el bloque **Documentos de Wompi**, abre cada documento con su enlace y marca las dos casillas:
+  **He leído y acepto los términos y condiciones de Wompi.** y **He leído y acepto la autorización
+  para el tratamiento de mis datos personales.** Hasta que marques las dos, **Guardar tarjeta** está
+  apagado. Tócalo: verás **Verificando tarjeta...** y luego **Guardando...**.
 </Step>
 
 <Step title="Confirma que quedó guardada">
