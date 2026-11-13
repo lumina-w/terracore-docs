@@ -1,9 +1,20 @@
 # TerraCore - Changelog
 
-> Última actualización: 2026-11-12
+> Última actualización: 2026-11-13
 > Reemplaza a `changelog-2026-09-29.md`.
 > Fuente: `git log origin/dev` de cada repo. El job diario agrega arriba una entrada por día con cambios.
-> Esta primera versión cubre desde 2026-08-04 (último doc previo) hasta 2026-09-29; las entradas del 2026-10-04, 2026-10-06, 2026-10-09, 2026-10-19, 2026-11-09 y 2026-11-12 se agregaron a mano. Fecha = fecha del commit en `dev`.
+> Esta primera versión cubre desde 2026-08-04 (último doc previo) hasta 2026-09-29; las entradas del 2026-10-04, 2026-10-06, 2026-10-09, 2026-10-19, 2026-11-09, 2026-11-12 y 2026-11-13 se agregaron a mano. Fecha = fecha del commit en `dev`.
+
+## 2026-11-13
+
+Entrada manual. Integrado en `dev` el 2026-11-13 y todavía no promovido a `stg` ni a `main`; back y front se promueven juntos. Los asuntos son el título de squash de cada PR.
+
+| Repo | PR | Cambio |
+|---|---|---|
+| terracore-back | #283 | fix(core): close the medium priority findings of the code review |
+| terracore-front | #250 | fix(core): close the medium priority findings of the code review |
+
+Los dos PR cierran los 15 hallazgos de prioridad media de la revisión de código del 2026-11-10. Back #283 agrupa cinco commits (dosis de la vacuna descontada por el servidor y avisos de próxima dosis; alerta de stock bajo una sola vez y alcance por sede en el pull de `/sync/`; histórico financiero también por sede; cierre de sesiones al cambiar la contraseña y constancia de la aceptación de los Términos; tarjeta y pagos solo para el administrador, exportación en solo lectura y contrato de errores) y front #250 otros cinco (la app deja de descontar la dosis de la vacuna; alcance por sede, almacenamiento persistente y coma decimal en el importe de Animales; Histórico por sede; sesiones y aceptación de los Términos; aviso de cobro vencido y exportación). El comportamiento de estos PR está en `status-2026-10-04.md`, sección "Resuelto en `dev` (2026-11-13)".
 
 ## 2026-11-12
 
