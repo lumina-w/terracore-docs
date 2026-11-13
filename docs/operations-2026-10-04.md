@@ -1,10 +1,11 @@
 # TerraCore - Operations
 
-> Last updated: 2026-11-12
+> Last updated: 2026-11-13
 > Replaces `operations-2026-10-03.md`.
 > Manual update of 2026-10-04: added "WhatsApp (Meta Cloud API)" (in `dev`, not yet in `stg` or `main`). The state of the VPS, deploys and backups below was not re-verified and is the one of 2026-10-03.
 > Manual update of 2026-10-09: added "Pending on `stg` and production: dev work of 2026-10-06 to 2026-10-09" (migrations to apply, promotion state) and "Brevo SMTP (525 Unauthorized IP)". The state of the VPS, deploys and backups was not re-verified.
 > Manual update of 2026-11-12: the promotion state of the October work was corrected in "Pending on `stg` and production", what the `dev` work of 2026-11-12 needs on the VPS was added there, and the stale note on duplicate charges in "Celery" was corrected. The state of the VPS, deploys and backups was not re-verified.
+> Manual update of 2026-11-13: what the `dev` work of 2026-11-13 (back #283 and front #250) needs on `stg` and production was added to "Pending on `stg` and production". The state of the VPS, deploys and backups was not re-verified.
 > Product audit of 2026-10-02 (read-only, `stg` branch: back `64c2956`, front `14f4a59`, page `90e810f`) contrasted with this document; where they disagreed the audit won and the change is noted below. Nothing in the audit was run against the real stg.
 > Source: `terracore-back/docs/DEPLOYMENT.md` on `origin/dev`, the GitHub Actions results of 2026-09-29 to 2026-10-01, the round 5 and 6 notes, and the read-only reports of the VPS session of 2026-09-30 and 2026-10-01.
 > Hand-written: the daily sync does not touch this type. Only the section "Verified on the VPS" was checked against the machine, and only for stg and the runner; production was not.
@@ -103,6 +104,7 @@ State at 2026-10-09 about 17:10 UTC: everything below is in `dev` only, pending 
 - **nginx.** back #265 (CSP with Wompi, JSON 429 and the real IP behind Cloudflare, already in `dev`) needs nginx restarted in `stg` and production and tested behind Cloudflare: see `roadmap-2026-10-19.md`.
 - **Test account for the `stg` session.** Use the one the owner provides; do not write personal emails in documents.
 - **`dev` work of 2026-11-12** (back #281 and #282, front #249; in `dev`, not in `stg` or `main`). Migrations: `accounts` 0023, `facilities` 0005 (a data backfill that marks the users who already had a facility access) and `billing` 0004. Back and front must reach each stack in the same promotion. What the owner must do on the VPS (`WOMPI_INTEGRITY_SECRET` in `.env` and `.env.stg`, the Redis check after the first `stg` deploy, the Wompi sandbox checklist and the count of legacy cards) is in `roadmap-2026-10-19.md`, Now; the variables and the queries are in `terracore-back/docs/DEPLOYMENT.md`, "Wompi payments" and "Shared cache (throttle counters)".
+- **`dev` work of 2026-11-13** (back #283 and front #250; in `dev`, not in `stg` or `main`). Migrations: `health` 0014, `finance` 0008 and `accounts` 0024 and 0025; none backfills data, and the reverse of `finance` 0008 fails while per-facility statement rows exist (`data-model-2026-10-04.md`, "Migraciones nuevas por app"). Back and front must reach each stack in the same promotion: a cached front from before the change against the new back discounts a vaccine dose twice. Once the `scheduler` container runs the new image, its two vaccine jobs (`vacuna_hoy` at 22:00 and `vacuna_vencida` at 00:01, `context-2026-10-04.md`, Tareas programadas) start sending reminders, which they never did before: the overdue one goes out every day for every record whose next dose is overdue and not marked as applied, also by WhatsApp once that is configured. Nothing of this work was run against a deployed environment or against PostgreSQL locally, and the scheduler was not run end to end, so check both jobs in `stg` first. The row count of the three legacy vaccination tables in production is an owner action in `roadmap-2026-10-19.md`, Now.
 
 ## Brevo SMTP (525 Unauthorized IP)
 

@@ -296,7 +296,7 @@ Si ya tienes tu ganado en una hoja de cálculo, el **Administrador** puede carga
 - El **Tipo** se escribe tal cual aparece en la app: Bovino, Porcino, Ovino, Caprino, Equino, Avícola u Otro. **Salud** también: Saludable, En tratamiento, Enfermo, Cuarentena o Fallecido.
 - Si escribes el **ID**, debe tener el formato del código (por ejemplo `BOV-001`), con el prefijo que corresponde al tipo, y no puede repetirse ni estar ya en uso.
 - La fecha de **Nacimiento** va como año-mes-día (2024-03-21) y no puede ser futura. **Fecha_adq** también va así y no puede ser futura ni anterior al nacimiento.
-- En **Peso** usa punto para los decimales (445.5). En **Precio_adq** escribe solo números, sin puntos de miles, comas ni signo de pesos (2500000).
+- En **Peso** puedes usar coma o punto para los decimales (445,5 o 445.5), con hasta 2 decimales y sin unidad (445 y no 445 kg). En **Precio_adq** escribe solo el número, sin puntos de miles ni signo de pesos (2500000). Una celda que no se puede leer como un número marca la fila con error, en lugar de guardarse con otro valor.
 - Antes de importar ves una vista previa: las filas con problemas se marcan en rojo con el motivo y solo se envían las filas correctas.
 - Si el servidor encuentra un error en alguna fila, no se importa ningún animal y puedes descargar un archivo con los errores para corregirlos.
 

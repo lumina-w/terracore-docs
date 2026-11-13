@@ -8,7 +8,7 @@ La pantalla **Suscripción** es donde el Administrador gestiona todo lo relacion
 
 ## Qué ves en Suscripción
 
-Solo el Administrador ve **Suscripción** en el menú. El encabezado dice "Gestiona tu plan, método de pago e historial de facturación." y las secciones están en este orden:
+Solo el Administrador ve **Suscripción** en el menú. La tarjeta y los pagos son del Administrador: nadie más del equipo ve la marca ni los últimos dígitos de la tarjeta, ni el historial de pagos. El encabezado dice "Gestiona tu plan, método de pago e historial de facturación." y las secciones están en este orden:
 
 1. **Estado del plan**: tu plan, tu estado y la fecha de fin de prueba o de próximo cobro.
 2. **Tipo de operación**: decide qué módulos ve tu equipo (ver [Recorrido por la app](/empezar/recorrido/)).
@@ -39,7 +39,7 @@ TerraCore cobra con tarjeta a través de Wompi. Solo hay una tarjeta guardada a 
 - Sin tarjeta, ves "No tienes un método de pago registrado." y el botón **Agregar tarjeta**.
 - Con tarjeta, ves la marca y los últimos cuatro dígitos (por ejemplo, "•••• •••• •••• 1234"), y los botones **Actualizar tarjeta** y **Quitar**.
 - Si la app te pide ingresar la tarjeta otra vez, ves el aviso "Vuelve a ingresar tu tarjeta." y los botones **Ingresar tarjeta de nuevo** y **Quitar** (ver [Si la app te pide ingresar tu tarjeta de nuevo](#si-la-app-te-pide-ingresar-tu-tarjeta-de-nuevo)).
-- Si no eres Administrador, ves "Solo un administrador puede agregar un método de pago.", "Solo un administrador puede actualizar la tarjeta." o "Solo un administrador puede ingresar la tarjeta de nuevo."
+- Si no eres Administrador, la pantalla no te muestra esta sección ni la de **Historial de pagos**.
 
 ### Datos de la tarjeta
 
@@ -147,7 +147,7 @@ Cuando un pago se aprueba o se rechaza, recibes una notificación en la campana 
 
 ### Si un cobro falla
 
-1. La cuenta pasa a **Pago pendiente** y queda en solo lectura.
+1. La cuenta pasa a **Pago pendiente** y queda en solo lectura. El Administrador ve una franja roja arriba y, si alguien intenta crear, editar o borrar, se abre la ventana **Acceso de solo lectura**, con el botón **Actualizar pago** (ver [Modo solo lectura](/flujos/solo-lectura/)).
 2. TerraCore vuelve a intentar el cobro cada día, en la madrugada, y cada intento aparece como un pago nuevo en el historial.
 3. Para acelerar la solución, el Administrador actualiza la tarjeta con **Actualizar tarjeta** (o con **Ingresar tarjeta de nuevo**, si la app se lo pide). Actualizarla no cobra en ese momento: el nuevo cobro se hace en la siguiente madrugada.
 4. Cuando un cobro se aprueba, la cuenta vuelve a **Activo** y el siguiente cobro se programa a 30 días.
@@ -190,6 +190,7 @@ El código de referido sirve para que la persona que te recomendó TerraCore rec
 | Acción                                                  | Administrador                    | Operario                                     |
 | ------------------------------------------------------- | -------------------------------- | -------------------------------------------- |
 | Ver Suscripción en el menú                              | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
+| Ver la tarjeta guardada y el historial de pagos         | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 | Agregar, actualizar, ingresar de nuevo o quitar tarjeta | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 | Guardar código de referido                              | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 | Cancelar o revertir la cancelación                      | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |

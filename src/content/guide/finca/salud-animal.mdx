@@ -74,7 +74,8 @@ Cada una se explica en su propia sección más abajo: [Pestaña Alertas](#pesta�
   </Field>
   <Field name="Próxima dosis" tag="Obligatorio">
     La fecha en que toca el refuerzo o el siguiente control. Ejemplo: 3 de abril de 2027 para un
-    refuerzo a los seis meses. Es la fecha que usan las alertas y el calendario.
+    refuerzo a los seis meses. Es la fecha que usan las alertas, los recordatorios y el calendario.
+    No puede ser anterior al día en que aplicaste la dosis (el mismo día sí vale).
   </Field>
   <Field name="Próxima dosis aplicada" tag="Opcional">
     **No** (el valor inicial) o **Sí**. Cámbialo a **Sí** cuando ya cumpliste esa próxima dosis:
@@ -104,12 +105,24 @@ Todos los campos del formulario son obligatorios menos **Próxima dosis aplicada
 
 En el formulario no se escribe un nombre nuevo. Si necesitas un nombre que no está, la forma de cargarlo es importar el historial por CSV (ver más abajo).
 
+### La dosis se descuenta de tu insumo Vacuna
+
+Si la vacuna que eliges es uno de tus insumos de categoría **Vacuna** (se llama exactamente igual), TerraCore descuenta de ese insumo la **Dosis** que aplicaste, en el mismo momento en que registras la vacunación. No tienes que hacer nada más. Ejemplo: tienes 10 ml de "Aftosa" en Insumos y registras una dosis de 2 ml; el insumo queda en 8 ml, con un movimiento "Vacuna registrada".
+
+- Debajo del campo **Vacuna** el formulario te muestra lo que tienes, por ejemplo "Stock disponible: 10 ml". Si la dosis es mayor, dice "Dosis supera stock disponible (10 ml)" y el botón **Registrar** queda apagado: corrige la dosis o repón el insumo.
+- Si al guardar el insumo ya no alcanza (por ejemplo, otra persona lo gastó antes), la vacunación no se pierde: queda registrada, de ese insumo no se descuenta nada y la app te avisa, por ejemplo: "Vacunación de Lola registrada, pero la dosis no se descontó de Aftosa: tienes 1 ml y la dosis usa 2 ml. Ajusta el stock en Insumos." Solo en ese caso corriges tú el stock en [Insumos](/finca/insumos/).
+- TerraCore descuenta el número de la dosis tal cual, sin convertir unidades. Lleva el insumo en la misma unidad en que aplicas la dosis.
+- Cambiar después la vacuna o la dosis del registro no mueve el stock: lo descontado se fija al registrar.
+- Si eliminas el registro (solo Administrador), la dosis descontada vuelve al insumo.
+- Si elegiste un nombre de la lista de uso común, sin un insumo que se llame igual, no se descuenta ninguna dosis.
+
+No ajustes tú el stock por una vacunación que la app ya descontó: quedaría descontado dos veces.
+
 ### Insumo usado y Cantidad a descontar
 
-Son opcionales, pero van juntos: si eliges uno, completa el otro. Sirven para que TerraCore descuente de tu inventario lo que gastaste. La lista de **Insumo usado** muestra tus insumos de categoría **Medicamento**. Ejemplo: elige "Ivermectina" y descuenta 3 L (o la unidad de ese insumo).
+Son opcionales, pero van juntos: si eliges uno, completa el otro. Sirven para que TerraCore descuente de tu inventario algo más que gastaste en la vacunación, aparte de la dosis. La lista de **Insumo usado** muestra tus insumos de categoría **Medicamento**. Ejemplo: elige "Ivermectina" y descuenta 3 L (o la unidad de ese insumo).
 
 - Si el insumo no tiene suficiente stock, no se guarda y verás un aviso como: "Stock insuficiente de 'Ivermectina': tienes 10 L y la vacunación usa 100 L." (el nombre, las cantidades y la unidad cambian según tu caso). Ajusta la cantidad o primero repón el stock en [Insumos](/finca/insumos/).
-- Si el formulario te dice "Dosis supera stock disponible", la dosis que escribiste es mayor que lo que tienes de ese insumo: corrígela.
 - Al editar el registro, el insumo y la cantidad se muestran bloqueados: se descontaron al registrar la vacunación y no cambian al editarla. Si necesitas corregir el stock, hazlo desde [Insumos](/finca/insumos/).
 - Si eliminas el registro (solo Administrador), la cantidad descontada vuelve al insumo.
 
@@ -139,8 +152,9 @@ Son opcionales, pero van juntos: si eliges uno, completa el otro. Sirven para qu
     el **Insumo usado** y la **Cantidad a descontar**.
   </Step>
   <Step title="Toca Registrar">
-    Verás "Vacunación de (animal) registrada". Si descontaste un insumo, el aviso agrega cuánto se
-    descontó y cuánto queda.
+    Verás "Vacunación de (animal) registrada". Si descontaste un insumo usado, el aviso agrega
+    cuánto se descontó y cuánto queda. La dosis se descuenta sola de tu insumo Vacuna, si tienes uno
+    con ese nombre.
   </Step>
 </Steps>
 
@@ -289,7 +303,9 @@ El calendario funciona sin conexión con lo guardado en tu dispositivo. Una vacu
   </Step>
   <Step title="Cambia lo que necesites">
     Puedes cambiar fechas, dosis, costo, resultado, **Próxima dosis aplicada** y animal. El
-    **Veterinario** solo lo cambia el Administrador. El insumo y la cantidad no se pueden cambiar.
+    **Veterinario** solo lo cambia el Administrador. El insumo y la cantidad no se pueden cambiar, y
+    cambiar la vacuna o la dosis no mueve el stock. Si cambias una fecha, la próxima dosis no puede
+    quedar antes de la fecha de aplicación.
   </Step>
   <Step title="Guarda">
     Toca **Guardar cambios** (se activa cuando algo cambió). Verás "Registro actualizado".
@@ -305,8 +321,8 @@ El calendario funciona sin conexión con lo guardado en tu dispositivo. Una vacu
 </Steps>
 
 <Notice tone="error">
-  Eliminar no se puede deshacer. Si la vacuna descontó un insumo, esa cantidad vuelve a tu
-  inventario; si el insumo ya fue eliminado, no hay a dónde devolverla.
+  Eliminar no se puede deshacer. Lo que la vacunación descontó (la dosis y el insumo usado) vuelve a
+  tu inventario; si el insumo ya fue eliminado, no hay a dónde devolverlo.
 </Notice>
 
 ## Importar historiales desde un CSV
@@ -316,12 +332,12 @@ Si llevas el historial de vacunas en una hoja de cálculo, el **Administrador** 
 - Descarga la plantilla "plantilla_historiales_sanitarios.csv" desde la ventana. Tiene una fila de ejemplo.
 - La ventana marca con un asterisco rojo las columnas obligatorias: **Animal** (el código del animal, por ejemplo `BOV-001`), **Vacuna**, **Fecha_aplicacion**, **Fecha_vencimiento** (la próxima dosis), **Dosis**, **Unidad**, **Resultado** y **Costo**.
 - La única columna opcional es **Proxima_aplicada**: escribe Sí si la próxima dosis ya se aplicó; vacía o No significa que todavía no.
-- **Resultado** admite exitoso, reaccion (o reacción adversa) y pendiente. Si la fecha de vencimiento ya pasó y **Proxima_aplicada** no es Sí, la vacuna contará de inmediato como vencida.
-- Las fechas van como año-mes-día (2025-03-14) y la aplicación no puede ser futura. **Dosis** admite hasta tres decimales y **Costo** va en pesos (escribe 0 si no tuvo costo); usa punto o coma decimal.
+- **Resultado** admite exitoso, reaccion (o reacción adversa) y pendiente. Si la fecha de vencimiento ya pasó y **Proxima_aplicada** no es Sí, la vacuna contará de inmediato como vencida y recibirás su recordatorio diario (ver [Recordatorios de la próxima dosis](#recordatorios-de-la-próxima-dosis)): escribe Sí en las que ya cumpliste.
+- Las fechas van como año-mes-día (2025-03-14) y la aplicación no puede ser futura. **Fecha_vencimiento** no puede ser anterior a **Fecha_aplicacion**: si lo es, la fila queda con el error "La fecha de la próxima dosis no puede ser anterior a la fecha de aplicación." **Dosis** admite hasta tres decimales y **Costo** va en pesos (escribe 0 si no tuvo costo); usa punto o coma decimal.
 - Aquí sí puedes usar nombres de vacuna que no están en la lista del formulario.
 - El animal debe existir en tu finca: si no, verás "Campo 'Animal': 'X' no existe en tu finca".
 - Es todo o nada: si el servidor encuentra un error, no se importa ninguna fila y puedes descargar un archivo con los errores.
-- La importación no descuenta insumos.
+- La importación no descuenta insumos ni dosis: es historial, y moverlo hoy cambiaría tu inventario actual.
 - El **Costo** que importes suma en los gastos de salud de Finanzas, según el mes de aplicación.
 
 <Notice tone="warning">
@@ -340,10 +356,20 @@ Al terminar verás "N registros importados" y el equipo recibe una sola notifica
 
 - **Panel Central**: la sección **Próximas vacunas** (con "N vencida(s)" y "N por vencer") y el botón **Ir a Salud Animal**.
 - **Finanzas**: el costo de tratamiento de cada registro suma en el gasto **Salud animal** del mes de aplicación. Mira [Finanzas](/numeros/finanzas/).
-- **Insumos**: al registrar con insumo, el stock baja y queda un movimiento con motivo "Vacuna registrada".
-- **Notificaciones**: "Vacuna registrada", "Vacuna actualizada" y "Vacuna eliminada" llegan al resto del equipo. Mira [Notificaciones y actividad](/numeros/notificaciones/).
+- **Insumos**: la dosis baja del insumo **Vacuna** del mismo nombre y, si elegiste un insumo usado, también ese. Cada descuento deja un movimiento con motivo "Vacuna registrada", y eliminar el registro lo devuelve.
+- **Notificaciones**: "Vacuna registrada", "Vacuna actualizada" y "Vacuna eliminada" llegan al resto del equipo, además de los recordatorios de la próxima dosis. Mira [Notificaciones y actividad](/numeros/notificaciones/).
 
-Los recordatorios de una próxima dosis los ves dentro de la app, en **Alertas**, en el calendario y en el Panel Central. TerraCore no te envía correo por una próxima dosis. Si instalas la app puedes recibir notificaciones del dispositivo y, en camino, por WhatsApp (ver [Recibir tus avisos](/numeros/notificaciones/#recibir-tus-avisos)).
+### Recordatorios de la próxima dosis
+
+Con la **Próxima dosis** que escribes, TerraCore te recuerda el refuerzo de tres maneras, todas dentro de la app:
+
+- **En Salud Animal y el Panel Central:** la pestaña **Alertas**, el calendario y la sección **Próximas vacunas**.
+- **La víspera:** la noche anterior (10:00 p. m., hora de Colombia) llega a la campana el aviso "Vacuna mañana", por ejemplo "Vacuna mañana: Aftosa", con el texto "Mañana (15/11/2026) toca la próxima dosis de Aftosa de Lola (BOV-001)." Llega una vez por cada fecha; si cambias la fecha, te avisa de nuevo la víspera de la nueva.
+- **Cuando se vence:** si la fecha pasó y no marcaste la dosis como aplicada, cada madrugada llega el aviso "Vacuna vencida", por ejemplo "Vacuna vencida: Aftosa", con el texto "La próxima dosis de Aftosa de Lola (BOV-001) venció el 10/11/2026 y no está marcada como aplicada. Aplícala o márcala como aplicada en Salud Animal." Se repite cada día hasta que la atiendas.
+
+Para que un recordatorio de vencida deje de llegar, edita ese registro y marca **Próxima dosis aplicada** en **Sí** (o cambia la fecha, si reprogramaste el refuerzo). Registrar la vacunación nueva no lo detiene por sí solo: marca también el registro anterior. Al tocar el aviso, la app te lleva a Salud Animal.
+
+Los recordatorios les llegan a los Administradores y Operarios activos; a un Operario limitado con Accesos por sede, solo los de los animales de sus sedes. No llegan por un registro eliminado ni por un animal eliminado, dado de baja o fallecido. TerraCore no te envía correo por una próxima dosis. Si instalas la app puedes recibir notificaciones del dispositivo y, en camino, por WhatsApp (ver [Recibir tus avisos](/numeros/notificaciones/#recibir-tus-avisos)).
 
 ## Quién puede hacer qué
 
@@ -364,23 +390,28 @@ Salud Animal funciona sin internet:
 - Ves el historial, las tarjetas y el calendario con lo guardado en el dispositivo.
 - Registrar, editar, eliminar e importar se guardan en el dispositivo y se envían al volver la conexión. Al registrar verás "Vacunación de (animal) guardada sin conexión. Se enviará al reconectar."
 - Una vacuna registrada sin conexión empieza a contar en las tarjetas y alertas cuando se sincroniza.
-- Si al sincronizar el insumo no tiene stock suficiente, el registro se rechaza y se deshace en tu dispositivo; lo ves en **Cambios rechazados**.
+- La dosis y el insumo usado se descuentan de inmediato en tu dispositivo, y el valor definitivo se confirma en Insumos al sincronizar. No lo ajustes a mano.
+- Si al sincronizar el **insumo usado** no tiene stock suficiente, el registro se rechaza y se deshace en tu dispositivo; lo ves en **Cambios rechazados**.
+- Si al sincronizar lo que no alcanza es el insumo **Vacuna** de la dosis, la vacunación queda registrada, la dosis no se descuenta y en **Cambios rechazados** aparece un aviso como: "La vacunación se registró, pero la dosis no se descontó de 'Aftosa': tienes 1 ml y la dosis usa 2 ml. Ajusta el stock en Insumos."
 - La lista de veterinarios sale de una copia guardada: ábrela al menos una vez con internet.
 
 Más en [Trabajar sin conexión](/datos/sin-conexion/).
 
 ## Avisos que puedes ver
 
-| Aviso                                                                      | Cuándo aparece                                               |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| "Vacunación de (animal) registrada"                                        | Al registrar una vacuna.                                     |
-| "Registro actualizado" / "Registro eliminado"                              | Al editar o eliminar.                                        |
-| "N registros importados"                                                   | Al terminar la importación.                                  |
-| "Stock insuficiente de ..."                                                | El insumo no alcanza para la cantidad indicada.              |
-| "La fecha de aplicación no puede ser una fecha futura."                    | La fecha aplicada es posterior a ahora.                      |
-| "Sin alertas activas"                                                      | No hay vacunas vencidas ni próximas.                         |
-| "Plan requerido" / "Acceso de solo lectura"                                | Prueba terminada o cobro vencido; no puedes crear ni editar. |
-| "Módulo no disponible para tu tipo de operación. Cámbialo en Suscripción." | Entraste con una operación de tipo Agrícola.                 |
+| Aviso                                                                          | Cuándo aparece                                               |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| "Vacunación de (animal) registrada"                                            | Al registrar una vacuna.                                     |
+| "Registro actualizado" / "Registro eliminado"                                  | Al editar o eliminar.                                        |
+| "N registros importados"                                                       | Al terminar la importación.                                  |
+| "Stock insuficiente de ..."                                                    | El insumo usado no alcanza para la cantidad indicada.        |
+| "Dosis supera stock disponible (...)"                                          | La dosis es mayor que lo que tienes de ese insumo Vacuna.    |
+| "Vacunación de (animal) registrada, pero la dosis no se descontó de ..."       | Se guardó, pero el insumo Vacuna ya no alcanzaba.            |
+| "La fecha de aplicación no puede ser una fecha futura."                        | La fecha aplicada es posterior a ahora.                      |
+| "La fecha de la próxima dosis no puede ser anterior a la fecha de aplicación." | La próxima dosis quedó antes del día de la aplicación.       |
+| "Sin alertas activas"                                                          | No hay vacunas vencidas ni próximas.                         |
+| "Plan requerido" / "Acceso de solo lectura"                                    | Prueba terminada o cobro vencido; no puedes crear ni editar. |
+| "Módulo no disponible para tu tipo de operación. Cámbialo en Suscripción."     | Entraste con una operación de tipo Agrícola.                 |
 
 ## Lo que Salud Animal no hace
 
@@ -395,6 +426,7 @@ Más en [Trabajar sin conexión](/datos/sin-conexion/).
 - Registra la vacuna el mismo día que la aplicas, con la próxima dosis, para que el calendario te sirva.
 - Escribe siempre la **Próxima dosis** para que la alerta funcione, y marca **Próxima dosis aplicada** en **Sí** cuando cumplas el refuerzo.
 - Revisa la pestaña **Alertas** al empezar la semana.
+- Registra tus vacunas en [Insumos](/finca/insumos/) con categoría **Vacuna** y el mismo nombre que usas al vacunar: así la dosis se descuenta sola.
 
 ## Si como Administrador quieres poder registrar vacunas, cuéntanos
 

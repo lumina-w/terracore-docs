@@ -92,7 +92,7 @@ Ve a **Insumos** y toca **Nuevo insumo**. Llena **Nombre**, **Categoría**, **Ca
 
 ## 2. Registrar una vacunación y que te avise la próxima dosis
 
-Para qué sirve: dejar el historial sanitario de cada animal y que la app te recuerde cuándo toca la siguiente dosis, sin que dependas de tu memoria o de un cuaderno. Necesitas que el animal ya esté registrado y, si quieres descontar la vacuna del inventario, que exista como insumo.
+Para qué sirve: dejar el historial sanitario de cada animal y que la app te recuerde cuándo toca la siguiente dosis, sin que dependas de tu memoria o de un cuaderno. Necesitas que el animal ya esté registrado y, si quieres que la vacuna se descuente del inventario, que exista como insumo de categoría **Vacuna**.
 
 <Steps title="Registrar la vacuna" subtitle="Toma 2 minutos">
 
@@ -111,12 +111,12 @@ Para qué sirve: dejar el historial sanitario de cada animal y que la app te rec
 
 - **Animal:** el que recibió la vacuna.
 - **Veterinario:** la persona que aplicó. La lista muestra a los usuarios de tu cuenta cuyo cargo es Veterinario. Si eres Operario, el campo queda fijo con tu propio nombre.
-- **Vacuna:** se elige de una lista. Si tienes insumos de categoría **Vacuna** con stock, aparecen esos; si no, la app te ofrece nombres comunes.
+- **Vacuna:** se elige de una lista. Si tienes insumos de categoría **Vacuna** con stock, aparecen esos; si no, la app te ofrece nombres comunes. Si eliges uno de tus insumos, la dosis que apliques se descuenta sola de él.
 - **Dosis** (hasta 3 decimales) y unidad (**ml**, **cc**, **ui** o **g**).
 - **Fecha y hora aplicada:** no puede ser futura.
-- **Próxima dosis:** la fecha en que debe repetirse. Es la que genera el recordatorio. Deja **Próxima dosis aplicada** en **No** hasta que la cumplas.
+- **Próxima dosis:** la fecha en que debe repetirse; no puede ser anterior a la fecha de aplicación. Es la que genera el recordatorio. Deja **Próxima dosis aplicada** en **No** hasta que la cumplas.
 - **Costo del tratamiento (COP):** obligatorio; escribe 0 si no tuvo costo.
-- **Insumo usado** y **Cantidad a descontar** (opcionales): si eliges el medicamento del inventario, se descuenta lo que indiques. Si pones uno, pon el otro.
+- **Insumo usado** y **Cantidad a descontar** (opcionales): si además gastaste un medicamento del inventario, elígelo y se descuenta lo que indiques. Si pones uno, pon el otro.
 - **Resultado de la dosis aplicada:** **Exitoso** o **Reacción adversa**.
 
 </Step>
@@ -131,7 +131,7 @@ Para qué sirve: dejar el historial sanitario de cada animal y que la app te rec
 
 La próxima dosis aparece en el **Calendario de Vacunaciones** (vista semanal y mensual) al final de la pestaña **Alertas**. En la pestaña **Alertas** se listan las vacunas **vencidas** y las **próximas en 30 días**, con textos como **Venció hace 3 días**, **Hoy**, **Mañana** o **En 12 días**. También ves el bloque **Próximas vacunas** en el Panel Central.
 
-Las alertas salen de la fecha de la próxima dosis: incluyen las que siguen sin aplicar y están vencidas o caen en 30 días. Cuando marcas **Próxima dosis aplicada** en **Sí**, el registro queda en el historial y en el calendario, pero ya no avisa.
+Las alertas salen de la fecha de la próxima dosis: incluyen las que siguen sin aplicar y están vencidas o caen en 30 días. Además te llega un aviso a la campana la víspera de la fecha y, si la dosis se vence sin marcarla como aplicada, uno cada día (ver [Recordatorios de la próxima dosis](/finca/salud-animal/#recordatorios-de-la-próxima-dosis)). Cuando marcas **Próxima dosis aplicada** en **Sí**, el registro queda en el historial y en el calendario, pero ya no avisa.
 
 </Step>
 

@@ -82,7 +82,7 @@ Casi todos los problemas vienen de aquí. Revisa estos puntos antes de cargar:
 | Separador        | Las columnas van separadas por **coma**. Un archivo con punto y coma no se entiende: todas las columnas aparecen como faltantes.   | `BOV-001,Lola,Bovino`    |
 | Codificación     | Guarda como **CSV UTF-8** para que las tildes se vean bien (Avícola, Plátano).                                                     | Avícola                  |
 | Fechas           | Formato **AAAA-MM-DD** (año, mes, día con guiones).                                                                                | 2026-03-21               |
-| Decimales        | En **cantidades** (insumos, producción, dosis) hasta 3 decimales, con coma o punto. En pesos, solo números sin separador de miles. | 0,5 · 1.25 · 2500000     |
+| Decimales        | **Cantidades** hasta 3 decimales y **peso** del animal hasta 2, con coma o punto. En dinero, solo números, sin separador de miles. | 0,5 · 445,5 · 2500000    |
 | Precios y costos | Escribe el número sin símbolo de pesos ni puntos.                                                                                  | 2500000 y no $ 2.500.000 |
 | Mayúsculas       | Los textos de lista (Tipo, Salud, Categoría) se escriben exactamente como la app los muestra.                                      | Bovino, no bovino        |
 | Primera fila     | Los nombres de las columnas, tal como están en la plantilla.                                                                       | ID,Nombre,Tipo,...       |
@@ -112,7 +112,8 @@ Plantilla: `plantilla_animales.csv`. Es todo o nada.
     Fecha de nacimiento en formato AAAA-MM-DD, que no sea futura. Ejemplo: 2024-03-21.
   </Field>
   <Field name="Peso" tag="Obligatorio">
-    Peso en kg, con punto decimal. Ejemplo: 445 o 445.5.
+    Peso en kg, con hasta 2 decimales. Puedes usar coma o punto: 445, 445,5 o 445.5. Escribe solo el
+    número, sin unidad ni texto (445 y no 445 kg).
   </Field>
   <Field name="Salud" tag="Obligatorio">
     Saludable, En tratamiento, Enfermo, Cuarentena o Fallecido. También se acepta En_tratamiento.
@@ -122,8 +123,8 @@ Plantilla: `plantilla_animales.csv`. Es todo o nada.
     Dónde está el animal. Ejemplo: Establo norte.
   </Field>
   <Field name="Precio_adq" tag="Obligatorio">
-    Precio de adquisición en pesos, número entero sin puntos, comas, decimales ni símbolo. Ejemplo:
-    2500000.
+    Precio de adquisición en pesos. Escribe solo el número, sin signo de pesos ni separador de
+    miles. Ejemplo: 2500000.
   </Field>
   <Field name="Fecha_adq" tag="Obligatorio">
     Fecha en que el animal entró a tu hato, en formato AAAA-MM-DD. No puede ser futura ni anterior
