@@ -13,8 +13,12 @@ Entrada manual. Integrado en `dev` el 2026-11-13 y todavía no promovido a `stg`
 |---|---|---|
 | terracore-back | #283 | fix(core): close the medium priority findings of the code review |
 | terracore-front | #250 | fix(core): close the medium priority findings of the code review |
+| terracore-back | #285 | fix(core): close low priority findings and record habeas data |
+| terracore-front | #252 | fix(core): close low priority findings and name habeas data |
 
 Los dos PR cierran los 15 hallazgos de prioridad media de la revisión de código del 2026-11-10. Back #283 agrupa cinco commits (dosis de la vacuna descontada por el servidor y avisos de próxima dosis; alerta de stock bajo una sola vez y alcance por sede en el pull de `/sync/`; histórico financiero también por sede; cierre de sesiones al cambiar la contraseña y constancia de la aceptación de los Términos; tarjeta y pagos solo para el administrador, exportación en solo lectura y contrato de errores) y front #250 otros cinco (la app deja de descontar la dosis de la vacuna; alcance por sede, almacenamiento persistente y coma decimal en el importe de Animales; Histórico por sede; sesiones y aceptación de los Términos; aviso de cobro vencido y exportación). El comportamiento de estos PR está en `status-2026-10-04.md`, sección "Resuelto en `dev` (2026-11-13)".
+
+Back #285 y front #252, del mismo día, cierran hallazgos de prioridad baja de esa revisión (el error que `_enrich_metadata` se tragaba, dos docstrings desactualizados, los topes de importación publicados por el back para que el front no los repita, los archivos residuales versionados, la franja de últimos días de prueba que pedía tarjeta con una ya guardada y el botón Registrar de la vacunación sin bloqueo al guardar) y agregan la Política de Habeas Data a la casilla de aceptación y a su constancia, por decisión de la dueña del 2026-11-13. El `default_server` de nginx quedó fuera: ver `open-findings-2026-10-04.md`, Low priority.
 
 ## 2026-11-12
 
