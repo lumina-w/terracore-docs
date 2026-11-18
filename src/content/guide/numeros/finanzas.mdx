@@ -1,6 +1,6 @@
 ---
 title: 'Finanzas'
-summary: 'Mira el resultado de tu finca por periodo, su historia, la rentabilidad de cada lote y el valor de lo que tienes, con cada cifra explicada.'
+summary: 'Mira el resultado de tu finca por periodo, su historia, la rentabilidad de cada lote, animal vendido y cultivo, y el valor de lo que tienes, con cada cifra explicada.'
 icon: 'wallet'
 ---
 
@@ -26,7 +26,7 @@ Arriba ves el título **Finanzas de tu finca** con una insignia con el nombre de
 | **Proveedores**  | Guardar a quién le compras.                                                                        | **Agregar proveedor**  |
 | **Personal**     | Llevar a tus trabajadores, sus horas y su costo.                                                   | **Agregar trabajador** |
 | **Histórico**    | Revisar tus resultados por meses o por rangos de fechas.                                           | No tiene               |
-| **Rentabilidad** | Ver cuánto deja cada lote de producción: ingreso, costos y margen.                                 | No tiene               |
+| **Rentabilidad** | Ver cuánto deja cada lote de producción, cada animal vendido y cada cultivo.                       | No tiene               |
 | **Pérdidas**     | Registrar lo que se pierde por enfermedad, mortalidad, desperdicio, robo o clima.                  | **Agregar pérdida**    |
 | **Recursos**     | La guía de Finanzas dentro de la app: fórmulas, de dónde sale cada cifra y qué hace cada pestaña.  | No tiene               |
 
@@ -187,7 +187,7 @@ Si todavía no hay meses verás "Sin períodos registrados: Cuando registres mov
 
 ## Pestaña Rentabilidad
 
-Rentabilidad te dice cuánto deja cada lote de [Producción](/finca/produccion/): lo que te entró por él, lo que costó producirlo y lo que te quedó. Sirve para saber qué producto o qué lote te conviene repetir y cuál te está dejando pérdida. Muestra los lotes del periodo que elijas, según su fecha.
+Rentabilidad te dice cuánto deja cada lote de [Producción](/finca/produccion/), cada animal que vendiste y cada cultivo: lo que te entró, lo que costó y lo que te quedó. Sirve para saber qué producto, qué lote o qué cultivo te conviene repetir y cuál te está dejando pérdida. Los lotes son los del periodo que elijas, según su fecha.
 
 <Shot
   title="Finanzas, pestaña Rentabilidad"
@@ -211,6 +211,36 @@ Rentabilidad te dice cuánto deja cada lote de [Producción](/finca/produccion/)
 Cuando el costo total de un lote es mayor que su ingreso, el lote lleva la marca **Sobrecosto** ("El costo total del lote supera su ingreso."). Si eso pasa al guardar el lote, te llega además el aviso **Lote con sobrecosto** (mira [Notificaciones](/numeros/notificaciones/)). El costo se recalcula solo cuando cambias el lote, sus ventas o los gastos ligados a él.
 
 Si no tienes lotes en el periodo verás, por ejemplo, "Sin lotes en este mes" y, si todavía no registras ninguno, "Cuando registres lotes de producción, su costo aparecerá aquí."
+
+### Rentabilidad por animal
+
+Debajo de los lotes está la tabla **Rentabilidad por animal**. Solo muestra los animales que vendiste (los que diste de baja con el motivo venta, en [Animales](/finca/animales/)).
+
+| Columna      | Qué es                                                                                                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------------- |
+| **Animal**   | Su código y su tipo y raza.                                                                                         |
+| **Ingresos** | El valor de venta que anotaste al darlo de baja.                                                                    |
+| **Compra**   | Lo que pagaste por el animal.                                                                                       |
+| **Salud**    | Lo que costaron sus eventos de [Salud Animal](/finca/salud-animal/): insumos, costo extra y gastos ligados a ellos. |
+| **Costos**   | La compra más la salud.                                                                                             |
+| **Utilidad** | Ingresos menos costos.                                                                                              |
+| **Margen**   | Cuánto de cada peso de la venta es ganancia, en porcentaje.                                                         |
+
+Si todavía no vendes animales verás "Sin animales vendidos: Los animales vendidos aparecerán aquí."
+
+### Rentabilidad por cultivo
+
+La última tabla es **Rentabilidad por cultivo**, con cada uno de tus [cultivos](/finca/cultivos/). No depende del periodo: suma todo lo de cada cultivo.
+
+| Columna      | Qué es                                                                |
+| ------------ | --------------------------------------------------------------------- |
+| **Cultivo**  | El cultivo.                                                           |
+| **Ingresos** | Las ventas registradas de los lotes de producción ligados al cultivo. |
+| **Costos**   | La siembra, el mantenimiento y los insumos consumidos en esos lotes.  |
+| **Utilidad** | Ingresos menos costos.                                                |
+| **Margen**   | Cuánto de cada peso vendido es ganancia, en porcentaje.               |
+
+Si no tienes cultivos verás "Sin cultivos: Los cultivos aparecerán aquí."
 
 ## Pestaña Recursos
 
