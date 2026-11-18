@@ -24,10 +24,10 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.0.2",
-    "@astrojs/sitemap": "^3.7.4",
-    "@iconify-json/lucide": "^1.2.132",
-    "astro": "^7.1.6",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/sitemap": "^3.7.5",
+    "@iconify-json/lucide": "^1.2.155",
+    "astro": "^7.4.12",
     "astro-icon": "^1.1.5",
     "intro.js": "^8.6.0",
     "sharp": "^0.35.3"
