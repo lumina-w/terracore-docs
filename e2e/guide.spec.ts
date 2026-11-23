@@ -111,6 +111,36 @@ test('sidebar collapses and expands', async ({ page }) => {
   await expect(page.locator('.shell')).not.toHaveAttribute('data-collapsed', '');
 });
 
+test('the app tour page embeds the tour video with its poster', async ({ page, request }) => {
+  await page.goto('/empezar/recorrido/');
+  const video = page.locator('figure[data-shot="Recorrido por la app en video"] video');
+  await expect(video).toHaveAttribute('poster', '/videos/recorrido-app-poster.webp');
+  await expect(video).toHaveAttribute('preload', 'none');
+  await expect(video.locator('source')).toHaveAttribute('src', '/videos/recorrido-app.mp4');
+  for (const asset of ['/videos/recorrido-app.mp4', '/videos/recorrido-app-poster.webp']) {
+    expect((await request.head(asset)).ok()).toBe(true);
+  }
+});
+
+test('the tour video fits the page width on phone, tablet and desktop', async ({ page }) => {
+  for (const [width, height] of [
+    [390, 844],
+    [820, 1180],
+    [1440, 900],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/empezar/recorrido/');
+    const fit = await page.evaluate(() => {
+      const video = document.querySelector('figure[data-shot] video')!.getBoundingClientRect();
+      return {
+        overflow: document.documentElement.scrollWidth > window.innerWidth,
+        inside: video.left >= 0 && video.right <= window.innerWidth,
+      };
+    });
+    expect(fit, `video at ${width}px`).toEqual({ overflow: false, inside: true });
+  }
+});
+
 test('unknown routes show the 404 page', async ({ page }) => {
   const res = await page.goto('/no-existe/');
   expect(res?.status()).toBe(404);
