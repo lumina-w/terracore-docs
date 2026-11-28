@@ -6,6 +6,13 @@ icon: 'compass'
 
 Esta página es un mapa para moverte con confianza por TerraCore. Explica dónde está cada cosa en el computador y en el celular, qué significan los botones e indicadores del encabezado, qué módulos ve cada rol, cómo el tipo de operación (ganadera, agrícola o mixta) cambia el menú y cómo funcionan las tablas y ventanas que vas a usar todos los días.
 
+<Shot
+  title="Recorrido por la app en video"
+  src="/videos/recorrido-app-poster.webp"
+  video="/videos/recorrido-app.mp4"
+  alt="Video de menos de dos minutos: el menú lateral y la barra inferior del celular, las herramientas del encabezado, el tipo de operación y el uso de las tablas en Animales."
+/>
+
 ## Cómo se organiza la pantalla
 
 La pantalla tiene tres zonas: el menú para cambiar de módulo, el encabezado con tus herramientas, indicadores y avisos, y el contenido del módulo que abriste. En computador el menú va a la izquierda. En el celular, o en una pantalla angosta, va abajo. Además, abajo a la derecha tienes un botón flotante de **Soporte por WhatsApp** para escribirnos si tienes dudas.
@@ -29,15 +36,15 @@ Arriba ves el logo de TerraCore ("Campo Inteligente") y, debajo, el nombre de tu
 
 - Puedes colapsar o expandir el menú con el botón **Menú** del encabezado para ganar espacio. La app recuerda cómo lo dejaste.
 - Al pie del menú ves tu foto o iniciales, tu nombre, tu cargo (si lo tienes) y tu rol. Toca tu nombre para abrir tu perfil (ver [Perfil](/equipo/perfil/)) o usa el botón de salida a la derecha para **Cerrar sesión**.
-- **Herramientas** aparece en el menú cuando tu plan la incluye (ver [Planes](/planes/)). Ahí registras tus equipos y sus mantenimientos (ver [Herramientas](/finca/herramientas/)).
+- En **Herramientas** registras tus equipos y sus mantenimientos (ver [Herramientas](/finca/herramientas/)).
 - Con el menú colapsado solo ves los íconos: pasa el cursor sobre uno para ver su nombre.
 
 ### Barra inferior en celular
 
-Por debajo de 1024 píxeles de ancho aparece una barra inferior con cuatro espacios:
+En celular y tablet en vertical aparece una barra inferior con cuatro espacios:
 
 1. **Inicio**, que lleva al Panel Central.
-2. Los dos primeros módulos de uso diario que tengas disponibles según este orden: **Animales**, **Salud** (así se muestra Salud Animal en la barra), **Cultivos**, **Insumos** y **Producción**. **Herramientas**, cuando la tienes, queda en la hoja **Más**.
+2. Los dos primeros módulos de uso diario que tengas disponibles según este orden: **Animales**, **Salud** (así se muestra Salud Animal en la barra), **Cultivos**, **Insumos** y **Producción**. **Herramientas** queda en la hoja **Más**.
 3. **Más**, que abre una hoja inferior con el resto de módulos disponibles, tu perfil (**Ver y editar perfil**) y **Cerrar sesión**.
 
 <Shot
@@ -50,7 +57,7 @@ En el celular los formularios y las ventanas ocupan toda la pantalla, y el botó
 
 ### Celular, tablet y computador
 
-El diseño se adapta solo al ancho de tu pantalla, y la misma cuenta funciona en los tres dispositivos. Por debajo de 1024 píxeles (celular y tablet en vertical) ves la barra inferior; por encima (computador, tablet en horizontal) ves el menú lateral. Puedes instalar TerraCore como app (ver [Instalar la app](/datos/instalar-app/)).
+El diseño se adapta solo al ancho de tu pantalla, y la misma cuenta funciona en los tres dispositivos. En celular y tablet en vertical ves la barra inferior; en computador y tablet en horizontal ves el menú lateral. Puedes instalar TerraCore como app (ver [Instalar la app](/datos/instalar-app/)).
 
 Al abrir TerraCore, si ya ingresaste en ese dispositivo, entras directo al **Panel Central**: la sesión permanece iniciada y no tienes que volver a ingresar cada día (ver [Cómo está pensado TerraCore](/empezar/que-es-terracore/)). El indicador del encabezado te dice si tus datos están al día; conéctate a internet con frecuencia para sincronizar cambios con tu equipo (ver [Trabajar sin conexión](/datos/sin-conexion/)).
 
@@ -60,10 +67,10 @@ En computador, a la izquierda está el botón **Menú** y el texto "Plataforma d
 
 <Fields title="Elementos del encabezado" subtitle="Qué es cada uno">
   <Field name="Selector de sede">
-    Un menú llamado "Sede activa" con "Todas las sedes" y cada sede activa (con su tipo). Solo
-    aparece cuando tienes 2 o más sedes activas para elegir. Al elegir una sede, los módulos
-    muestran solo los registros de esa sede; con "Todas las sedes" ves el total de tu empresa.
-    Cuántas sedes puedes tener depende de tu plan (ver [Planes](/planes/)).
+    El botón "Sede activa" (ícono de ubicación). Con una sola sede activa muestra el nombre de tu
+    sede; con 2 o más sedes activas abre la ventana "Elige la sede", con "Todas las sedes" y cada
+    sede activa (con su tipo). Al elegir una sede, los módulos muestran solo los registros de esa
+    sede; con "Todas las sedes" ves el total de tu empresa.
   </Field>
   <Field name="Indicador de sincronización">
     Muestra si tus datos están al día, cuántos cambios faltan por subir o si estás sin conexión. En
@@ -134,6 +141,8 @@ En tu primer ingreso, además, la app te guía para completar tu perfil, crear t
 
 ## Qué ve cada rol en el menú
 
+Esta tabla muestra una cuenta Profesional o Enterprise con operación mixta. Semilla solo tiene los roles Administrador y Operario, y no incluye Herramientas.
+
 | Módulo        | Administrador                    | Operario                                     | Colaborador                                  |
 | ------------- | -------------------------------- | -------------------------------------------- | -------------------------------------------- |
 | Panel Central | <Badge tone="success">Sí</Badge> | <Badge tone="success">Sí</Badge>             | <Badge tone="success">Sí</Badge>             |
@@ -148,7 +157,7 @@ En tu primer ingreso, además, la app te guía para completar tu perfil, crear t
 | Usuarios      | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 | Suscripción   | <Badge tone="success">Sí</Badge> | <Badge tone="neutral" dot={false}>No</Badge> | <Badge tone="neutral" dot={false}>No</Badge> |
 
-Esta tabla es con operación mixta y con **Herramientas** incluida en tu plan. El grupo **Gestión** completo desaparece del menú del Operario y del Colaborador, y el buscador tampoco les ofrece esos módulos. El Colaborador ve los mismos módulos que el Operario, pero solo consulta: no crea, no edita ni borra registros.
+El grupo **Gestión** completo desaparece del menú del Operario y del Colaborador, y el buscador tampoco les ofrece esos módulos. El Colaborador, disponible en Profesional y Enterprise, ve los mismos módulos que el Operario, pero solo consulta: no crea, no edita ni borra registros.
 
 - Si tu rol cambia, el menú se actualiza cuando vuelves a iniciar sesión. Si te promovieron o te quitaron permisos y no ves el cambio, cierra sesión y entra de nuevo.
 - Si un Operario o un Colaborador intenta abrir **Usuarios**, por ejemplo escribiendo la dirección, la app lo devuelve al Panel Central con el aviso "Esta sección es solo para administradores."
@@ -165,7 +174,7 @@ El tipo de operación decide qué módulos ve tu equipo, según lo que hace tu f
 | **Agrícola** | Cultivos                | Animales y Salud Animal |
 | **Mixta**    | Todos                   | Ninguno                 |
 
-Panel Central, Insumos, Herramientas, Producción, Finanzas, Sedes, Usuarios y Suscripción se ven con cualquier tipo.
+Panel Central, Insumos, Producción, Finanzas, Sedes, Usuarios y Suscripción se ven con cualquier tipo. Herramientas también se ve con cualquier tipo, pero solo en Profesional y Enterprise.
 
 - Toda cuenta nueva empieza en **Mixta**, porque el registro no te lo pregunta.
 - Solo el Administrador lo cambia, en **Suscripción**, sección **Tipo de operación**, con tres botones: **Ganadera**, **Agrícola** y **Mixta**. Los demás roles ven "Tu operación es" y el tipo, con "Solo un administrador puede cambiarla."
