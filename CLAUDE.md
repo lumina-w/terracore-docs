@@ -7,6 +7,14 @@ This repo holds the public customer guide for TerraCore, served at https://docs.
 - The root: the Astro site served at https://docs.terracoreapp.co, the customer guide for the whole TerraCore product (`src/content/guide/`).
 - `docs/`: technical documentation for this repository only (`docs/site-authoring.md` and `docs/roadmap-2026-12-03.md`). Internal and commercial product documentation lives in `lumina-w/luminaw-os` (`docs/products/terracore/`).
 
+## Lúmina W agent standard
+
+@.agents/agent-standard.md
+
+Byte-for-byte copy of `docs/agent-standard.md` in
+`lumina-w/engineering-standards` (`v0.16.1`). Not edited here. The rest of
+this file is specific to this repo and wins where they overlap.
+
 ## Commands
 
 ```bash
@@ -21,7 +29,7 @@ pnpm run test:coverage # Vitest with the coverage gate CI runs
 pnpm run test:e2e     # Playwright (builds and serves the site first)
 ```
 
-Done criteria for site changes: `format:check`, `lint`, `typecheck`, `test` and `build` pass. CI (`.github/workflows/ci.yml`) delegates to the shared `shared-ci-astro.yml`, `shared-security-audit-node.yml` and `shared-gitleaks.yml` workflows of `lumina-w/agents`, like `terracore-page`. Run `test:e2e` if you touch markup, navigation or search.
+Done criteria for site changes: `format:check`, `lint`, `typecheck`, `test` and `build` pass. CI (`.github/workflows/ci.yml`) delegates to the shared `shared-ci-astro.yml`, `shared-security-audit-node.yml` and `shared-gitleaks.yml` workflows of `lumina-w/engineering-standards`, like `terracore-page`. Run `test:e2e` if you touch markup, navigation or search.
 
 ## Architecture
 
