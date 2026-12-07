@@ -24,15 +24,15 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.0.2",
-    "@astrojs/sitemap": "^3.7.4",
-    "@iconify-json/lucide": "^1.2.132",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/sitemap": "^3.7.7",
+    "@iconify-json/lucide": "^1.2.164",
     "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.0.0",
-    "astro": "^7.1.6",
+    "@vercel/speed-insights": "^2.1.1",
+    "astro": "^7.4.14",
     "astro-icon": "^1.1.5",
-    "intro.js": "^8.6.0",
-    "sharp": "^0.35.3"
+    "intro.js": "^8.7.0",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
