@@ -11,7 +11,7 @@
 import { chromium } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
-import { OVERLAY, chooseFacility as chooseFacilityIn, createRecorder, login } from './recorder.mjs';
+import { OVERLAY, chooseFacility as chooseFacilityIn, createRecorder, login } from './recorder.mjs'; // allow-parent-path: plain Node script outside src, no alias resolver
 
 const APP = process.env.APP_URL ?? 'http://localhost:5173';
 const EMAIL = process.env.TOUR_EMAIL;

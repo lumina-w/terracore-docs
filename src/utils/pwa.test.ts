@@ -2,8 +2,8 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { classifyAssetUrl, distPathToUrl, formatBytes, parseByteRange } from './pwa';
-import { generateOfflineArtifacts } from '../integrations/pwa-offline';
+import { classifyAssetUrl, distPathToUrl, formatBytes, parseByteRange } from '@/utils/pwa';
+import { generateOfflineArtifacts } from '@/integrations/pwa-offline';
 
 describe('distPathToUrl', () => {
   it('normalizes root and nested index.html paths to trailing-slash URLs', () => {

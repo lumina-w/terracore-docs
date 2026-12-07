@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { GROUPS, type NavGroup } from './constants';
+import { GROUPS, type NavGroup } from '@/utils/constants';
 
 export interface NavPage {
   id: string;

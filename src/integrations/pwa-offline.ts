@@ -8,8 +8,8 @@ import {
   distPathToUrl,
   type OfflineAsset,
   type OfflineManifest,
-} from '../utils/pwa';
-import { buildServiceWorkerSource } from '../utils/sw-template';
+} from '@/utils/pwa';
+import { buildServiceWorkerSource } from '@/utils/sw-template';
 
 async function walkFiles(dir: string, rootDir: string): Promise<string[]> {
   const entries = await readdir(dir, { withFileTypes: true });

@@ -1,5 +1,5 @@
 ---
-import BaseLayout from './BaseLayout.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
 import Sidebar from '@organisms/Sidebar.astro';
 import Topbar from '@organisms/Topbar.astro';
 import MobileAppBar from '@organisms/MobileAppBar.astro';
@@ -97,12 +97,12 @@ const groupHref = groupEntry ? `/${groupEntry.id}/` : undefined;
 </BaseLayout>
 
 <script>
-  import '../scripts/sidebar';
-  import '../scripts/search';
-  import '../scripts/toc';
-  import '../scripts/tour';
-  import '../scripts/statusBanner';
-  import '../scripts/pwa';
+  import '@/scripts/sidebar';
+  import '@/scripts/search';
+  import '@/scripts/toc';
+  import '@/scripts/tour';
+  import '@/scripts/statusBanner';
+  import '@/scripts/pwa';
 </script>
 
 <style>

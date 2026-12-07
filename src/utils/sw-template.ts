@@ -1,4 +1,4 @@
-import { MEDIA_HASH_HEADER, type OfflineManifest } from './pwa';
+import { MEDIA_HASH_HEADER, type OfflineManifest } from '@/utils/pwa';
 
 export const CORE_CACHE_PREFIX = 'tc-docs-core-';
 export const MEDIA_CACHE_NAME = 'tc-docs-media';
