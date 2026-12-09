@@ -10,6 +10,7 @@ Pending work on this repository. Each item says what is missing and who it depen
   - [Implementation](#implementation)
   - [Proposed limits (adjustable after measuring the real cost)](#proposed-limits-adjustable-after-measuring-the-real-cost)
 - [Owner operations](#owner-operations)
+- [Brand icons](#brand-icons)
 - [Engineering standards adoption (audit 2026-12-07)](#engineering-standards-adoption-audit-2026-12-07)
   - [Repo settings and metadata](#repo-settings-and-metadata)
   - [2. Enforcement layers](#2-enforcement-layers)
@@ -65,6 +66,10 @@ Assistant with RAG for the public guide (`https://docs.terracoreapp.co`), from t
 ## Owner operations
 
 - [ ] **Branch protection**: confirm branch protection and required checks on `dev`, `stg` and `main`. Not verified (needs the owner's admin access). Depends on: the owner.
+
+## Brand icons
+
+- [ ] **PWA icons and favicons**: `site.webmanifest` marks `icon-512.png` as `any maskable`, but it has no safe-zone padding, so Android crops it. Add a separate `icon-maskable-512.png` with `purpose: maskable` and leave `icon-512.png` as `any`. Regenerate `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `favicon-16x16.png`, `favicon-32x32.png` and `logo.ico` (today 16 px only; make it 16, 32 and 48 px) from the brand master, and add the square brand logo (`terracore-logo.png` and `.webp`). The change is on the branch `chore/refresh-brand-icons` (pushed, no pull request yet). Depends on: the owner.
 
 ## Engineering standards adoption (audit 2026-12-07)
 
