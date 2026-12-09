@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import icon from 'astro-icon';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import pwaOffline from './src/integrations/pwa-offline';
+import pwaOffline from '@/integrations/pwa-offline';
 
 // Config runs in Node at build time, not through Vite, so it reads process.env
 // directly rather than import.meta.env.

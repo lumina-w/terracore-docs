@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ALL_PAGE_IDS, GROUPS, groupOf, longDate, neighbours, waLink } from './constants';
+import { ALL_PAGE_IDS, GROUPS, groupOf, longDate, neighbours, waLink } from '@/utils/constants';
 
 const CONTENT = join(process.cwd(), 'src/content/guide');
 const files = (dir: string): string[] =>

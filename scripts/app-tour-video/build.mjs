@@ -16,10 +16,9 @@ import sharp from 'sharp';
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(HERE, '../..');
+// Run from the package root, as its usage line says (path standard: no climbing out).
+const ROOT = process.cwd();
 const WORK = path.resolve(process.argv[2] ?? 'video-work');
 const OUT = path.resolve(process.argv[3] ?? path.join(ROOT, 'public/videos'));
 const FPS = 30;
